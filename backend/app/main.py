@@ -1,0 +1,53 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.config import settings
+from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow
+
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+    description="""
+    **SYMBIOMESH (सिम्बियो-मेश)** — Autonomous Circular Industrial Operating System.
+    Engineered for the **Indore-Pithampur Industrial Corridor** ("Detroit of India") for **BUILD 2036**.
+    
+    * **Micro-Salvage Engine:** Visual AI PCB component detection, ChipHealth defect audit, and repair bounty matching.
+    * **Macro-Symbiosis Engine:** Industrial byproduct matching (Kalundborg matrix), reverse scrap auction, and Google Maps corridor logistics.
+    * **Commercial Escrow:** Trust-Weigh digital weighbridge verification and 5% commission settlement.
+    """,
+    docs_url="/docs",
+    redoc_url="/redoc"
+)
+
+# CORS configuration to allow local Next.js frontend access
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Mount Routers under API v1
+app.include_router(pcb_vision.router, prefix=settings.API_V1_STR)
+app.include_router(symbiosis.router, prefix=settings.API_V1_STR)
+app.include_router(auction.router, prefix=settings.API_V1_STR)
+app.include_router(corridor_gis.router, prefix=settings.API_V1_STR)
+app.include_router(escrow.router, prefix=settings.API_V1_STR)
+
+@app.get("/")
+async def root():
+    return {
+        "project": "SYMBIOMESH",
+        "tagline": "Autonomous Circular Industrial Symbiosis & Component Recovery Network",
+        "hackathon": "BUILD 2036 • 11th TiE Global Summit (Indore)",
+        "status": "OPERATIONAL",
+        "apiDocumentation": "/docs"
+    }
+
+@app.get("/api/v1/health")
+async def health_check():
+    return {
+        "status": "HEALTHY",
+        "version": settings.VERSION,
+        "activeEngines": ["PCB_VISION_AI", "SYMBIOSIS_MATCHMAKER", "CORRIDOR_GIS", "REVERSE_AUCTION", "DIGITAL_ESCROW"]
+    }
