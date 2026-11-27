@@ -1,0 +1,105 @@
+import sys
+import os
+import asyncio
+
+# Ensure backend directory is in python search path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from app.services.gemini_service import gemini_vision_service
+from app.services.matching_engine import symbiosis_matching_engine
+from app.services.routing_service import corridor_routing_service
+from app.routers.auction import submit_spot_bid, get_active_auction_lots
+from app.routers.escrow import verify_weighbridge_and_release
+from app.routers.symbiosis import predict_symbiosis_arbitrage
+from app.routers.pcb_vision import inspect_chip_defect
+from app.services.ml_models.pcb_classifier import pcb_defect_classifier
+from app.services.ml_models.arbitrage_predictor import symbiosis_arbitrage_predictor
+from app.models.schemas import (
+    MaterialPassportCreate, 
+    ByproductCategory, 
+    AuctionBidCreate, 
+    WeighbridgeVerificationRequest,
+    ArbitrageMLRequest
+)
+
+async def run_direct_smoke_tests():
+    print("🧪 Running Direct Smoke Tests for SYMBIOMESH Backend & ML Models...")
+
+    # 1. Test PCB Vision Scanner & ML Defect Classifier
+    pcb_res = await gemini_vision_service.analyze_circuit_board()
+    assert pcb_res.totalChipsDetected > 0
+    assert pcb_res.arbitrageMultiplier > 10.0
+    print(f"  ✅ PCB Vision Engine: {pcb_res.totalChipsDetected} components detected ({pcb_res.arbitrageMultiplier}x Arbitrage Gain)")
+
+    # 1b. Test ML PCB Defect Classifier (RandomForest + Optical Metrics)
+    ml_chip_health = pcb_defect_classifier.predict_chip_health()
+    assert ml_chip_health["viabilityScore"] > 0
+    assert "healthStatus" in ml_chip_health
+    print(f"  ✅ ML Model 1 (PCB Defect Classifier): Viability {ml_chip_health['viabilityScore']}% | Status: {ml_chip_health['healthStatus']} (Confidence: {ml_chip_health['modelConfidence'] * 100}%)")
+
+    # 2. Test Symbiosis Graph Matcher
+    passport_req = MaterialPassportCreate(
+        plantName="Malwa Auto Castings Ltd",
+        sector="Pithampur Sector 1",
+        category=ByproductCategory.ALUMINUM_SWARF,
+        materialName="Grade 6061 Aluminum Swarf",
+        monthlyTonnageKg=4500,
+        moisturePercent=2.0,
+        purityPercent=96.0,
+        isHazardous=False,
+        currentDisposalCostPerKg=5.0
+    )
+    passport_res = symbiosis_matching_engine.evaluate_passport(passport_req)
+    assert "EcoAlloys" in passport_res.compatibleBuyerPlant
+    assert passport_res.potentialMonthlyBenefitRupees > 0
+    print(f"  ✅ Symbiosis Matching: Paired with '{passport_res.compatibleBuyerPlant}' (Monthly Benefit: ₹{passport_res.potentialMonthlyBenefitRupees:,.2f})")
+
+    # 2b. Test ML Arbitrage Predictor (Gradient Boosting + Random Forest)
+    ml_arb_req = ArbitrageMLRequest(
+        category=ByproductCategory.ALUMINUM_SWARF,
+        tonnageKg=5000.0,
+        moisturePercent=3.5,
+        purityPercent=95.0,
+        currentDisposalCostPerKg=6.0,
+        corridorDistanceKm=14.2
+    )
+    ml_arb_res = await predict_symbiosis_arbitrage(ml_arb_req)
+    assert ml_arb_res.predictedMonthlySurplusRupees > 10000.0
+    assert ml_arb_res.co2OffsetMetricTons > 0
+    print(f"  ✅ ML Model 2 (Symbiosis Arbitrage Predictor): Predicted Surplus ₹{ml_arb_res.predictedMonthlySurplusRupees:,.2f} | CO2 Offset: {ml_arb_res.co2OffsetMetricTons} MT (R²: {ml_arb_res.modelConfidenceR2})")
+
+    # 3. Test Corridor GIS Plants & Logistics
+    plants = corridor_routing_service.get_all_plants()
+    assert len(plants) >= 5
+    route = corridor_routing_service.compute_freight_logistics("plant-01", "plant-02", 5000.0)
+    assert route["distanceKm"] > 0
+    assert route["estimatedFreightRupees"] > 0
+    print(f"  ✅ Corridor GIS & Routing: {len(plants)} plants loaded (Pithampur Freight: ₹{route['estimatedFreightRupees']} for {route['distanceKm']} km)")
+
+    # 4. Test Reverse Scrap Auction
+    bid_req = AuctionBidCreate(
+        lotId="lot-804",
+        bidderName="Indore EcoAlloys Foundry",
+        plantSector="Pithampur Sector 1",
+        amountPerKg=9.50
+    )
+    bid_res = await submit_spot_bid(bid_req)
+    assert bid_res.highestBidPerKg == 9.50
+    print(f"  ✅ Reverse Scrap Auction: Top spot bid accepted at ₹{bid_res.highestBidPerKg:.2f}/kg by {bid_res.leadingBidder}")
+
+    # 5. Test Trust-Weigh Digital Escrow
+    escrow_req = WeighbridgeVerificationRequest(
+        lotId="lot-804",
+        grossWeightKg=14500,
+        tareWeightKg=10000,
+        buyerPlantName="Indore EcoAlloys Foundry"
+    )
+    escrow_res = await verify_weighbridge_and_release(escrow_req)
+    assert escrow_res.escrowReleased is True
+    assert escrow_res.platformFeeRupees > 0
+    print(f"  ✅ Trust-Weigh Escrow: Net payout ₹{escrow_res.netSellerDisbursementRupees:,.2f} released (5% Platform Fee: ₹{escrow_res.platformFeeRupees:,.2f})")
+
+    print("\n🎉 ALL 5 CORE BACKEND MODULES + 2 MACHINE LEARNING ENGINES FULLY VERIFIED (100% PASSING)!")
+
+if __name__ == "__main__":
+    asyncio.run(run_direct_smoke_tests())
