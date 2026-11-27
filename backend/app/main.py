@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow
+from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow, factorymesh
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -12,6 +12,7 @@ app = FastAPI(
     
     * **Micro-Salvage Engine:** Visual AI PCB component detection, ChipHealth defect audit, and repair bounty matching.
     * **Macro-Symbiosis Engine:** Industrial byproduct matching (Kalundborg matrix), reverse scrap auction, and Google Maps corridor logistics.
+    * **FactoryMesh Capacity Sharing:** Real-time idle machinery slot booking for byproduct pre-processing.
     * **Commercial Escrow:** Trust-Weigh digital weighbridge verification and 5% commission settlement.
     """,
     docs_url="/docs",
@@ -33,6 +34,7 @@ app.include_router(symbiosis.router, prefix=settings.API_V1_STR)
 app.include_router(auction.router, prefix=settings.API_V1_STR)
 app.include_router(corridor_gis.router, prefix=settings.API_V1_STR)
 app.include_router(escrow.router, prefix=settings.API_V1_STR)
+app.include_router(factorymesh.router, prefix=settings.API_V1_STR)
 
 @app.get("/")
 async def root():
@@ -49,5 +51,12 @@ async def health_check():
     return {
         "status": "HEALTHY",
         "version": settings.VERSION,
-        "activeEngines": ["PCB_VISION_AI", "SYMBIOSIS_MATCHMAKER", "CORRIDOR_GIS", "REVERSE_AUCTION", "DIGITAL_ESCROW"]
+        "activeEngines": [
+            "PCB_VISION_AI", 
+            "SYMBIOSIS_MATCHMAKER", 
+            "CORRIDOR_GIS", 
+            "REVERSE_AUCTION_WEBSOCKETS", 
+            "FACTORYMESH_SHARING",
+            "DIGITAL_ESCROW"
+        ]
     }

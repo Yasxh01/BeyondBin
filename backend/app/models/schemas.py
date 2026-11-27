@@ -118,3 +118,34 @@ class ArbitrageMLResponse(BaseModel):
     processingRecommendation: str
     modelConfidenceR2: float
 
+class MachineSlot(BaseModel):
+    id: str
+    plantId: str
+    plantName: str
+    sector: str
+    machineType: str
+    idleTimeWindow: str
+    hourlyRateRupees: float
+    capacityKgPerHour: float
+    status: str = "AVAILABLE"  # AVAILABLE | BOOKED
+
+class MachineSlotBookingCreate(BaseModel):
+    slotId: str
+    bookingPlantName: str
+    byproductCategory: ByproductCategory
+    tonnageToProcessKg: float = Field(..., gt=0)
+    hoursRequested: int = Field(default=2, ge=1, le=8)
+
+class MachineSlotBookingResponse(BaseModel):
+    bookingId: str
+    slotId: str
+    machineType: str
+    hostPlantName: str
+    clientPlantName: str
+    hoursBooked: int
+    totalCostRupees: float
+    status: str
+    bookingCode: str
+    timestamp: str
+
+
