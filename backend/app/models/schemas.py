@@ -203,4 +203,21 @@ class CorridorESGLedgerResponse(BaseModel):
     cpcbComplianceRatePercent: float
     timestamp: str
 
+class WhatsAppWebhookRequest(BaseModel):
+    fromNumber: str = Field(default="whatsapp:+919826012345", validation_alias=AliasChoices("fromNumber", "From", "sender"))
+    body: str = Field(default="भैया इन्वर्टर प्लेट का क्या भाव मिलेगा", validation_alias=AliasChoices("body", "Body", "message", "text"))
+    mediaUrl: Optional[str] = Field(default=None, validation_alias=AliasChoices("mediaUrl", "MediaUrl0", "imageUrl", "image_url"))
+
+    model_config = ConfigDict(populate_by_name=True)
+
+class WhatsAppWebhookResponse(BaseModel):
+    recipientPhone: str
+    senderBot: str = "Kabaad-AI (Indore-Pithampur Corridor)"
+    replyText: str
+    audioScriptHindi: str
+    arbitrageGainMultiplier: Optional[float] = None
+    recommendedBuyerMarket: str
+    action: str
+    timestamp: str
+
 

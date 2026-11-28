@@ -15,6 +15,7 @@ from app.routers.pcb_vision import inspect_chip_defect
 from app.routers.factorymesh import list_available_machine_slots, book_machine_capacity_slot
 from app.routers.voice_nlp import process_voice_query
 from app.routers.esg_ledger import get_corridor_esg_ledger
+from app.routers.webhook import incoming_whatsapp_message, simulate_whatsapp_dialogue
 from app.services.ml_models.pcb_classifier import pcb_defect_classifier
 from app.services.ml_models.arbitrage_predictor import symbiosis_arbitrage_predictor
 from app.models.schemas import (
@@ -24,7 +25,8 @@ from app.models.schemas import (
     WeighbridgeVerificationRequest,
     ArbitrageMLRequest,
     MachineSlotBookingCreate,
-    VoiceQueryRequest
+    VoiceQueryRequest,
+    WhatsAppWebhookRequest
 )
 
 async def run_direct_smoke_tests():
@@ -89,21 +91,25 @@ async def run_direct_smoke_tests():
     print(f"  ✅ Corridor GIS & Routing: {len(plants)} plants loaded (Pithampur Freight: ₹{route['estimatedFreightRupees']} for {route['distanceKm']} km)")
 
     # 4. Test Reverse Scrap Auction (REST + WebSocket Broadcast Manager)
+    from app.models.database import get_auction_lot
+    existing_lot = get_auction_lot("lot-804")
+    current_high = existing_lot["highestBid"] if existing_lot else 8.50
+    new_bid_amount = round(current_high + 0.25, 2)
+
     bid_req = AuctionBidCreate(
         lotId="lot-804",
         bidderName="Indore EcoAlloys Foundry",
         plantSector="Pithampur Sector 1",
-        amountPerKg=9.50
+        amountPerKg=new_bid_amount
     )
     bid_res = await submit_spot_bid(bid_req)
-    assert bid_res.highestBidPerKg == 9.50
+    assert bid_res.highestBidPerKg == new_bid_amount
     assert auction_ws_manager is not None
 
     # Verify SQLite persistent record
-    from app.models.database import get_auction_lot
     db_lot = get_auction_lot("lot-804")
     assert db_lot is not None
-    assert db_lot["highestBid"] == 9.50
+    assert db_lot["highestBid"] == new_bid_amount
     print(f"  ✅ Reverse Scrap Auction & SQLite: Top spot bid ₹{bid_res.highestBidPerKg:.2f}/kg persisted to symbiomesh.db by {bid_res.leadingBidder}")
 
     # 5. Test FactoryMesh Machine Slot Booking Engine
@@ -153,7 +159,19 @@ async def run_direct_smoke_tests():
     assert esg_res.cpcbComplianceRatePercent > 90.0
     print(f"  ✅ Corridor ESG Ledger: {esg_res.totalMonthlyTonnageDivertedKg:,.0f} kg/mo Diverted across {esg_res.activePlantsCount} plants (CO2 Avoided: {esg_res.totalMonthlyCO2AvoidedMT} MT/mo)")
 
-    print("\n🎉 ALL 9 BACKEND MODULES + 2 MACHINE LEARNING ENGINES + WEBSOCKETS VERIFIED (100% PASSING)!")
+    # 10. Test WhatsApp Omnichannel Webhook & Kabaad-AI Simulator
+    wa_req = WhatsAppWebhookRequest(
+        fromNumber="whatsapp:+919826012345",
+        body="Bhaiya, purani inverter plate aayi hai. Jalayein ya bechein?"
+    )
+    wa_res = await incoming_whatsapp_message(wa_req)
+    assert wa_res.arbitrageGainMultiplier == 12.0
+    assert "सिल्वर सैंक्टोरम" in wa_res.replyText
+    sim_res = await simulate_whatsapp_dialogue("pcb_salvage")
+    assert sim_res["status"] == "SIMULATION_SUCCESS"
+    print(f"  ✅ WhatsApp Kabaad-AI Webhook: Inbound query parsed -> Arbitrage Multiplier {wa_res.arbitrageGainMultiplier}x | Action: {wa_res.action} (Interactive Simulator Verified)")
+
+    print("\n🎉 ALL 10 BACKEND MODULES + 2 MACHINE LEARNING ENGINES + WEBSOCKETS + SQLITE PERSISTENCE VERIFIED (100% PASSING)!")
 
 if __name__ == "__main__":
     asyncio.run(run_direct_smoke_tests())

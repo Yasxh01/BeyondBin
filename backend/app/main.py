@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow, factorymesh, esg_ledger, voice_nlp
+from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow, factorymesh, esg_ledger, voice_nlp, webhook
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -16,6 +16,7 @@ app = FastAPI(
     * **Commercial Escrow:** Trust-Weigh digital weighbridge verification and 5% commission settlement.
     * **Bilingual Voice NLP:** Vernacular Hindi/Hinglish Kabaad-AI conversational broker for informal recyclers.
     * **Corridor ESG Ledger:** Real-time CPCB compliance tracking, Scope 3 CO2 abatement, and landfill diversion ledger.
+    * **WhatsApp Kabaad-AI Webhook:** Omnichannel Twilio / Meta Cloud API gateway for vernacular scrap inquiries.
     """,
     docs_url="/docs",
     redoc_url="/redoc"
@@ -40,6 +41,7 @@ app.include_router(escrow.router, prefix=settings.API_V1_STR)
 app.include_router(factorymesh.router, prefix=settings.API_V1_STR)
 app.include_router(esg_ledger.router, prefix=settings.API_V1_STR)
 app.include_router(voice_nlp.router, prefix=settings.API_V1_STR)
+app.include_router(webhook.router, prefix=settings.API_V1_STR)
 
 @app.get("/")
 async def root():
@@ -64,6 +66,7 @@ async def health_check():
             "FACTORYMESH_SHARING",
             "DIGITAL_ESCROW",
             "BILINGUAL_VOICE_NLP",
-            "ESG_CIRCULARITY_LEDGER"
+            "ESG_CIRCULARITY_LEDGER",
+            "WHATSAPP_KABAAD_AI_WEBHOOK"
         ]
     }
