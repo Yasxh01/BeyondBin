@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from typing import List, Dict
 from app.models.schemas import AuctionBidCreate, AuctionBidResponse
+from app.models.database import get_auction_lot, save_auction_bid
 import datetime
 import json
 
@@ -57,8 +58,12 @@ async def get_active_auction_lots():
 async def get_active_bids(lot_id: str = "LOT-PTH-402"):
     """
     Returns active bids for the live scrap auction room.
-    Matches LOT-PTH-402 or lot-804.
+    Matches LOT-PTH-402 or lot-804 from SQLite database.
     """
+    db_lot = get_auction_lot(lot_id)
+    if db_lot:
+        return {"bids": db_lot.get("bids", []), "highestBid": db_lot.get("highestBid"), "lotId": lot_id}
+
     lot = AUCTION_STATE.get(lot_id) or AUCTION_STATE.get("lot-804")
     if not lot:
         return {"bids": []}
@@ -66,29 +71,35 @@ async def get_active_bids(lot_id: str = "LOT-PTH-402"):
 
 @router.get("/lots/{lot_id}")
 async def get_lot_details(lot_id: str):
+    db_lot = get_auction_lot(lot_id)
+    if db_lot:
+        return db_lot
+
     lot = AUCTION_STATE.get(lot_id) or AUCTION_STATE.get("lot-804")
     if not lot:
         raise HTTPException(status_code=404, detail="Auction lot not found")
     return lot
 
 async def process_bid(bid: AuctionBidCreate) -> AuctionBidResponse:
-    target_lot_id = bid.lotId if bid.lotId in AUCTION_STATE else "lot-804"
-    lot = AUCTION_STATE.get(target_lot_id)
-    if not lot:
-        raise HTTPException(status_code=404, detail="Auction lot not found")
+    target_lot_id = bid.lotId if bid.lotId in AUCTION_STATE or bid.lotId == "LOT-PTH-402" else "lot-804"
+    db_lot = get_auction_lot(target_lot_id)
+    current_high = db_lot["highestBid"] if db_lot else AUCTION_STATE.get(target_lot_id, {}).get("highestBid", 8.5)
 
-    if bid.amountPerKg <= lot["highestBid"]:
+    if bid.amountPerKg <= current_high:
         raise HTTPException(
             status_code=400,
-            detail=f"Bid must exceed current highest bid of ₹{lot['highestBid']:.2f}/kg"
+            detail=f"Bid must exceed current highest bid of ₹{current_high:.2f}/kg"
         )
 
-    # Update in-memory auction state
-    lot["highestBid"] = bid.amountPerKg
-    lot["leadingBidder"] = bid.bidderName
-    now_str = datetime.datetime.now().strftime("%H:%M:%S")
-    new_bid_entry = {"bidder": bid.bidderName, "amount": bid.amountPerKg, "time": now_str}
-    lot["bids"].insert(0, new_bid_entry)
+    # Persist in SQLite
+    updated_state = save_auction_bid(target_lot_id, bid.bidderName, bid.plantSector, bid.amountPerKg)
+    now_str = updated_state["timestamp"]
+
+    # Also update in-memory state
+    if target_lot_id in AUCTION_STATE:
+        AUCTION_STATE[target_lot_id]["highestBid"] = bid.amountPerKg
+        AUCTION_STATE[target_lot_id]["leadingBidder"] = bid.bidderName
+        AUCTION_STATE[target_lot_id]["bids"] = updated_state["bids"]
 
     response = AuctionBidResponse(
         lotId=bid.lotId,
@@ -105,7 +116,7 @@ async def process_bid(bid: AuctionBidCreate) -> AuctionBidResponse:
         "highestBidPerKg": bid.amountPerKg,
         "leadingBidder": bid.bidderName,
         "timestamp": now_str,
-        "bids": lot["bids"]
+        "bids": updated_state["bids"]
     })
 
     return response

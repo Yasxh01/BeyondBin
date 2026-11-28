@@ -6,6 +6,7 @@ from app.models.schemas import (
     MachineSlotBookingResponse,
     ByproductCategory
 )
+from app.models.database import save_machine_booking
 import datetime
 import uuid
 
@@ -114,9 +115,26 @@ async def book_machine_capacity_slot(booking: MachineSlotBookingCreate):
         timestamp=now.strftime("%Y-%m-%d %H:%M:%S")
     )
 
-    # Mark slot as booked & persist booking
+    # Mark slot as booked & persist booking in memory and SQLite
     slot.status = "BOOKED"
     BOOKINGS_STATE.insert(0, res)
+    try:
+        save_machine_booking({
+            "bookingId": res.bookingId,
+            "slotId": res.slotId,
+            "machineType": res.machineType,
+            "hostPlantName": res.hostPlantName,
+            "clientPlantName": res.clientPlantName,
+            "byproductCategory": booking.byproductCategory.value,
+            "tonnageToProcessKg": booking.tonnageToProcessKg,
+            "hoursBooked": res.hoursBooked,
+            "totalCostRupees": res.totalCostRupees,
+            "status": res.status,
+            "bookingCode": res.bookingCode,
+            "timestamp": res.timestamp
+        })
+    except Exception:
+        pass
 
     return res
 

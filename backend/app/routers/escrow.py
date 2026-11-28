@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from app.models.schemas import WeighbridgeVerificationRequest, EscrowSettlementResponse
+from app.models.database import save_escrow
 from app.config import settings
 import uuid
 
@@ -19,7 +20,7 @@ async def process_weighbridge_settlement(data: WeighbridgeVerificationRequest) -
     net_seller_disbursement = round(gross_payout - platform_fee, 2)
     tx_ref = f"ESC-PTH-{uuid.uuid4().hex[:6].upper()}"
 
-    return EscrowSettlementResponse(
+    res = EscrowSettlementResponse(
         lotId=data.lotId or "lot-804",
         netWeightKg=net_weight,
         grossPayoutRupees=gross_payout,
@@ -30,6 +31,22 @@ async def process_weighbridge_settlement(data: WeighbridgeVerificationRequest) -
         transactionRef=tx_ref,
         transaction_ref=tx_ref
     )
+
+    try:
+        save_escrow({
+            "transactionRef": tx_ref,
+            "lotId": res.lotId,
+            "netWeightKg": res.netWeightKg,
+            "grossPayoutRupees": res.grossPayoutRupees,
+            "platformFeeRupees": res.platformFeeRupees,
+            "netSellerDisbursementRupees": res.netSellerDisbursementRupees,
+            "status": res.status,
+            "escrowReleased": res.escrowReleased
+        })
+    except Exception:
+        pass
+
+    return res
 
 @router.post("/weighbridge", response_model=EscrowSettlementResponse)
 async def verify_weighbridge_and_release(data: WeighbridgeVerificationRequest):

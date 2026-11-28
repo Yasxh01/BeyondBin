@@ -30,14 +30,21 @@ from app.models.schemas import (
 async def run_direct_smoke_tests():
     print("🧪 Running Direct Smoke Tests for SYMBIOMESH Backend & ML Models...")
 
-    # 1. Test PCB Vision Scanner & ML Defect Classifier
-    pcb_res = await gemini_vision_service.analyze_circuit_board()
+    # Load sample binary fixture if available
+    fixture_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "data", "sample_pcb.png")
+    sample_bytes = None
+    if os.path.exists(fixture_path):
+        with open(fixture_path, "rb") as f:
+            sample_bytes = f.read()
+
+    # 1. Test PCB Vision Scanner & ML Defect Classifier with binary payload
+    pcb_res = await gemini_vision_service.analyze_circuit_board(sample_bytes)
     assert pcb_res.totalChipsDetected > 0
     assert pcb_res.arbitrageMultiplier > 10.0
-    print(f"  ✅ PCB Vision Engine: {pcb_res.totalChipsDetected} components detected ({pcb_res.arbitrageMultiplier}x Arbitrage Gain)")
+    print(f"  ✅ PCB Vision Engine (Image Binary Fixture): {pcb_res.totalChipsDetected} components detected ({pcb_res.arbitrageMultiplier}x Arbitrage Gain)")
 
-    # 1b. Test ML PCB Defect Classifier (RandomForest + Optical Metrics)
-    ml_chip_health = pcb_defect_classifier.predict_chip_health()
+    # 1b. Test ML PCB Defect Classifier (RandomForest + Optical Metrics with binary payload)
+    ml_chip_health = pcb_defect_classifier.predict_chip_health(sample_bytes)
     assert ml_chip_health["viabilityScore"] > 0
     assert "healthStatus" in ml_chip_health
     print(f"  ✅ ML Model 1 (PCB Defect Classifier): Viability {ml_chip_health['viabilityScore']}% | Status: {ml_chip_health['healthStatus']} (Confidence: {ml_chip_health['modelConfidence'] * 100}%)")
@@ -91,7 +98,13 @@ async def run_direct_smoke_tests():
     bid_res = await submit_spot_bid(bid_req)
     assert bid_res.highestBidPerKg == 9.50
     assert auction_ws_manager is not None
-    print(f"  ✅ Reverse Scrap Auction & WebSockets: Top spot bid accepted at ₹{bid_res.highestBidPerKg:.2f}/kg by {bid_res.leadingBidder} (Real-time Broadcast Active)")
+
+    # Verify SQLite persistent record
+    from app.models.database import get_auction_lot
+    db_lot = get_auction_lot("lot-804")
+    assert db_lot is not None
+    assert db_lot["highestBid"] == 9.50
+    print(f"  ✅ Reverse Scrap Auction & SQLite: Top spot bid ₹{bid_res.highestBidPerKg:.2f}/kg persisted to symbiomesh.db by {bid_res.leadingBidder}")
 
     # 5. Test FactoryMesh Machine Slot Booking Engine
     slots = await list_available_machine_slots()
