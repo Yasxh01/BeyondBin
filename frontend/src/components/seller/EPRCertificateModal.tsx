@@ -1,6 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { SymbioMeshAPI } from '../../services/api';
+import { EPRCertificateVerificationResponse } from '../../types';
 
 export interface MaterialPassportResponse {
   id: string;
@@ -20,16 +22,26 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
   passport,
   onClose,
 }) => {
-  const hash = `0x7a89b...${passport.id.slice(-6)}`;
+  const [verifying, setVerifying] = useState<boolean>(false);
+  const [verification, setVerification] = useState<EPRCertificateVerificationResponse | null>(null);
+
+  const hash = verification?.auditHash || `0x7a89b...${passport.id.slice(-6)}`;
   const co2Avoided = ((passport.monthlyTonnageKg * 9.2) / 1000.0).toFixed(1);
 
+  const handleVerifyOnCPCB = async () => {
+    setVerifying(true);
+    const res = await SymbioMeshAPI.verifyEPR(passport.id);
+    setVerification(res);
+    setVerifying(false);
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm overflow-y-auto">
       <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-emerald-500/50 bg-slate-900 p-6 shadow-2xl">
         <div className="flex items-start justify-between border-b border-slate-800 pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/20 text-xs font-bold text-emerald-300">
-              EPR
+              CPCB
             </div>
             <div>
               <h3 className="text-lg font-bold uppercase tracking-wide text-white">
@@ -49,7 +61,7 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
           </button>
         </div>
 
-        <div className="my-6 space-y-4 rounded-xl border border-emerald-500/20 bg-slate-950/70 p-5 font-mono text-xs text-slate-300">
+        <div className="my-5 space-y-3.5 rounded-xl border border-emerald-500/20 bg-slate-950/70 p-5 font-mono text-xs text-slate-300">
           <div className="flex justify-between border-b border-slate-800 pb-2">
             <span className="text-slate-400">PASSPORT REGISTRATION ID:</span>
             <span className="font-bold text-emerald-400">{passport.id}</span>
@@ -88,20 +100,38 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
 
           <div className="flex justify-between pt-1">
             <span className="text-slate-400">CRYPTOGRAPHIC AUDIT HASH:</span>
-            <span className="font-mono text-slate-400">{hash}</span>
+            <span className="font-mono text-slate-400 truncate max-w-[260px]">{hash}</span>
           </div>
+
+          {/* Live CPCB Verification Badge */}
+          {verification && (
+            <div className="mt-3 p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-lg space-y-1 text-[11px] text-emerald-300">
+              <div className="flex items-center gap-1.5 font-bold text-emerald-400">
+                <span>🛡️</span> CPCB CENTRAL PORTAL VERIFIED (TAMPER-PROOF)
+              </div>
+              <div>Registration No: <strong>{verification.cpcbRegistrationNo}</strong></div>
+              <div>Blockchain Audit Block: #{verification.blockchainBlockNumber}</div>
+              <div>Timestamp: {verification.issuedAt}</div>
+            </div>
+          )}
         </div>
 
-        <div className="flex items-center justify-between pt-2">
-          <span className="text-[11px] text-slate-500">
-            Validated by SymbioMesh Pithampur Corridor Consortium
-          </span>
+        <div className="flex items-center justify-between pt-2 gap-2">
+          <button
+            type="button"
+            onClick={handleVerifyOnCPCB}
+            disabled={verifying}
+            className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-950/40 px-3.5 py-2 text-xs font-semibold text-teal-300 transition hover:bg-teal-900/60 disabled:opacity-50"
+          >
+            {verifying ? 'Querying CPCB Registry...' : '🔍 Live CPCB Cryptographic Verify'}
+          </button>
+
           <button
             type="button"
             onClick={() => window.print()}
             className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
           >
-            Print Certificate
+            Print Official Certificate
           </button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SymbioMeshAPI } from '../../services/api';
-import { PCBScanResponse, DetectedChip } from '../../types';
+import { PCBScanResponse, DetectedChip, ChipDefectInferenceResponse } from '../../types';
 
 interface PCBScannerProps {
   onClose?: () => void;
@@ -10,6 +10,8 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
   const [scanResult, setScanResult] = useState<PCBScanResponse | null>(null);
   const [selectedChip, setSelectedChip] = useState<DetectedChip | null>(null);
   const [loading, setLoading] = useState(false);
+  const [defectInference, setDefectInference] = useState<ChipDefectInferenceResponse | null>(null);
+  const [defectLoading, setDefectLoading] = useState(false);
 
   useEffect(() => {
     loadDefaultScan();
@@ -33,7 +35,33 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
       if (res.chips && res.chips.length > 0) {
         setSelectedChip(res.chips[0]);
       }
+      setDefectInference(null);
       setLoading(false);
+    }
+  };
+
+  const handleSelectChip = (chip: DetectedChip) => {
+    setSelectedChip(chip);
+    setDefectInference(null);
+  };
+
+  const handleRunDefectInference = async (chip: DetectedChip) => {
+    setDefectLoading(true);
+    try {
+      const isBad = chip.healthStatus !== 'HEALTHY';
+      const inference = await SymbioMeshAPI.inspectChipDefect({
+        part_number: chip.partNumber,
+        thermal_scorch_score: isBad ? 0.72 : 0.08,
+        pin_corrosion_score: isBad ? 0.45 : 0.06,
+        micro_fracture_risk: isBad ? 0.38 : 0.04,
+        surface_scratch_index: isBad ? 0.50 : 0.10,
+        electrical_short_prob: isBad ? 0.42 : 0.02,
+      });
+      setDefectInference(inference);
+    } catch (err) {
+      console.error("Defect classification failed:", err);
+    } finally {
+      setDefectLoading(false);
     }
   };
 
@@ -85,7 +113,7 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
                 return (
                   <div
                     key={chip.id}
-                    onClick={() => setSelectedChip(chip)}
+                    onClick={() => handleSelectChip(chip)}
                     style={{ top, left, width, height }}
                     className={`absolute border-2 rounded cursor-pointer transition-all flex flex-col justify-between p-1 text-[10px] ${
                       isSelected
@@ -151,6 +179,64 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
                     <span className="text-slate-400">Salvage Bounty Value:</span>
                     <span className="text-emerald-400 font-bold text-sm">₹{selectedChip.salvageBountyRupees.toFixed(2)}</span>
                   </div>
+                </div>
+
+                {/* ML Chip Defect Classification Engine */}
+                <div className="pt-2 border-t border-slate-800/80 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-indigo-300 flex items-center gap-1.5">
+                      <span>🤖</span> ML Defect Classifier
+                    </span>
+                    <button
+                      onClick={() => handleRunDefectInference(selectedChip)}
+                      disabled={defectLoading}
+                      className="px-2.5 py-1 bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-indigo-200 text-[10px] font-semibold rounded-lg transition"
+                    >
+                      {defectLoading ? 'Classifying...' : '⚡ Run ML Inference'}
+                    </button>
+                  </div>
+
+                  {defectInference && (
+                    <div className="bg-slate-900 border border-indigo-500/40 rounded-lg p-2.5 text-[11px] space-y-1.5 animate-fadeIn">
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-400">Risk Assessment:</span>
+                        <span className={`px-2 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] ${
+                          defectInference.defect_risk_category === 'PRISTINE'
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                            : defectInference.defect_risk_category === 'MINOR_BLEMISH'
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                            : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        }`}>
+                          {defectInference.defect_risk_category}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-slate-300">
+                        <span>Viability Probability:</span>
+                        <span className="font-mono font-bold text-emerald-400">
+                          {(defectInference.viability_probability * 100).toFixed(1)}% (Confidence: {defectInference.confidence_pct}%)
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-slate-300">
+                        <span>Thermal Scorch:</span>
+                        <span className={`font-semibold ${defectInference.thermal_scorch_detected ? 'text-rose-400' : 'text-emerald-400'}`}>
+                          {defectInference.thermal_scorch_detected ? '⚠️ Scorch Detected' : '✅ None Detected'}
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        <span className="text-indigo-400 font-medium">Route: </span>
+                        {defectInference.recommended_destination}
+                      </div>
+                      {defectInference.defect_observations.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {defectInference.defect_observations.map((obs, idx) => (
+                            <span key={idx} className="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded text-[9px] border border-slate-700">
+                              {obs}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <button

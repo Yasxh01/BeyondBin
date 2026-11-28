@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCheck, Mic, Pause, Play, Volume2 } from 'lucide-react';
+import { CheckCheck, Mic, Pause, Play, Volume2, Send, MessageSquare, Bot } from 'lucide-react';
+import { SymbioMeshAPI } from '../../services/api';
+import { VoiceQueryResponse, WhatsAppSimulationDialogue } from '../../types';
 
 interface VoiceClip {
   id: string;
@@ -36,11 +38,22 @@ const WAVEFORM_BARS = [
 ];
 
 export default function VoiceAssistant() {
+  const [activeTab, setActiveTab] = useState<'clips' | 'nlp' | 'whatsapp'>('clips');
   const [activeClipId, setActiveClipId] = useState<string>(VOICE_CLIPS[0].id);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [progressSec, setProgressSec] = useState<number>(0);
   const [playbackRate, setPlaybackRate] = useState<1 | 1.5>(1);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Live NLP state
+  const [queryText, setQueryText] = useState<string>('भैया एल्युमिनियम का भाव क्या है');
+  const [nlpLoading, setNlpLoading] = useState<boolean>(false);
+  const [nlpResult, setNlpResult] = useState<VoiceQueryResponse | null>(null);
+
+  // WhatsApp simulation state
+  const [waScenario, setWaScenario] = useState<'pcb_salvage' | 'scrap_rate'>('pcb_salvage');
+  const [waLoading, setWaLoading] = useState<boolean>(false);
+  const [waDialogue, setWaDialogue] = useState<WhatsAppSimulationDialogue | null>(null);
 
   const activeClip =
     VOICE_CLIPS.find((c) => c.id === activeClipId) ?? VOICE_CLIPS[0];
@@ -60,19 +73,10 @@ export default function VoiceAssistant() {
     return () => stopPlayback();
   }, []);
 
-  const togglePlay = () => {
-    if (isPlaying) {
-      stopPlayback();
-      return;
-    }
-
-    setProgressSec(0);
-    setIsPlaying(true);
-
-    // Speak aloud using Web Speech API (Hindi) when supported
+  const speakText = (text: string) => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(activeClip.hindiText);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'hi-IN';
       utterance.rate = playbackRate;
       const voices = window.speechSynthesis.getVoices();
@@ -85,8 +89,18 @@ export default function VoiceAssistant() {
       };
       window.speechSynthesis.speak(utterance);
     }
+  };
 
-    // Visual waveform progress timer (ensures demo works even without OS TTS voices)
+  const togglePlay = () => {
+    if (isPlaying) {
+      stopPlayback();
+      return;
+    }
+
+    setProgressSec(0);
+    setIsPlaying(true);
+    speakText(activeClip.hindiText);
+
     const stepMs = 200;
     timerRef.current = setInterval(() => {
       setProgressSec((prev) => {
@@ -100,113 +114,301 @@ export default function VoiceAssistant() {
     }, stepMs);
   };
 
-  const handleSelectClip = (clipId: string) => {
-    stopPlayback();
-    setProgressSec(0);
-    setActiveClipId(clipId);
+  const handleRunVoiceNLP = async () => {
+    if (!queryText.trim()) return;
+    setNlpLoading(true);
+    const res = await SymbioMeshAPI.queryVoiceNLP(queryText.trim());
+    setNlpResult(res);
+    setNlpLoading(false);
+    speakText(res.spokenHindi);
   };
 
-  const progressRatio = Math.min(1, progressSec / activeClip.durationSec);
-  const formatSec = (s: number) => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+  const handleSimulateWhatsApp = async () => {
+    setWaLoading(true);
+    const res = await SymbioMeshAPI.simulateWhatsApp(waScenario);
+    setWaDialogue(res);
+    setWaLoading(false);
+  };
+
+  const currentDuration = activeClip.durationSec;
+  const progressRatio = currentDuration > 0 ? progressSec / currentDuration : 0;
+  const activeBars = Math.floor(progressRatio * WAVEFORM_BARS.length);
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-white">
-            <Volume2 className="h-4 w-4" />
-          </div>
-          <div>
-            <h3 className="text-base font-bold text-slate-900">
-              Kabaad-AI™ Vernacular Voice Copilot
-            </h3>
-            <p className="text-xs text-slate-500">
-              Zero-literacy Hindi/Malwi WhatsApp audio advisor for scrap collectors
-            </p>
-          </div>
+    <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl space-y-5">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/20 px-2.5 py-0.5 text-xs font-semibold text-purple-300 ring-1 ring-purple-400/30">
+            <Volume2 className="h-3.5 w-3.5" />
+            Vernacular Kabaad-AI & WhatsApp Interface
+          </span>
+          <h2 className="mt-1 text-xl font-bold text-white">Bilingual Audio Broker & Omnichannel Gateway</h2>
         </div>
 
-        <div className="flex gap-1.5">
-          {VOICE_CLIPS.map((clip) => (
+        {/* Tab Switcher */}
+        <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+          <button
+            onClick={() => { stopPlayback(); setActiveTab('clips'); }}
+            className={`px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'clips' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            📻 Audio Notes
+          </button>
+          <button
+            onClick={() => { stopPlayback(); setActiveTab('nlp'); }}
+            className={`px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'nlp' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            🎙️ Live Voice NLP
+          </button>
+          <button
+            onClick={() => { stopPlayback(); setActiveTab('whatsapp'); }}
+            className={`px-3 py-1.5 rounded-lg font-medium transition ${
+              activeTab === 'whatsapp' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            💬 WhatsApp Bot
+          </button>
+        </div>
+      </div>
+
+      {/* TAB 1: Pre-Rendered Audio Clips */}
+      {activeTab === 'clips' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {VOICE_CLIPS.map((clip) => (
+              <button
+                key={clip.id}
+                type="button"
+                onClick={() => {
+                  stopPlayback();
+                  setActiveClipId(clip.id);
+                  setProgressSec(0);
+                }}
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                  activeClipId === clip.id
+                    ? 'bg-purple-600 text-white shadow-lg'
+                    : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'
+                }`}
+              >
+                {clip.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Player Card */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5 space-y-4">
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg transition hover:bg-purple-500"
+              >
+                {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 fill-white" />}
+              </button>
+
+              <div className="flex-1">
+                <div className="flex items-end gap-1 h-8">
+                  {WAVEFORM_BARS.map((barHeight, idx) => (
+                    <div
+                      key={idx}
+                      style={{ height: `${barHeight}%` }}
+                      className={`flex-1 rounded-full transition-colors ${
+                        idx < activeBars ? 'bg-purple-400' : 'bg-slate-700'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setPlaybackRate((prev) => (prev === 1 ? 1.5 : 1))}
+                className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-mono text-purple-300 border border-purple-500/30"
+              >
+                {playbackRate}x
+              </button>
+            </div>
+
+            {/* Translation Script */}
+            <div className="p-3.5 bg-slate-900 border border-slate-800 rounded-xl space-y-2 text-xs">
+              <div>
+                <span className="text-[10px] uppercase font-mono text-purple-400 block mb-0.5">Hindi Spoken Note:</span>
+                <p className="text-white font-medium text-sm leading-relaxed">{activeClip.hindiText}</p>
+              </div>
+              <div className="border-t border-slate-800 pt-2">
+                <span className="text-[10px] uppercase font-mono text-slate-400 block mb-0.5">English Parallel Gloss:</span>
+                <p className="text-slate-300 italic">{activeClip.englishGloss}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: Live NLP Query Engine */}
+      {activeTab === 'nlp' && (
+        <div className="space-y-4">
+          <div className="p-4 bg-slate-950/70 border border-slate-800 rounded-xl space-y-3">
+            <label className="text-xs text-slate-300 font-semibold block">
+              Ask Any Scrap or Industrial Query in Hindi or English:
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={queryText}
+                onChange={(e) => setQueryText(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleRunVoiceNLP()}
+                placeholder="e.g. bhaiya aluminum ka kya rate hai? / bhatti khali hai kya?"
+                className="flex-1 bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-purple-500"
+              />
+              <button
+                type="button"
+                disabled={nlpLoading}
+                onClick={handleRunVoiceNLP}
+                className="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow transition disabled:opacity-50"
+              >
+                <Send className="h-3.5 w-3.5" />
+                {nlpLoading ? 'Processing...' : 'Ask Kabaad-AI'}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-400">
+              <span>Quick Triggers:</span>
+              <button
+                type="button"
+                onClick={() => setQueryText('भैया एल्युमिनियम का भाव क्या है')}
+                className="underline hover:text-purple-300"
+              >
+                "एल्युमिनियम स्क्रैप रेट"
+              </button>
+              <span>•</span>
+              <button
+                type="button"
+                onClick={() => setQueryText('भट्टी खाली है क्या पीथमपुर में')}
+                className="underline hover:text-purple-300"
+              >
+                "खाली भट्टी स्लॉट"
+              </button>
+              <span>•</span>
+              <button
+                type="button"
+                onClick={() => setQueryText('पुराना इन्वर्टर बोर्ड आया है')}
+                className="underline hover:text-purple-300"
+              >
+                "इन्वर्टर प्लेट आईसी"
+              </button>
+            </div>
+          </div>
+
+          {nlpResult && (
+            <div className="p-4 bg-purple-950/40 border border-purple-500/30 rounded-xl space-y-2 text-xs">
+              <div className="flex justify-between items-center border-b border-purple-500/20 pb-2">
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded">
+                  Intent: {nlpResult.intent}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => speakText(nlpResult.spokenHindi)}
+                  className="inline-flex items-center gap-1 text-[11px] text-purple-300 hover:text-white"
+                >
+                  <Volume2 className="h-3.5 w-3.5" /> Speak Aloud
+                </button>
+              </div>
+
+              <div>
+                <span className="text-[10px] uppercase font-mono text-purple-400 block">Spoken Answer:</span>
+                <p className="text-white font-medium text-sm mt-0.5">{nlpResult.spokenHindi}</p>
+              </div>
+
+              <div className="border-t border-purple-500/20 pt-2">
+                <span className="text-[10px] uppercase font-mono text-slate-400 block">English Context:</span>
+                <p className="text-slate-300 mt-0.5">{nlpResult.spokenEnglish}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 3: WhatsApp Omnichannel Bot Simulation */}
+      {activeTab === 'whatsapp' && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <label className="text-xs text-slate-400">Select Test Scenario:</label>
+              <select
+                value={waScenario}
+                onChange={(e) => setWaScenario(e.target.value as any)}
+                className="bg-slate-950 border border-slate-700 text-white rounded-lg p-1.5 text-xs focus:outline-none"
+              >
+                <option value="pcb_salvage">E-Waste / PCB Inverter Salvage (12x Gain)</option>
+                <option value="scrap_rate">Aluminum Swarf Corridor Spot Rate</option>
+              </select>
+            </div>
+
             <button
-              key={clip.id}
               type="button"
-              onClick={() => handleSelectClip(clip.id)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                clip.id === activeClipId
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              disabled={waLoading}
+              onClick={handleSimulateWhatsApp}
+              className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold transition"
             >
-              {clip.id === 'pitch-3sec' ? '3s Pitch Clip' : 'Full Voice Note'}
+              {waLoading ? 'Querying Bot...' : '▶ Simulate Inbound WhatsApp Msg'}
             </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Simulated WhatsApp Voice Bubble */}
-      <div className="mt-4 rounded-2xl rounded-tl-sm bg-emerald-50 p-4 ring-1 ring-emerald-200">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={isPlaying ? 'Pause voice note' : 'Play voice note'}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow transition hover:bg-emerald-700"
-          >
-            {isPlaying ? (
-              <Pause className="h-5 w-5" />
-            ) : (
-              <Play className="ml-0.5 h-5 w-5" />
-            )}
-          </button>
-
-          {/* Animated Waveform */}
-          <div className="flex-1">
-            <div className="flex h-8 items-center gap-1">
-              {WAVEFORM_BARS.map((height, idx) => {
-                const filled = idx / WAVEFORM_BARS.length <= progressRatio;
-                return (
-                  <span
-                    key={idx}
-                    style={{ height: `${height}%` }}
-                    className={`w-1.5 flex-1 rounded-full transition-colors ${
-                      filled ? 'bg-emerald-600' : 'bg-emerald-200'
-                    } ${isPlaying ? 'animate-pulse' : ''}`}
-                  />
-                );
-              })}
-            </div>
-            <div className="mt-1 flex items-center justify-between text-[11px] font-medium text-emerald-800">
-              <span>
-                {formatSec(progressSec)} / {formatSec(activeClip.durationSec)}
-              </span>
-              <span className="inline-flex items-center gap-1 text-teal-700">
-                <Mic className="h-3 w-3" />
-                Hindi / Malwi • WhatsApp Voice
-                <CheckCheck className="h-3.5 w-3.5 text-teal-600" />
-              </span>
-            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setPlaybackRate((r) => (r === 1 ? 1.5 : 1))}
-            className="rounded-full bg-emerald-200/70 px-2.5 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-200"
-          >
-            {playbackRate}x
-          </button>
-        </div>
+          {/* WhatsApp Chat Container */}
+          <div className="rounded-2xl border border-slate-800 bg-[#0b141a] p-4 space-y-3 min-h-[220px]">
+            <div className="text-center">
+              <span className="px-2.5 py-0.5 bg-slate-800 text-[10px] text-slate-400 rounded-full font-mono">
+                WhatsApp Webhook End-to-End Simulation • +91 98260 12345
+              </span>
+            </div>
 
-        {/* Transcript & Translation */}
-        <div className="mt-3 border-t border-emerald-200/80 pt-3">
-          <p className="text-sm font-medium leading-relaxed text-slate-900">
-            “{activeClip.hindiText}”
-          </p>
-          <p className="mt-1 text-xs italic text-slate-600">
-            Translation: {activeClip.englishGloss}
-          </p>
+            {waDialogue ? (
+              <div className="space-y-3">
+                {/* Incoming User Bubble */}
+                <div className="flex justify-end">
+                  <div className="max-w-xs rounded-2xl bg-[#005c4b] p-3 text-xs text-white shadow">
+                    <p>{waDialogue.whatsappDialogue.vendorIncomingMessage.text}</p>
+                    <span className="text-[9px] text-slate-300 block text-right mt-1">
+                      {waDialogue.whatsappDialogue.vendorIncomingMessage.timestamp}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Outbound Kabaad-AI Bubble */}
+                <div className="flex justify-start">
+                  <div className="max-w-md rounded-2xl bg-[#202c33] p-3 text-xs text-slate-100 shadow border border-slate-800 space-y-2">
+                    <div className="flex items-center gap-1.5 font-bold text-emerald-400 text-[11px]">
+                      <Bot className="h-3.5 w-3.5" />
+                      {waDialogue.whatsappDialogue.kabaadAIBotReply.sender}
+                    </div>
+                    <p className="whitespace-pre-line leading-relaxed">
+                      {waDialogue.whatsappDialogue.kabaadAIBotReply.text}
+                    </p>
+                    <div className="pt-1 border-t border-slate-700/60 flex items-center justify-between text-[10px] text-slate-400">
+                      <span>Destination: {waDialogue.whatsappDialogue.kabaadAIBotReply.recommendedDestination}</span>
+                      <button
+                        type="button"
+                        onClick={() => speakText(waDialogue.whatsappDialogue.kabaadAIBotReply.voiceNoteHindi)}
+                        className="text-purple-300 hover:text-white flex items-center gap-1"
+                      >
+                        <Volume2 className="h-3 w-3" /> Voice Note
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="py-10 text-center text-xs text-slate-500 font-mono">
+                Click "Simulate Inbound WhatsApp Msg" to trigger live Twilio/Meta webhook response from backend.
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

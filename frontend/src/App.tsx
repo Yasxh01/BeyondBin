@@ -5,17 +5,20 @@ import SellerDashboard from './components/seller/SellerDashboard';
 import AuctionRoom from './components/buyer/AuctionRoom';
 import TrustWeighStepper from './components/buyer/TrustWeighStepper';
 import VoiceAssistant from './components/buyer/VoiceAssistant';
+import FactoryMeshSlots from './components/buyer/FactoryMeshSlots';
+import ESGLedgerModal from './components/shared/ESGLedgerModal';
 import PCBScanner from './components/shared/PCBScanner';
 import CorridorMap from './components/shared/CorridorMap';
 
 export const App: React.FC = () => {
   const [activeView, setActiveView] = useState<'buyer' | 'seller' | 'pcb' | 'gis'>('buyer');
-  const [buyerSubTab, setBuyerSubTab] = useState<'catalog' | 'auction' | 'escrow' | 'voice'>('catalog');
+  const [buyerSubTab, setBuyerSubTab] = useState<'catalog' | 'auction' | 'escrow' | 'voice' | 'factorymesh'>('catalog');
+  const [isESGOpen, setIsESGOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-slate-950">
       {/* Top Navbar */}
-      <Navbar activeView={activeView} setActiveView={setActiveView} />
+      <Navbar activeView={activeView} setActiveView={setActiveView} onOpenESG={() => setIsESGOpen(true)} />
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
@@ -66,6 +69,17 @@ export const App: React.FC = () => {
               >
                 🎙️ Kabaad-AI Voice Assistant
               </button>
+
+              <button
+                onClick={() => setBuyerSubTab('factorymesh')}
+                className={`px-4 py-2 rounded-lg text-xs font-semibold transition ${
+                  buyerSubTab === 'factorymesh'
+                    ? 'bg-cyan-600 text-white shadow'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                ⚙️ FactoryMesh Capacity
+              </button>
             </div>
 
             {/* Sub-tab view rendering */}
@@ -82,9 +96,13 @@ export const App: React.FC = () => {
             )}
 
             {buyerSubTab === 'voice' && (
-              <div className="max-w-2xl mx-auto">
+              <div className="max-w-3xl mx-auto">
                 <VoiceAssistant />
               </div>
+            )}
+
+            {buyerSubTab === 'factorymesh' && (
+              <FactoryMeshSlots />
             )}
           </div>
         )}
@@ -99,6 +117,9 @@ export const App: React.FC = () => {
           <CorridorMap />
         )}
       </main>
+
+      {/* Corridor Circularity ESG Ledger Modal */}
+      <ESGLedgerModal isOpen={isESGOpen} onClose={() => setIsESGOpen(false)} />
 
       {/* Bottom Corridor Footer */}
       <footer className="border-t border-slate-900 bg-slate-950/60 py-6 text-center text-xs text-slate-500">

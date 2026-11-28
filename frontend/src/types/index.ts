@@ -109,4 +109,122 @@ export interface EscrowSettlementResponse {
   netSellerDisbursementRupees: number;
   status: string;
   escrowReleased: boolean;
+  transactionRef?: string;
+  transaction_ref?: string;
+}
+
+export interface MachineSlot {
+  id: string;
+  plantId: string;
+  plantName: string;
+  sector: string;
+  machineType: string;
+  idleTimeWindow: string;
+  hourlyRateRupees: number;
+  capacityKgPerHour: number;
+  status: 'AVAILABLE' | 'BOOKED';
+}
+
+export interface MachineSlotBookingCreate {
+  slotId: string;
+  bookingPlantName: string;
+  byproductCategory: ByproductCategory;
+  tonnageToProcessKg: number;
+  hoursRequested: number;
+}
+
+export interface MachineSlotBookingResponse {
+  bookingId: string;
+  slotId: string;
+  machineType: string;
+  hostPlantName: string;
+  clientPlantName: string;
+  hoursBooked: number;
+  totalCostRupees: number;
+  status: string;
+  bookingCode: string;
+  timestamp: string;
+}
+
+export interface EPRCertificateVerificationResponse {
+  certificateId: string;
+  auditHash: string;
+  generatorPlant: string;
+  recipientPlant: string;
+  byproductStream: string;
+  monthlyTonnageKg: number;
+  annualCO2OffsetMT: number;
+  cpcbRegistrationNo: string;
+  complianceStatus: string;
+  issuedAt: string;
+  isAuthentic: boolean;
+  blockchainBlockNumber: number;
+}
+
+export interface VoiceQueryResponse {
+  query: string;
+  intent: string;
+  spokenHindi: string;
+  spokenEnglish: string;
+  data?: Record<string, any>;
+}
+
+export interface CorridorRouteResponse {
+  originPlant: string;
+  destinationPlant: string;
+  distanceKm: number;
+  transitMinutes: number;
+  estimatedFreightRupees: number;
+  conventionalTippingCostRupees: number;
+  netLogisticsSavingsRupees: number;
+  routeSectorPath: string[];
+}
+
+export interface ESGStreamMetric {
+  category: string;
+  monthlyTonnageKg: number;
+  avoidedCO2MetricTons: number;
+  avoidedLandfillFeeRupees: number;
+  recycledValueRupees: number;
+}
+
+export interface CorridorESGLedgerResponse {
+  corridorName: string;
+  activePlantsCount: number;
+  totalMonthlyTonnageDivertedKg: number;
+  annualizedTonnageDivertedMT: number;
+  totalMonthlyCO2AvoidedMT: number;
+  annualizedCO2AvoidedMT: number;
+  totalMonthlyEconomicSurplusRupees: number;
+  annualizedEconomicSurplusRupees: number;
+  streamsBreakdown: ESGStreamMetric[];
+  cpcbComplianceRatePercent: number;
+  timestamp: string;
+}
+
+export interface WhatsAppSimulationDialogue {
+  status: string;
+  scenario: string;
+  whatsappDialogue: {
+    vendorIncomingMessage: {
+      sender: string;
+      timestamp: string;
+      text: string;
+    };
+    kabaadAIBotReply: {
+      sender: string;
+      timestamp: string;
+      text: string;
+      voiceNoteHindi: string;
+      economicArbitrageMultiplier?: number;
+      recommendedDestination: string;
+    };
+  };
+}
+
+export interface ChipDefectInferenceResponse {
+  healthStatus: string;
+  viabilityScore: number;
+  defectObservations: string[];
+  modelConfidence: number;
 }
