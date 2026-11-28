@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/shared/Navbar';
 import BuyerDashboard from './components/buyer/BuyerDashboard';
+import SellerDashboard from './components/seller/SellerDashboard';
 import AuctionRoom from './components/buyer/AuctionRoom';
 import TrustWeighStepper from './components/buyer/TrustWeighStepper';
 import VoiceAssistant from './components/buyer/VoiceAssistant';
@@ -8,7 +9,7 @@ import PCBScanner from './components/shared/PCBScanner';
 import CorridorMap from './components/shared/CorridorMap';
 
 export const App: React.FC = () => {
-  const [activeView, setActiveView] = useState<'buyer' | 'pcb' | 'gis'>('buyer');
+  const [activeView, setActiveView] = useState<'buyer' | 'seller' | 'pcb' | 'gis'>('buyer');
   const [buyerSubTab, setBuyerSubTab] = useState<'catalog' | 'auction' | 'escrow' | 'voice'>('catalog');
 
   return (
@@ -87,7 +88,9 @@ export const App: React.FC = () => {
             )}
           </div>
         )}
-
+        {activeView === 'seller' && (
+           <SellerDashboard />
+        )}
         {activeView === 'pcb' && (
           <PCBScanner onClose={() => setActiveView('buyer')} />
         )}

@@ -1,8 +1,8 @@
 import React from 'react';
 
 interface NavbarProps {
-  activeView: 'buyer' | 'pcb' | 'gis';
-  setActiveView: (view: 'buyer' | 'pcb' | 'gis') => void;
+  activeView: 'buyer' | 'seller' | 'pcb' | 'gis';
+  setActiveView: (view: 'buyer' | 'seller' | 'pcb' | 'gis') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => {
@@ -29,18 +29,27 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
             onClick={() => setActiveView('buyer')}
             className={`px-3.5 py-2 rounded-lg transition ${
               activeView === 'buyer'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-emerald-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
             🛒 Buyer Marketplace
           </button>
-
+          <button
+            onClick={() => setActiveView('seller')}
+            className={`px-3.5 py-2 rounded-lg transition ${
+            activeView === 'seller'
+              ? 'bg-emerald-600 text-white shadow-md'
+              : 'text-slate-400 hover:text-white'
+  }`}
+>
+  🏭 Seller Dashboard
+</button>
           <button
             onClick={() => setActiveView('pcb')}
             className={`px-3.5 py-2 rounded-lg transition ${
               activeView === 'pcb'
-                ? 'bg-indigo-600 text-white shadow-md'
+                ? 'bg-emerald-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -51,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
             onClick={() => setActiveView('gis')}
             className={`px-3.5 py-2 rounded-lg transition ${
               activeView === 'gis'
-                ? 'bg-teal-600 text-white shadow-md'
+                ? 'bg-emerald-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
