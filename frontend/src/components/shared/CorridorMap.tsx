@@ -48,9 +48,13 @@ export const CorridorMap: React.FC = () => {
   const [plants, setPlants] = useState<PlantLocation[]>([]);
   const [selectedPlant, setSelectedPlant] = useState<PlantLocation | null>(null);
   const [mapMode, setMapMode] = useState<'google' | 'satellite' | 'schematic'>('google');
-  const [apiKey, setApiKey] = useState<string>(
-    typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '') : ''
-  );
+  const [apiKey, setApiKey] = useState<string>(() => {
+    try {
+      return (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY || '';
+    } catch {
+      return '';
+    }
+  });
   const [isGoogleLoaded, setIsGoogleLoaded] = useState<boolean>(false);
   const [googleLoadError, setGoogleLoadError] = useState<boolean>(false);
 
@@ -266,38 +270,37 @@ export const CorridorMap: React.FC = () => {
         {/* Main Map Canvas Area */}
         <div className="lg:col-span-8 bg-slate-950 border border-slate-800 rounded-2xl relative min-h-[460px] flex flex-col justify-between overflow-hidden shadow-inner">
           
-          {/* MODE 1: Google Maps JS Container */}
+          {/* MODE 1: Google Maps JS Container & Direct Live Embed */}
           {mapMode === 'google' && (
             <div className="relative w-full h-[460px]">
-              {googleLoadError || !apiKey ? (
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-950/90 z-20 space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400 text-xl font-bold">
-                    📍
+              {apiKey && isGoogleLoaded ? (
+                <div ref={mapRef} className="w-full h-full" />
+              ) : (
+                <div className="relative w-full h-full">
+                  <iframe
+                    title="Google Maps Corridor Live View"
+                    className="w-full h-full border-0"
+                    src={`https://maps.google.com/maps?q=${selectedPlant ? `${encodeURIComponent(selectedPlant.name + ' ' + selectedPlant.sector + ' Pithampur')}` : 'Pithampur+Industrial+Area+Indore'}&t=m&z=13&ie=UTF8&output=embed`}
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 left-3 bg-slate-950/90 backdrop-blur-md border border-slate-800 px-3 py-1.5 rounded-lg text-[11px] text-teal-400 font-mono z-10 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+                    Google Maps Active • {selectedPlant ? selectedPlant.name : 'Indore-Pithampur Corridor'}
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white">Google Maps Interactive Mode Active</h4>
-                    <p className="text-xs text-slate-400 max-w-md mt-1">
-                      Enter your Google Maps API Key below to unlock live Google Maps satellite vector tiles, or toggle to <strong>Live Satellite View</strong> or <strong>Highway Grid</strong> for zero-key instant demo!
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 max-w-sm w-full">
+
+                  <div className="absolute bottom-3 right-3 bg-slate-950/90 backdrop-blur-md border border-slate-800 p-2 rounded-xl z-10 flex items-center gap-2 text-xs">
                     <input
                       type="text"
-                      placeholder="Paste GOOGLE_MAPS_API_KEY..."
+                      placeholder="Optional Google Maps API Key..."
                       value={apiKey}
                       onChange={(e) => setApiKey(e.target.value)}
-                      className="bg-slate-900 border border-slate-700 text-white px-3 py-1.5 rounded-lg text-xs flex-1 focus:outline-none focus:border-teal-500"
+                      className="bg-slate-900 border border-slate-700 text-white px-2.5 py-1 rounded-lg text-[11px] w-48 focus:outline-none focus:border-teal-500"
                     />
-                    <button
-                      onClick={() => setMapMode('satellite')}
-                      className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-semibold whitespace-nowrap"
-                    >
-                      Use Satellite View
-                    </button>
+                    <span className="text-[10px] text-slate-400">(for custom JS layer)</span>
                   </div>
                 </div>
-              ) : null}
-              <div ref={mapRef} className="w-full h-full" />
+              )}
             </div>
           )}
 

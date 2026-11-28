@@ -23,7 +23,7 @@ interface TrustWeighStepperProps {
 }
 
 export default function TrustWeighStepper({
-  apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000',
+  apiBaseUrl = 'http://localhost:8000',
 }: TrustWeighStepperProps) {
   const [escrow, setEscrow] = useState<EscrowSettlement>({
     lotId: 'LOT-PTH-402',

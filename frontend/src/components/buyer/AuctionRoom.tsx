@@ -99,7 +99,7 @@ export default function AuctionRoom({
   lotId = 'LOT-PTH-402',
   quantityKg = 5000,
   initialSeconds = 245, // 04:05 remaining
-  apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000',
+  apiBaseUrl = 'http://localhost:8000',
 }: AuctionRoomProps) {
   const [secondsLeft, setSecondsLeft] = useState<number>(initialSeconds);
   const [bids, setBids] = useState<AuctionBid[]>(INITIAL_BIDS);
