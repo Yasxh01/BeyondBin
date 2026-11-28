@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  LockOpen,
+  Unlock,
   RotateCcw,
   Scale,
   ShieldCheck,
@@ -15,7 +15,7 @@ import type { EscrowSettlement } from '@/types/symbiomesh';
 const STEPS = [
   { step: 1 as const, label: 'Scrap Dispatched', icon: Truck },
   { step: 2 as const, label: 'Weighbridge Scanned', icon: Scale },
-  { step: 3 as const, label: 'Escrow Released', icon: LockOpen },
+  { step: 3 as const, label: 'Escrow Released', icon: Unlock },
 ];
 
 interface TrustWeighStepperProps {

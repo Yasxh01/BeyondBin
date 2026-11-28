@@ -1,0 +1,122 @@
+[
+  {
+    "id": "plant-01",
+    "name": "Malwa Auto Castings Ltd",
+    "sector": "Pithampur Sector 1",
+    "lat": 22.6189,
+    "lng": 75.6812,
+    "primaryIndustry": "Automotive Foundries",
+    "byproductName": "Grade 6061 Aluminum Swarf",
+    "category": "ALUMINUM_SWARF",
+    "monthlyOutputKg": 4500,
+    "idleMachineHours": "Induction Furnace idle 2 PM - 6 PM"
+  },
+  {
+    "id": "plant-02",
+    "name": "Indore Denim Weaving Mills",
+    "sector": "Pithampur Sector 2",
+    "lat": 22.6245,
+    "lng": 75.6923,
+    "primaryIndustry": "Textile Manufacturing",
+    "byproductName": "Cotton-Poly Fabric Offcuts",
+    "category": "TEXTILE_OFFCUTS",
+    "monthlyOutputKg": 6000,
+    "idleMachineHours": "Industrial Shredder idle 10 AM - 2 PM"
+  },
+  {
+    "id": "plant-03",
+    "name": "Central India Timber & Ply",
+    "sector": "Pithampur Sector 3",
+    "lat": 22.6094,
+    "lng": 75.6741,
+    "primaryIndustry": "Wood Processing",
+    "byproductName": "Dry Untreated Sawdust & Shavings",
+    "category": "WOOD_RESIDUE",
+    "monthlyOutputKg": 8200,
+    "idleMachineHours": "Hydraulic Press idle 4 PM - 8 PM"
+  },
+  {
+    "id": "plant-04",
+    "name": "Indore Heavy Engineering Corp",
+    "sector": "Sanwer Road Industrial Area",
+    "lat": 22.7654,
+    "lng": 75.8712,
+    "primaryIndustry": "Machining & Tooling",
+    "byproductName": "Cast Iron Turnings & Borings",
+    "category": "ALUMINUM_SWARF",
+    "monthlyOutputKg": 3800,
+    "idleMachineHours": "Briquette Compactor idle 12 PM - 4 PM"
+  },
+  {
+    "id": "plant-05",
+    "name": "Narmada Synthetic Yarn Pvt Ltd",
+    "sector": "Pithampur Sector 1",
+    "lat": 22.6152,
+    "lng": 75.6874,
+    "primaryIndustry": "Apparel & Textiles",
+    "byproductName": "Pure Polyester Thread & Selvage Offcuts",
+    "category": "TEXTILE_OFFCUTS",
+    "monthlyOutputKg": 3200,
+    "idleMachineHours": "Bale Baler Machine idle 9 AM - 1 PM"
+  },
+  {
+    "id": "plant-06",
+    "name": "Shree Ram Foundries & Steel",
+    "sector": "Pithampur Sector 3",
+    "lat": 22.6041,
+    "lng": 75.6698,
+    "primaryIndustry": "Steel & Casting",
+    "byproductName": "Spent Silica Foundry Sand",
+    "category": "FOUNDRY_SAND",
+    "monthlyOutputKg": 12500,
+    "idleMachineHours": "Thermal Reclamation Unit idle 8 PM - 12 AM"
+  },
+  {
+    "id": "plant-07",
+    "name": "EcoPanel Acoustic Solutions",
+    "sector": "Indore SEZ, Pithampur",
+    "lat": 22.6312,
+    "lng": 75.7045,
+    "primaryIndustry": "Acoustic Insulation Manufacturing",
+    "byproductName": "Consumer of Textile Offcuts (Buyer)",
+    "category": "TEXTILE_OFFCUTS",
+    "monthlyOutputKg": 0,
+    "idleMachineHours": "Felt Needle Loom operational"
+  },
+  {
+    "id": "plant-08",
+    "name": "Pithampur Green Cement Blocks",
+    "sector": "Pithampur Sector 2",
+    "lat": 22.6210,
+    "lng": 75.6880,
+    "primaryIndustry": "Building Materials",
+    "byproductName": "Consumer of Spent Foundry Sand (Buyer)",
+    "category": "FOUNDRY_SAND",
+    "monthlyOutputKg": 0,
+    "idleMachineHours": "Fly-ash brick mixer operational"
+  },
+  {
+    "id": "plant-09",
+    "name": "Indore EcoAlloys Re-Melting",
+    "sector": "Sanwer Road Industrial Area",
+    "lat": 22.7580,
+    "lng": 75.8640,
+    "primaryIndustry": "Secondary Aluminum Foundries",
+    "byproductName": "Consumer of Aluminum Swarf (Buyer)",
+    "category": "ALUMINUM_SWARF",
+    "monthlyOutputKg": 0,
+    "idleMachineHours": "Rotary Furnaces operational 24/7"
+  },
+  {
+    "id": "plant-10",
+    "name": "Malwa Bio-Energy Pellets",
+    "sector": "Pithampur Sector 3",
+    "lat": 22.6075,
+    "lng": 75.6720,
+    "primaryIndustry": "Biofuel & Biomass Briquetting",
+    "byproductName": "Consumer of Sawdust & Agro Residues (Buyer)",
+    "category": "WOOD_RESIDUE",
+    "monthlyOutputKg": 0,
+    "idleMachineHours": "Ring-Die Pellet Mill idle 6 AM - 10 AM"
+  }
+]

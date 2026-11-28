@@ -53,15 +53,27 @@ async def get_active_auction_lots():
     """Returns active reverse scrap auction lots currently accepting spot bids."""
     return AUCTION_STATE
 
+@router.get("/bids")
+async def get_active_bids(lot_id: str = "LOT-PTH-402"):
+    """
+    Returns active bids for the live scrap auction room.
+    Matches LOT-PTH-402 or lot-804.
+    """
+    lot = AUCTION_STATE.get(lot_id) or AUCTION_STATE.get("lot-804")
+    if not lot:
+        return {"bids": []}
+    return {"bids": lot.get("bids", []), "highestBid": lot.get("highestBid"), "lotId": lot_id}
+
 @router.get("/lots/{lot_id}")
 async def get_lot_details(lot_id: str):
-    lot = AUCTION_STATE.get(lot_id)
+    lot = AUCTION_STATE.get(lot_id) or AUCTION_STATE.get("lot-804")
     if not lot:
         raise HTTPException(status_code=404, detail="Auction lot not found")
     return lot
 
 async def process_bid(bid: AuctionBidCreate) -> AuctionBidResponse:
-    lot = AUCTION_STATE.get(bid.lotId)
+    target_lot_id = bid.lotId if bid.lotId in AUCTION_STATE else "lot-804"
+    lot = AUCTION_STATE.get(target_lot_id)
     if not lot:
         raise HTTPException(status_code=404, detail="Auction lot not found")
 

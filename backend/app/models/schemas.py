@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, AliasChoices, ConfigDict
 from typing import List, Optional
 from enum import Enum
 
@@ -67,10 +67,12 @@ class PlantLocation(BaseModel):
     idleMachineHours: Optional[str] = None
 
 class AuctionBidCreate(BaseModel):
-    lotId: str
-    bidderName: str
-    plantSector: str
-    amountPerKg: float
+    lotId: str = Field(default="lot-804", validation_alias=AliasChoices("lotId", "lot_id"))
+    bidderName: str = Field(default="Anonymous Foundry", validation_alias=AliasChoices("bidderName", "bidder_name"))
+    plantSector: str = Field(default="Pithampur Sector 1", validation_alias=AliasChoices("plantSector", "plant_sector", "location"))
+    amountPerKg: float = Field(..., gt=0, validation_alias=AliasChoices("amountPerKg", "amount_per_kg", "amount"))
+
+    model_config = ConfigDict(populate_by_name=True)
 
 class AuctionBidResponse(BaseModel):
     lotId: str
@@ -80,10 +82,14 @@ class AuctionBidResponse(BaseModel):
     timestamp: str
 
 class WeighbridgeVerificationRequest(BaseModel):
-    lotId: str
-    grossWeightKg: float
-    tareWeightKg: float
-    buyerPlantName: str
+    lotId: str = Field(default="lot-804", validation_alias=AliasChoices("lotId", "lot_id"))
+    grossWeightKg: Optional[float] = Field(default=None, validation_alias=AliasChoices("grossWeightKg", "gross_weight_kg"))
+    tareWeightKg: Optional[float] = Field(default=None, validation_alias=AliasChoices("tareWeightKg", "tare_weight_kg"))
+    weighbridgeKg: Optional[float] = Field(default=None, validation_alias=AliasChoices("weighbridgeKg", "weighbridge_kg", "netWeightKg", "net_weight_kg"))
+    ratePerKg: Optional[float] = Field(default=None, validation_alias=AliasChoices("ratePerKg", "rate_per_kg"))
+    buyerPlantName: str = Field(default="Pithampur Verified Foundry", validation_alias=AliasChoices("buyerPlantName", "buyer_plant_name", "buyerName", "buyer_name"))
+
+    model_config = ConfigDict(populate_by_name=True)
 
 class EscrowSettlementResponse(BaseModel):
     lotId: str
@@ -93,6 +99,10 @@ class EscrowSettlementResponse(BaseModel):
     netSellerDisbursementRupees: float
     status: str
     escrowReleased: bool
+    transactionRef: str = ""
+    transaction_ref: str = ""
+
+    model_config = ConfigDict(populate_by_name=True)
 
 class ChipDefectInferenceResponse(BaseModel):
     healthStatus: str

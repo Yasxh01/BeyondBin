@@ -24,8 +24,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Frontend (Partitioned separately for Satakshi & Tanisha)
-frontend/
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
 node_modules/
 
 # OS / Environment
