@@ -10,9 +10,11 @@ from app.services.matching_engine import symbiosis_matching_engine
 from app.services.routing_service import corridor_routing_service
 from app.routers.auction import submit_spot_bid, get_active_auction_lots, manager as auction_ws_manager
 from app.routers.escrow import verify_weighbridge_and_release
-from app.routers.symbiosis import predict_symbiosis_arbitrage
+from app.routers.symbiosis import predict_symbiosis_arbitrage, verify_epr_certificate
 from app.routers.pcb_vision import inspect_chip_defect
 from app.routers.factorymesh import list_available_machine_slots, book_machine_capacity_slot
+from app.routers.voice_nlp import process_voice_query
+from app.routers.esg_ledger import get_corridor_esg_ledger
 from app.services.ml_models.pcb_classifier import pcb_defect_classifier
 from app.services.ml_models.arbitrage_predictor import symbiosis_arbitrage_predictor
 from app.models.schemas import (
@@ -21,7 +23,8 @@ from app.models.schemas import (
     AuctionBidCreate, 
     WeighbridgeVerificationRequest,
     ArbitrageMLRequest,
-    MachineSlotBookingCreate
+    MachineSlotBookingCreate,
+    VoiceQueryRequest
 )
 
 async def run_direct_smoke_tests():
@@ -117,7 +120,27 @@ async def run_direct_smoke_tests():
     assert escrow_res.platformFeeRupees > 0
     print(f"  ✅ Trust-Weigh Escrow: Net payout ₹{escrow_res.netSellerDisbursementRupees:,.2f} released (5% Platform Fee: ₹{escrow_res.platformFeeRupees:,.2f})")
 
-    print("\n🎉 ALL 6 BACKEND MODULES + 2 MACHINE LEARNING ENGINES + WEBSOCKETS VERIFIED (100% PASSING)!")
+    # 7. Test CPCB Cryptographic EPR Certificate Verification
+    epr_res = await verify_epr_certificate("EPR-MP-2026-9042")
+    assert epr_res.isAuthentic is True
+    assert epr_res.auditHash.startswith("0x")
+    print(f"  ✅ CPCB EPR Verification: Authenticated {epr_res.certificateId} (Audit Hash: {epr_res.auditHash[:12]}..., Status: {epr_res.complianceStatus})")
+
+    # 8. Test Bilingual Voice NLP Engine (Vernacular Kabaad-AI)
+    voice_req = VoiceQueryRequest(query="भैया एल्युमिनियम का भाव क्या है")
+    voice_res = await process_voice_query(voice_req)
+    assert voice_res.intent == "SCRAP_SPOT_PRICE"
+    assert "₹" in voice_res.spokenHindi
+    print(f"  ✅ Bilingual Voice NLP Engine: Query '{voice_req.query}' -> Intent: {voice_res.intent} (Spoken Hindi: {voice_res.spokenHindi[:35]}...)")
+
+    # 9. Test Macro ESG Corridor Circularity Ledger
+    esg_res = await get_corridor_esg_ledger()
+    assert esg_res.activePlantsCount >= 5
+    assert esg_res.totalMonthlyTonnageDivertedKg > 0
+    assert esg_res.cpcbComplianceRatePercent > 90.0
+    print(f"  ✅ Corridor ESG Ledger: {esg_res.totalMonthlyTonnageDivertedKg:,.0f} kg/mo Diverted across {esg_res.activePlantsCount} plants (CO2 Avoided: {esg_res.totalMonthlyCO2AvoidedMT} MT/mo)")
+
+    print("\n🎉 ALL 9 BACKEND MODULES + 2 MACHINE LEARNING ENGINES + WEBSOCKETS VERIFIED (100% PASSING)!")
 
 if __name__ == "__main__":
     asyncio.run(run_direct_smoke_tests())

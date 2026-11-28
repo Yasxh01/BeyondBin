@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field, AliasChoices, ConfigDict
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from enum import Enum
 
 class ByproductCategory(str, Enum):
@@ -156,6 +156,51 @@ class MachineSlotBookingResponse(BaseModel):
     totalCostRupees: float
     status: str
     bookingCode: str
+    timestamp: str
+
+class EPRCertificateVerificationResponse(BaseModel):
+    certificateId: str
+    auditHash: str
+    generatorPlant: str
+    recipientPlant: str
+    byproductStream: str
+    monthlyTonnageKg: float
+    annualCO2OffsetMT: float
+    cpcbRegistrationNo: str
+    complianceStatus: str
+    issuedAt: str
+    isAuthentic: bool
+    blockchainBlockNumber: int
+
+class VoiceQueryRequest(BaseModel):
+    query: str
+    language: Optional[str] = "auto"
+
+class VoiceQueryResponse(BaseModel):
+    query: str
+    intent: str
+    spokenHindi: str
+    spokenEnglish: str
+    data: Optional[Dict[str, Any]] = None
+
+class ESGStreamMetric(BaseModel):
+    category: str
+    monthlyTonnageKg: float
+    avoidedCO2MetricTons: float
+    avoidedLandfillFeeRupees: float
+    recycledValueRupees: float
+
+class CorridorESGLedgerResponse(BaseModel):
+    corridorName: str
+    activePlantsCount: int
+    totalMonthlyTonnageDivertedKg: float
+    annualizedTonnageDivertedMT: float
+    totalMonthlyCO2AvoidedMT: float
+    annualizedCO2AvoidedMT: float
+    totalMonthlyEconomicSurplusRupees: float
+    annualizedEconomicSurplusRupees: float
+    streamsBreakdown: List[ESGStreamMetric]
+    cpcbComplianceRatePercent: float
     timestamp: str
 
 
