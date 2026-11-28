@@ -3,16 +3,31 @@ import { SymbioMeshAPI } from '../../services/api';
 import { CorridorESGLedgerResponse } from '../../types';
 
 interface ESGLedgerModalProps {
+  isOpen?: boolean;
   onClose: () => void;
 }
 
-export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ onClose }) => {
+export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, onClose }) => {
   const [ledger, setLedger] = useState<CorridorESGLedgerResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    fetchLedger();
-  }, []);
+    if (isOpen) {
+      fetchLedger();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (isOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
 
   const fetchLedger = async () => {
     setLoading(true);
@@ -22,8 +37,14 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-slate-900 border border-teal-500/40 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden p-6 relative">
+    <div 
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto cursor-pointer"
+    >
+      <div 
+        onClick={(e) => e.stopPropagation()}
+        className="bg-slate-900 border border-teal-500/40 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden p-6 relative cursor-default"
+      >
         <div className="flex justify-between items-start border-b border-slate-800 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 font-bold text-lg">

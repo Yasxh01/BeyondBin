@@ -119,7 +119,9 @@ export const App: React.FC = () => {
       </main>
 
       {/* Corridor Circularity ESG Ledger Modal */}
-      <ESGLedgerModal isOpen={isESGOpen} onClose={() => setIsESGOpen(false)} />
+      {isESGOpen && (
+        <ESGLedgerModal isOpen={isESGOpen} onClose={() => setIsESGOpen(false)} />
+      )}
 
       {/* Bottom Corridor Footer */}
       <footer className="border-t border-slate-900 bg-slate-950/60 py-6 text-center text-xs text-slate-500">
