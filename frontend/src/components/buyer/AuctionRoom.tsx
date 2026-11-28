@@ -1,7 +1,15 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Clock, Flame, Gavel, IndianRupee, ShieldCheck, Users } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  Clock,
+  Flame,
+  Gavel,
+  IndianRupee,
+  RefreshCw,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import type { AuctionBid } from '@/types/symbiomesh';
 
 const INITIAL_BIDS: AuctionBid[] = [
@@ -31,6 +39,53 @@ const INITIAL_BIDS: AuctionBid[] = [
   },
 ];
 
+interface RawApiBid {
+  id?: string | number;
+  lotId?: string;
+  lot_id?: string;
+  bidderName?: string;
+  bidder_name?: string;
+  bidder?: string;
+  location?: string;
+  amountPerKg?: number | string;
+  amount_per_kg?: number | string;
+  bid_amount?: number | string;
+  price?: number | string;
+  timestamp?: string;
+  created_at?: string;
+}
+
+function normalizeBids(payload: unknown, fallbackLotId: string): AuctionBid[] {
+  const rawList: RawApiBid[] = Array.isArray(payload)
+    ? payload
+    : payload && typeof payload === 'object'
+      ? ((payload as { bids?: RawApiBid[]; history?: RawApiBid[]; data?: RawApiBid[] }).bids ??
+        (payload as { history?: RawApiBid[] }).history ??
+        (payload as { data?: RawApiBid[] }).data ??
+        [])
+      : [];
+
+  return rawList
+    .map((item, idx): AuctionBid | null => {
+      const amount = Number(
+        item.amountPerKg ?? item.amount_per_kg ?? item.bid_amount ?? item.price
+      );
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+
+      return {
+        id: String(item.id ?? `api-bid-${idx}-${amount}`),
+        lotId: item.lotId ?? item.lot_id ?? fallbackLotId,
+        bidderName:
+          item.bidderName ?? item.bidder_name ?? item.bidder ?? 'Verified Buyer',
+        location: item.location ?? 'Pithampur Industrial Corridor',
+        amountPerKg: amount,
+        timestamp: item.timestamp ?? item.created_at ?? 'Live',
+      };
+    })
+    .filter((b): b is AuctionBid => b !== null)
+    .sort((a, b) => b.amountPerKg - a.amountPerKg);
+}
+
 interface AuctionRoomProps {
   lotTitle?: string;
   lotId?: string;
@@ -51,6 +106,8 @@ export default function AuctionRoom({
   const [bidderName, setBidderName] = useState<string>('Narmada Foundries Pvt. Ltd.');
   const [customBid, setCustomBid] = useState<string>('8.75');
   const [submitting, setSubmitting] = useState<boolean>(false);
+  const [syncing, setSyncing] = useState<boolean>(false);
+  const [isLiveApi, setIsLiveApi] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const leadingBid = bids[0]?.amountPerKg ?? 8.5;
@@ -64,25 +121,34 @@ export default function AuctionRoom({
     return () => clearInterval(timer);
   }, [secondsLeft]);
 
-  // Sync initial bids from backend if available
-  useEffect(() => {
-    let active = true;
-    fetch(`${apiBaseUrl}/api/v1/auction/bids`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && Array.isArray(data?.bids) && data.bids.length > 0) {
-          setBids(data.bids);
-          const top = Number(data.bids[0].amountPerKg);
-          setCustomBid((top + 0.25).toFixed(2));
-        }
-      })
-      .catch(() => {
-        // Standalone fallback uses INITIAL_BIDS silently
+  const fetchBidHistory = useCallback(async () => {
+    setSyncing(true);
+    try {
+      const res = await fetch(`${apiBaseUrl}/api/v1/auction/bids`, {
+        cache: 'no-store',
       });
-    return () => {
-      active = false;
-    };
-  }, [apiBaseUrl]);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const parsed = normalizeBids(data, lotId);
+
+      setIsLiveApi(true);
+      if (parsed.length > 0) {
+        setBids(parsed);
+        setCustomBid((parsed[0].amountPerKg + 0.25).toFixed(2));
+      }
+    } catch {
+      setIsLiveApi(false);
+    } finally {
+      setSyncing(false);
+    }
+  }, [apiBaseUrl, lotId]);
+
+  // Initial fetch + 5-second live polling
+  useEffect(() => {
+    fetchBidHistory();
+    const poll = setInterval(fetchBidHistory, 5000);
+    return () => clearInterval(poll);
+  }, [fetchBidHistory]);
 
   const formatTime = (totalSecs: number) => {
     const mins = Math.floor(totalSecs / 60);
@@ -97,7 +163,9 @@ export default function AuctionRoom({
       return;
     }
     if (Number.isNaN(amount) || amount <= leadingBid) {
-      setErrorMsg(`Bid must exceed current leading spot bid (₹${leadingBid.toFixed(2)}/kg).`);
+      setErrorMsg(
+        `Bid must exceed current leading spot bid (₹${leadingBid.toFixed(2)}/kg).`
+      );
       return;
     }
 
@@ -112,7 +180,7 @@ export default function AuctionRoom({
     };
 
     try {
-      await fetch(`${apiBaseUrl}/api/v1/auction/bids`, {
+      const res = await fetch(`${apiBaseUrl}/api/v1/auction/bids`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -121,11 +189,18 @@ export default function AuctionRoom({
           amount_per_kg: optimisticBid.amountPerKg,
         }),
       });
+      if (res.ok) {
+        setIsLiveApi(true);
+        await fetchBidHistory();
+        return;
+      }
+      throw new Error(`HTTP ${res.status}`);
     } catch {
-      // Allow live UI demo even when backend is offline
-    } finally {
+      // Fallback update when backend is offline
+      setIsLiveApi(false);
       setBids((prev) => [optimisticBid, ...prev]);
       setCustomBid((optimisticBid.amountPerKg + 0.25).toFixed(2));
+    } finally {
       setSubmitting(false);
     }
   };
@@ -137,12 +212,21 @@ export default function AuctionRoom({
       {/* Header & Countdown */}
       <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
               <Flame className="h-3.5 w-3.5 text-amber-600" />
               LIVE SPOT AUCTION
             </span>
             <span className="text-xs font-medium text-slate-400">{lotId}</span>
+            <span
+              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                isLiveApi
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
+            >
+              {isLiveApi ? 'Backend Synced' : 'Demo Fallback'}
+            </span>
           </div>
           <h3 className="mt-1.5 text-lg font-bold text-slate-900">{lotTitle}</h3>
         </div>
@@ -156,7 +240,11 @@ export default function AuctionRoom({
                 : 'bg-slate-900 text-white ring-slate-800'
           }`}
         >
-          <Clock className={`h-4 w-4 ${isClosingSoon ? 'animate-pulse text-amber-600' : 'text-emerald-400'}`} />
+          <Clock
+            className={`h-4 w-4 ${
+              isClosingSoon ? 'animate-pulse text-amber-600' : 'text-emerald-400'
+            }`}
+          />
           <div>
             <p className="text-[10px] font-medium uppercase tracking-wider opacity-75">
               Time Remaining
@@ -251,12 +339,23 @@ export default function AuctionRoom({
           <div className="mb-3 flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
               <Users className="h-3.5 w-3.5 text-teal-600" />
-              Order Book ({bids.length} Bids)
+              Live Auction History ({bids.length} Bids)
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Escrow Backed
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={fetchBidHistory}
+                disabled={syncing}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+              >
+                <RefreshCw className={`h-3 w-3 ${syncing ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Escrow Backed
+              </span>
+            </div>
           </div>
 
           <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
