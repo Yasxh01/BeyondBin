@@ -114,27 +114,27 @@ export default function BuyerDashboard({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-2xl border border-emerald-200 bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 p-6 text-white shadow-lg">
+      <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/60 p-6 text-white shadow-xl">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
               <Factory className="h-3.5 w-3.5" />
-              Macro-Symbiosis Buyer Marketplace • Indore–Pithampur Corridor
+              Recycled Material Marketplace • Indore–Pithampur
             </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight">
-              Verified Industrial Byproduct Sourcing
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
+              Buy Recycled Factory Raw Materials & Save Costs
             </h2>
-            <p className="mt-1 text-sm text-slate-300">
-              Replace virgin raw materials with CPCB-certified factory streams matched via Kalundborg taxonomy.
+            <p className="mt-1 text-xs text-slate-300 max-w-xl">
+              Save 30% to 60% by buying verified scrap materials directly from nearby factories instead of costly brand-new raw materials.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 text-right">
-            <div className="rounded-xl bg-white/5 px-4 py-2.5 ring-1 ring-white/10">
-              <p className="text-xs text-slate-400">Active Streams</p>
-              <p className="text-xl font-bold text-emerald-400">{listings.length} Verified</p>
+            <div className="rounded-xl bg-slate-950/60 border border-slate-800 px-4 py-2.5">
+              <p className="text-xs text-slate-400">Available Materials</p>
+              <p className="text-xl font-bold text-emerald-400">{listings.length} Types</p>
             </div>
-            <div className="rounded-xl bg-white/5 px-4 py-2.5 ring-1 ring-white/10">
-              <p className="text-xs text-slate-400">Avg. Freight Radius</p>
+            <div className="rounded-xl bg-slate-950/60 border border-slate-800 px-4 py-2.5">
+              <p className="text-xs text-slate-400">Avg. Delivery Distance</p>
               <p className="text-xl font-bold text-teal-300">13.0 km</p>
             </div>
           </div>
@@ -146,11 +146,11 @@ export default function BuyerDashboard({
         {/* Sourcing Catalog */}
         <div className="space-y-4 lg:col-span-7">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-slate-900">
-              Matched Byproduct Streams
+            <h3 className="text-base font-bold text-white">
+              Available Materials from Local Factories
             </h3>
-            <span className="text-xs font-medium text-slate-500">
-              Click a stream to simulate procurement savings
+            <span className="text-xs font-medium text-slate-400">
+              Click any item to calculate your savings
             </span>
           </div>
 

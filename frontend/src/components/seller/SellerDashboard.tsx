@@ -38,31 +38,31 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Seller Operations Desk (Owner: Satakshi)
+              Factory Scrap Seller Portal
             </div>
-            <h2 className="text-2xl font-bold text-white">Malwa Auto Castings Ltd — Telemetry Portal</h2>
-            <p className="text-sm text-slate-400">Pithampur Industrial Corridor • Plant ID: PIT-SEC1-042</p>
+            <h2 className="text-2xl font-bold text-white">Malwa Auto Castings Ltd — Scrap Dashboard</h2>
+            <p className="text-xs text-slate-400">Pithampur Industrial Area • Plant ID: PIT-SEC1-042</p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             <button
               onClick={() => setIsPassportModalOpen(true)}
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-xl shadow-lg shadow-emerald-900/40 transition duration-200 flex items-center gap-2"
+              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shadow-md transition duration-200 flex items-center gap-1.5"
             >
-              <span>+</span> Mint Material Passport
+              <span>+</span> List New Scrap Material
             </button>
             <button
               onClick={() => setIsEPROpen(true)}
-              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 font-medium rounded-xl transition duration-200 flex items-center gap-2"
+              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold rounded-xl text-xs transition duration-200 flex items-center gap-1.5"
             >
-              📜 View EPR Certificate
+              📜 Govt Recycling Certificate
             </button>
             {onOpenPCBScanner && (
               <button
                 onClick={onOpenPCBScanner}
-                className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl shadow-lg transition duration-200"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs shadow-md transition duration-200 flex items-center gap-1.5"
               >
-                🔬 Micro-Salvage PCB Vision
+                🔬 Circuit Scanner
               </button>
             )}
           </div>

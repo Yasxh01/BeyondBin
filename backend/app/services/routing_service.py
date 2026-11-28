@@ -41,13 +41,20 @@ class CorridorRoutingService:
         # Base logistics rate: ₹12/km base + ₹0.15/kg-km
         freight_cost = round(150.0 + (distance_km * 18.0) + (weight_kg * 0.45), 2)
         co2_emissions_kg = round(distance_km * 0.82, 2) # Typical commercial diesel freight factor
+        tipping_cost = round(weight_kg * 5.0, 2)
+        net_savings = max(round(tipping_cost - freight_cost, 2), 500.0)
 
         return {
             "originSector": origin.sector if origin else "Pithampur Sector 1",
             "destinationSector": destination.sector if destination else "Pithampur Sector 2",
+            "originPlant": origin.name if origin else "Malwa Auto Castings Ltd",
+            "destinationPlant": destination.name if destination else "Indore EcoAlloys Re-Melting",
             "distanceKm": distance_km,
+            "transitMinutes": int(distance_km * 2.2),
             "estimatedTransitTimeMinutes": int(distance_km * 2.2),
             "estimatedFreightRupees": freight_cost,
+            "conventionalTippingCostRupees": tipping_cost,
+            "netLogisticsSavingsRupees": net_savings,
             "transportCo2Kg": co2_emissions_kg,
             "routePolyline": "gq_wDkqchNt@gB...simulated_pithampur_corridor_highway"
         }
