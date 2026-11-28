@@ -1,8 +1,8 @@
 import React from 'react';
 
 interface NavbarProps {
-  activeView: 'seller' | 'buyer' | 'pcb' | 'gis';
-  setActiveView: (view: 'seller' | 'buyer' | 'pcb' | 'gis') => void;
+  activeView: 'buyer' | 'pcb' | 'gis';
+  setActiveView: (view: 'buyer' | 'pcb' | 'gis') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => {
@@ -26,17 +26,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
         {/* View Switcher Navigation */}
         <div className="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs font-semibold">
           <button
-            onClick={() => setActiveView('seller')}
-            className={`px-3.5 py-2 rounded-lg transition ${
-              activeView === 'seller'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            🏭 Seller Desk (Satakshi)
-          </button>
-
-          <button
             onClick={() => setActiveView('buyer')}
             className={`px-3.5 py-2 rounded-lg transition ${
               activeView === 'buyer'
@@ -44,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            🛒 Buyer Market (Tanisha)
+            🛒 Buyer Marketplace
           </button>
 
           <button
@@ -55,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView }) => 
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            🔬 Micro-Salvage PCB (Yash)
+            🔬 Micro-Salvage PCB
           </button>
 
           <button

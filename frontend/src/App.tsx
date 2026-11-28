@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Navbar from './components/shared/Navbar';
-import SellerDashboard from './components/satakshi_seller/SellerDashboard';
 import BuyerDashboard from './components/buyer/BuyerDashboard';
 import AuctionRoom from './components/buyer/AuctionRoom';
 import TrustWeighStepper from './components/buyer/TrustWeighStepper';
@@ -9,7 +8,7 @@ import PCBScanner from './components/shared/PCBScanner';
 import CorridorMap from './components/shared/CorridorMap';
 
 export const App: React.FC = () => {
-  const [activeView, setActiveView] = useState<'seller' | 'buyer' | 'pcb' | 'gis'>('seller');
+  const [activeView, setActiveView] = useState<'buyer' | 'pcb' | 'gis'>('buyer');
   const [buyerSubTab, setBuyerSubTab] = useState<'catalog' | 'auction' | 'escrow' | 'voice'>('catalog');
 
   return (
@@ -19,10 +18,6 @@ export const App: React.FC = () => {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
-        {activeView === 'seller' && (
-          <SellerDashboard onOpenPCBScanner={() => setActiveView('pcb')} />
-        )}
-
         {activeView === 'buyer' && (
           <div className="space-y-6">
             {/* Buyer Sub-Navigation Switcher */}
@@ -94,7 +89,7 @@ export const App: React.FC = () => {
         )}
 
         {activeView === 'pcb' && (
-          <PCBScanner onClose={() => setActiveView('seller')} />
+          <PCBScanner onClose={() => setActiveView('buyer')} />
         )}
 
         {activeView === 'gis' && (
@@ -109,11 +104,9 @@ export const App: React.FC = () => {
             <strong>SYMBIOMESH (सिम्बियो-मेश)</strong> • Built for BUILD 2036 Hackathon (TiE Global Summit, Brilliant Convention Centre, Indore)
           </div>
           <div className="flex items-center gap-4 text-slate-400">
-            <span>Yash: Backend & ML</span>
+            <span>Yash: Backend, AI & ML</span>
             <span>•</span>
-            <span>Satakshi: Seller Desk</span>
-            <span>•</span>
-            <span>Tanisha: Buyer Market & Pitch</span>
+            <span>Tanisha: Marketplace & Pitch</span>
           </div>
         </div>
       </footer>
