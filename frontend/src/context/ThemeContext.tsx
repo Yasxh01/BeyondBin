@@ -13,10 +13,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     try {
-      const saved = localStorage.getItem('symbiomesh_theme');
-      return (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      const saved = localStorage.getItem('beyondbin_theme');
+      if (saved === 'light' || saved === 'dark') {
+        return saved;
+      }
+      // If legacy key existed or first load, default to light
+      localStorage.removeItem('symbiomesh_theme');
+      return 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -36,7 +41,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       document.body.classList.add('dark');
     }
     try {
-      localStorage.setItem('symbiomesh_theme', theme);
+      localStorage.setItem('beyondbin_theme', theme);
     } catch (e) {
       console.warn('Could not save theme preference:', e);
     }
