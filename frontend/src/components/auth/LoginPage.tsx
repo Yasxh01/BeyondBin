@@ -100,7 +100,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 Turn factory scrap into cash. Buy clean recycled raw material.
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Protected with role-based access control. Factory sellers manage scrap & certificates; buyers source secondary feedstock; electronics specialists inspect circuit boards.
+                Log in to your role. Factory sellers manage scrap & get certificates; buyers purchase affordable recycled raw material; electronics technicians test and sell circuit board chips.
               </p>
             </div>
 
@@ -228,7 +228,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       Material Recycler / Buyer
                     </div>
                     <div className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                      Buys clean feedstock, bids in auctions & optimizes freight.
+                      Buys affordable recycled materials, bids in live auctions & calculates truck freight.
                     </div>
                   </div>
                   <div className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1 pt-1">

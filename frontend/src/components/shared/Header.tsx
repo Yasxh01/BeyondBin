@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
       case 'buyer':
         return [
           {
-            title: '📦 New Byproduct Lot Listed',
+            title: '📦 New Recycled Scrap Listed',
             desc: 'Grade 6061 Aluminum Swarf listed by Malwa Castings (9 km away).',
             tag: 'Procurement',
           },
@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
         return [
           {
             title: '⚡ TiE Corridor Aggregate',
-            desc: '38,200 kg scrap diverted; ₹8.96 Lakhs net tipping fee saved.',
+            desc: '38,200 kg scrap recycled; ₹8.96 Lakhs dumping fees saved.',
             tag: 'Corridor',
           },
           {

@@ -45,21 +45,21 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
           </div>
           <h2 className="text-2xl font-black text-white tracking-tight">
             {currentUser?.role === 'seller'
-              ? 'Factory Waste Seller Command'
+              ? 'Factory Scrap Selling Hub (फैक्ट्री कबाड़ बिक्री केंद्र)'
               : currentUser?.role === 'buyer'
-              ? 'Secondary Feedstock Sourcing Portal'
+              ? 'Recycled Raw Material Buying Hub (सस्ता कच्चा माल खरीदें)'
               : currentUser?.role === 'technician'
-              ? 'Circuit Salvage & Component Lab'
-              : 'Indore-Pithampur Industrial Recycling Hub'}
+              ? 'Circuit Board & Chip Repair Lab (सर्किट बोर्ड और चिप रिपेयर लैब)'
+              : 'Indore-Pithampur Industrial Recycling Hub (कबाड़ रिसाइक्लिंग नेटवर्क)'}
           </h2>
           <p className="text-xs text-slate-400 mt-1 max-w-2xl">
             {currentUser?.role === 'seller'
-              ? 'List scrap metal & fabric batches, monitor live auction bids, and download CPCB tamper-proof certificates.'
+              ? 'List factory scrap metal, sand & fabrics, see live buyer bids, and get govt environmental certificates.'
               : currentUser?.role === 'buyer'
-              ? 'Purchase recycled aluminum, foundry sand & textiles at 40-60% below virgin costs with digital weighbridge guarantee.'
+              ? 'Buy clean recycled aluminum, sand & fabric at 40-60% lower cost with safe weight-scale payment protection.'
               : currentUser?.role === 'technician'
-              ? 'Scan discarded motherboards, classify microchips using computer vision, and claim repair bounties at Silver Sanctorum.'
-              : 'Connecting 10 manufacturing plants across NH-47 to reuse scrap metals, fabrics, and circuits instead of throwing them away.'}
+              ? 'Scan circuit boards with camera, spot reusable chips, and sell them directly to repair shops in Indore.'
+              : 'Connecting 10 manufacturing factories across Indore-Pithampur to turn scrap into cash and stop pollution.'}
           </p>
         </div>
 

@@ -116,14 +116,14 @@ export default function TrustWeighStepper({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-white tracking-tight">
-                Safe Pay (Trust-Weigh™ Digital Escrow)
+                Safe Pay: Weigh on Scale & Get Paid Instantly (सुरक्षित भुगतान)
               </h3>
               <span className="text-[10px] bg-teal-500/20 text-teal-300 font-mono px-2 py-0.5 rounded border border-teal-500/30">
-                Automatic Release
+                Automatic Bank Transfer
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              {escrow.lotId} • Seller: <span className="text-white font-medium">{escrow.sellerName}</span> &rarr; Buyer: <span className="text-white font-medium">{escrow.buyerName}</span>
+              Zero payment risk: Money is safely held and released to the seller the moment the truck weight is confirmed on the scale.
             </p>
           </div>
         </div>

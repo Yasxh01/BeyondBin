@@ -348,7 +348,7 @@ export const CorridorMap: React.FC = () => {
                         <span className={`text-[9px] px-1.5 py-0.5 rounded font-mono ${
                           isBuyer ? 'bg-blue-500/20 text-blue-400' : 'bg-emerald-500/20 text-emerald-400'
                         }`}>
-                          {isBuyer ? 'CONSUMER' : 'GENERATOR'}
+                          {isBuyer ? 'BUYER (खरीदार)' : 'SELLER (विक्रेता)'}
                         </span>
                       </div>
                       <div className="text-[10px] text-slate-400">{p.sector}</div>
@@ -365,7 +365,7 @@ export const CorridorMap: React.FC = () => {
           {/* Map Footer Bar */}
           <div className="flex flex-wrap justify-between items-center text-xs text-slate-400 px-5 py-3 border-t border-slate-800 bg-slate-950/80">
             <span>Pithampur Sector 1 (22.61° N) ── 14.2 km ── Sanwer Road (22.76° N)</span>
-            <span className="text-teal-400 font-semibold">10 Anchor Manufacturing Plants Active</span>
+            <span className="text-teal-400 font-semibold">10 Verified Factories Active in Network</span>
           </div>
         </div>
 
@@ -390,23 +390,23 @@ export const CorridorMap: React.FC = () => {
 
               <div className="space-y-2">
                 <div>
-                  <span className="text-slate-400">Primary Core Industry:</span>
+                  <span className="text-slate-400">Factory Industry:</span>
                   <p className="text-white font-medium">{selectedPlant.primaryIndustry}</p>
                 </div>
                 <div>
-                  <span className="text-slate-400">Byproduct Stream:</span>
+                  <span className="text-slate-400">Scrap Material (कबाड़ सामग्री):</span>
                   <p className="text-emerald-400 font-semibold">{selectedPlant.byproductName} ({selectedPlant.category})</p>
                 </div>
                 <div>
-                  <span className="text-slate-400">Monthly Volume:</span>
+                  <span className="text-slate-400">Monthly Quantity:</span>
                   <p className="text-white font-mono font-bold">
-                    {selectedPlant.monthlyOutputKg > 0 ? `${selectedPlant.monthlyOutputKg.toLocaleString()} kg/month` : 'High-Volume Commercial Buyer'}
+                    {selectedPlant.monthlyOutputKg > 0 ? `${selectedPlant.monthlyOutputKg.toLocaleString()} kg/month` : 'Regular Bulk Buyer'}
                   </p>
                 </div>
                 {selectedPlant.idleMachineHours && (
                   <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg">
                     <span className="text-amber-400 font-semibold flex items-center gap-1">
-                      ⚙️ FactoryMesh Capacity Slot:
+                      ⚙️ Available Machine Time (उपलब्ध मशीन):
                     </span>
                     <p className="text-slate-300 mt-0.5">{selectedPlant.idleMachineHours}</p>
                   </div>
@@ -418,13 +418,13 @@ export const CorridorMap: React.FC = () => {
           {/* Interactive Route Calculator */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
             <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-              <span>🚚</span> Corridor Freight Routing Optimizer
+              <span>🚚</span> Truck & Delivery Cost Calculator (ट्रक और ढुलाई खर्च कैलकुलेटर)
             </h4>
-            <p className="text-[11px] text-slate-400">Directly calculates distance, freight cost, and tipping fee avoidance across Pithampur plants.</p>
+            <p className="text-[11px] text-slate-400">Calculate distance, truck freight, and how much money you save compared to dumping scrap in landfills.</p>
 
             <div className="space-y-2.5 pt-1">
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Origin Plant (Generator):</label>
+                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Sending Factory / कहाँ से भेजना है (Seller):</label>
                 <select
                   value={originId}
                   onChange={(e) => setOriginId(e.target.value)}
@@ -437,7 +437,7 @@ export const CorridorMap: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Destination Plant (Buyer/Kiln):</label>
+                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Receiving Factory / कहाँ पहुँचाना है (Buyer):</label>
                 <select
                   value={destId}
                   onChange={(e) => setDestId(e.target.value)}
@@ -450,7 +450,7 @@ export const CorridorMap: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Shipment Tonnage (kg):</label>
+                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Scrap Weight in kg (कुल वजन - किलो):</label>
                 <input
                   type="number"
                   value={shipmentWeightKg}
@@ -467,25 +467,25 @@ export const CorridorMap: React.FC = () => {
                 disabled={routingLoading}
                 className="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-xl text-xs shadow-md transition disabled:opacity-50"
               >
-                {routingLoading ? 'Calculating Logistics Route...' : '⚡ Compute Corridor Route & Savings'}
+                {routingLoading ? 'Calculating Delivery Route...' : '⚡ Calculate Route & Savings (रास्ता और बचत देखें)'}
               </button>
 
               {routeResult && (
                 <div className="p-3 bg-teal-950/40 border border-teal-500/30 rounded-xl space-y-1.5 text-[11px] mt-2 animate-fadeIn">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Corridor Highway Distance:</span>
+                    <span className="text-slate-400">Highway Road Distance (सड़क की दूरी):</span>
                     <span className="text-white font-bold">{routeResult.distanceKm ?? 14.2} km ({routeResult.transitMinutes ?? 28} mins)</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Pithampur Freight Rate:</span>
+                    <span className="text-slate-400">Estimated Truck Delivery Cost (ट्रक भाड़ा):</span>
                     <span className="text-teal-300 font-bold">₹{(routeResult.estimatedFreightRupees ?? 2840).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Avoided Landfill Tipping Cost:</span>
+                    <span className="text-slate-400">Garbage Dumping Fees Saved (कूड़ेदान की बचत):</span>
                     <span className="text-emerald-400 font-bold">₹{(routeResult.conventionalTippingCostRupees ?? 25000).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between border-t border-teal-500/30 pt-1 text-xs">
-                    <span className="text-slate-300 font-semibold">Net Procurement Savings:</span>
+                    <span className="text-slate-300 font-semibold">Total Net Money Saved (कुल शुद्ध बचत):</span>
                     <span className="text-emerald-400 font-black">+₹{(routeResult.netLogisticsSavingsRupees ?? 22160).toLocaleString()}</span>
                   </div>
                 </div>

@@ -79,7 +79,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
               Mint Industrial Material Passport
             </h3>
             <p className="text-xs text-slate-400">
-              Pithampur Industrial Corridor Byproduct Registration & ML Matching
+              List Your Factory Scrap for Sale & Find Buyers (कबाड़ लिस्ट करें)
             </p>
           </div>
           <button
@@ -101,7 +101,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Generating Plant Name
+                Your Factory Name (आपकी फैक्ट्री का नाम)
               </label>
               <input
                 type="text"
@@ -116,7 +116,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Corridor Sector
+                Factory Area / Sector (क्षेत्र जैसे Sector 1, 2, 3)
               </label>
               <input
                 type="text"
@@ -133,7 +133,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Byproduct Category
+                Scrap Material Type (कबाड़ का प्रकार)
               </label>
               <select
                 value={formData.category}
@@ -145,17 +145,17 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                 }
                 className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
               >
-                <option value="ALUMINUM_SWARF">Aluminum Swarf & Turnings</option>
-                <option value="TEXTILE_OFFCUTS">Textile Offcuts & Yarn</option>
-                <option value="FOUNDRY_SAND">Spent Foundry Sand</option>
-                <option value="WOOD_RESIDUE">Sawdust & Wood Residue</option>
-                <option value="SPENT_SOLVENT">Spent Industrial Solvent</option>
+                <option value="ALUMINUM_SWARF">Aluminum Swarf & Turnings (एल्युमिनियम छीलन)</option>
+                <option value="TEXTILE_OFFCUTS">Textile Offcuts & Yarn (कपड़ा कतरन)</option>
+                <option value="FOUNDRY_SAND">Spent Foundry Sand (फाउंड्री रेत)</option>
+                <option value="WOOD_RESIDUE">Sawdust & Wood Residue (लकड़ी का बुरादा)</option>
+                <option value="SPENT_SOLVENT">Spent Industrial Solvent (सॉल्वेंट लिक्विड)</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Material Name & Specification
+                Item Name & Details (सामान का नाम)
               </label>
               <input
                 type="text"
@@ -172,7 +172,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Monthly Tonnage (kg)
+                Monthly Quantity in kg (मासिक वजन - किलो)
               </label>
               <input
                 type="number"
@@ -236,7 +236,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
           <div className="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl space-y-2">
             <div className="flex justify-between items-center">
               <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide">
-                🤖 AI/ML Arbitrage Estimator (Gradient Boosting)
+                🤖 Profit & Savings Calculator (मुनाफा कैलकुलेटर)
               </span>
               <button
                 type="button"
@@ -244,14 +244,14 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                 disabled={loading}
                 className="text-xs px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded font-medium transition"
               >
-                {loading ? 'Computing...' : 'Run ML Forecast'}
+                {loading ? 'Computing...' : 'Calculate Profit & Savings (मुनाफा जांचें)'}
               </button>
             </div>
 
             {mlPrediction ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 text-xs">
                 <div className="bg-slate-800/80 p-2 rounded">
-                  <span className="text-slate-400">Est. Monthly Surplus:</span>
+                  <span className="text-slate-400">Estimated Profit Earned:</span>
                   <div className="text-sm font-bold text-emerald-400">
                     ₹
                     {mlPrediction.predictedMonthlySurplusRupees?.toLocaleString() ??
@@ -259,24 +259,24 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                   </div>
                 </div>
                 <div className="bg-slate-800/80 p-2 rounded">
-                  <span className="text-slate-400">Avoided Scope 3 CO2:</span>
+                  <span className="text-slate-400">Clean Air Saved:</span>
                   <div className="text-sm font-bold text-teal-300">
                     {mlPrediction.co2OffsetMetricTons} MT
                   </div>
                 </div>
                 <div className="bg-slate-800/80 p-2 rounded col-span-2 sm:col-span-1">
-                  <span className="text-slate-400">FactoryMesh Routing:</span>
+                  <span className="text-slate-400">Machine Needed:</span>
                   <div className="text-xs font-bold text-amber-400">
                     {mlPrediction.intermediateProcessingRequired
                       ? 'Needs Pre-Shredding'
-                      : 'Direct Kiln'}
+                      : 'Direct to Buyer'}
                   </div>
                 </div>
               </div>
             ) : (
               <p className="text-xs text-slate-400">
-                Click &quot;Run ML Forecast&quot; to estimate net economic
-                savings and avoided CO2 before minting.
+                Click &quot;Calculate Profit & Savings&quot; to estimate your extra earnings
+                and clean air savings before listing.
               </p>
             )}
           </div>
@@ -294,7 +294,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
               disabled={loading}
               className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-sm font-bold shadow-lg shadow-emerald-900/30 transition"
             >
-              {loading ? 'Minting...' : 'Mint Passport & Match Buyer'}
+              {loading ? 'Listing...' : 'List Scrap & Find Buyer (कबाड़ लिस्ट करें)'}
             </button>
           </div>
         </form>

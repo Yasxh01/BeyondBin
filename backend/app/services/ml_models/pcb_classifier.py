@@ -87,17 +87,33 @@ class PCBDefectClassifier:
             std_dev = float(np.std(img_arr))
             uniformity = max(100.0 - std_dev, 10.0)
 
-            return np.array([[brightness, sharpness, scorch_ratio, uniformity]], dtype=np.float32)
+            # Aspect ratio & pin frequency density
+            h_img, w_img = img_arr.shape
+            aspect_ratio = float(w_img / (h_img + 1e-5))
+            pin_density = float(np.mean(np.abs(gx)) + np.mean(np.abs(gy)))
+
+            n_expected = getattr(self.model, "n_features_in_", 6)
+            if n_expected == 4:
+                return np.array([[brightness, sharpness, scorch_ratio, uniformity]], dtype=np.float32)
+            return np.array([[brightness, sharpness, scorch_ratio, uniformity, aspect_ratio, pin_density]], dtype=np.float32)
         except Exception:
             # Default healthy profile fallback if image is mock or empty
-            return np.array([[142.0, 235.0, 0.06, 88.0]], dtype=np.float32)
+            n_expected = getattr(self.model, "n_features_in_", 6)
+            if n_expected == 4:
+                return np.array([[142.0, 235.0, 0.06, 88.0]], dtype=np.float32)
+            return np.array([[142.0, 235.0, 0.06, 88.0, 1.0, 92.0]], dtype=np.float32)
 
     def predict_chip_health(self, image_bytes: bytes = None, default_chip_type: str = "ATmega328P") -> dict:
         """
         Runs ML inference on a PCB component image.
         Returns predicted health status and viability confidence percentage.
         """
-        features = self.extract_features_from_image_bytes(image_bytes) if image_bytes else np.array([[142.0, 235.0, 0.06, 88.0]], dtype=np.float32)
+        features = self.extract_features_from_image_bytes(image_bytes) if image_bytes else None
+        if features is None:
+            n_expected = getattr(self.model, "n_features_in_", 6)
+            features = np.array([[142.0, 235.0, 0.06, 88.0, 1.0, 92.0 if n_expected == 6 else 88.0]], dtype=np.float32)
+            if n_expected == 4:
+                features = features[:, :4]
         
         probs = self.model.predict_proba(features)[0]
         class_idx = int(np.argmax(probs))

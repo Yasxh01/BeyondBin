@@ -7,7 +7,7 @@
     "healthStatus": "HEALTHY",
     "viabilityScore": 96,
     "copperMeltValueRupees": 14.0,
-    "salvageBountyRupees": 180.0,
+    "salvageBountyRupees": 210.0,
     "matchingBuyerShop": "Rajesh Electronics & IoT Repair Lab",
     "buyerLocation": "Silver Sanctorum, Jail Road, Indore"
   },
@@ -18,8 +18,8 @@
     "box": { "ymin": 420, "xmin": 120, "ymax": 580, "xmax": 260 },
     "healthStatus": "HEALTHY",
     "viabilityScore": 92,
-    "copperMeltValueRupees": 8.0,
-    "salvageBountyRupees": 95.0,
+    "copperMeltValueRupees": 3.5,
+    "salvageBountyRupees": 32.0,
     "matchingBuyerShop": "Shree Ganesh Solar Inverter Clinic",
     "buyerLocation": "Maharani Road Electronics Market, Indore"
   },
@@ -30,8 +30,8 @@
     "box": { "ymin": 210, "xmin": 580, "ymax": 430, "xmax": 840 },
     "healthStatus": "HEALTHY",
     "viabilityScore": 95,
-    "copperMeltValueRupees": 18.0,
-    "salvageBountyRupees": 240.0,
+    "copperMeltValueRupees": 16.0,
+    "salvageBountyRupees": 220.0,
     "matchingBuyerShop": "Malwa Robotics & Prototype Hub",
     "buyerLocation": "Yashwant Plaza, Railway Station, Indore"
   },
@@ -42,8 +42,8 @@
     "box": { "ymin": 620, "xmin": 340, "ymax": 760, "xmax": 480 },
     "healthStatus": "SLIGHT_BURNING",
     "viabilityScore": 68,
-    "copperMeltValueRupees": 6.0,
-    "salvageBountyRupees": 35.0,
+    "copperMeltValueRupees": 2.5,
+    "salvageBountyRupees": 16.0,
     "matchingBuyerShop": "Indore E-Care Center",
     "buyerLocation": "Bhanwarkua Square, Indore"
   }

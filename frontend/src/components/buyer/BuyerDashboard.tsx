@@ -251,10 +251,10 @@ export default function BuyerDashboard({
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">
-                  Corporate Savings Calculator
+                  Buyer Savings Calculator (कैलकुलेटर)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Bottom-line surplus for {selectedListing?.category}
+                  Calculate savings on {selectedListing?.category}
                 </p>
               </div>
             </div>
@@ -266,7 +266,7 @@ export default function BuyerDashboard({
                   htmlFor="demand-slider"
                   className="text-sm font-medium text-slate-700"
                 >
-                  Monthly Raw Material Demand
+                  Monthly Raw Material Needed (मासिक जरूरत)
                 </label>
                 <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200">
                   {demandKg.toLocaleString('en-IN')} kg / mo
@@ -293,17 +293,17 @@ export default function BuyerDashboard({
             {/* Unit Economics Breakdown */}
             <div className="mt-6 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200/80">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Arbitrage Formula Breakdown
+                Cost Comparison & Savings Breakdown (लागत और बचत)
               </p>
               <div className="mt-3 space-y-2 text-sm">
                 <div className="flex justify-between text-slate-600">
-                  <span>Virgin Material Benchmark</span>
+                  <span>Market Price for Brand New Material</span>
                   <span className="font-semibold text-slate-900">
                     ₹{economics.virginPrice.toFixed(2)}/kg
                   </span>
                 </div>
                 <div className="flex justify-between text-slate-600">
-                  <span>SYMBIOMESH Byproduct Price</span>
+                  <span>Recycled Scrap Material Price</span>
                   <span className="font-semibold text-emerald-700">
                     - ₹{economics.byproductPrice.toFixed(2)}/kg
                   </span>
@@ -311,14 +311,14 @@ export default function BuyerDashboard({
                 <div className="flex justify-between text-slate-600">
                   <span className="inline-flex items-center gap-1">
                     <Truck className="h-3.5 w-3.5 text-slate-400" />
-                    Corridor Freight ({selectedListing?.distanceKm} km)
+                    Truck Delivery ({selectedListing?.distanceKm} km)
                   </span>
                   <span className="font-semibold text-amber-700">
                     - ₹{economics.transportCost.toFixed(2)}/kg
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-slate-900">
-                  <span>Net Surplus Margin</span>
+                  <span>Net Money Saved Per Kg (प्रति किलो बचत)</span>
                   <span className="text-emerald-700">
                     ₹{economics.netPerKg.toFixed(2)}/kg
                   </span>

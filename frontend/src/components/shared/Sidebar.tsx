@@ -98,10 +98,10 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const ROLE_LABELS: Record<UserRole, { title: string; color: string; badge: string }> = {
-  seller: { title: 'Factory Waste Seller', color: 'text-amber-400', badge: '🏭 Waste Generator' },
-  buyer: { title: 'Material Recycler / Buyer', color: 'text-emerald-400', badge: '🛒 Feedstock Buyer' },
-  technician: { title: 'Circuit Salvage Specialist', color: 'text-indigo-400', badge: '🔬 Circuit Specialist' },
-  admin: { title: 'Corridor Regulatory Admin', color: 'text-purple-400', badge: '⚡ System Admin' },
+  seller: { title: 'Factory Scrap Seller', color: 'text-amber-400', badge: '🏭 Scrap Seller' },
+  buyer: { title: 'Recycled Material Buyer', color: 'text-emerald-400', badge: '🛒 Material Buyer' },
+  technician: { title: 'Electronics Chip Repairer', color: 'text-indigo-400', badge: '🔬 Chip Repairer' },
+  admin: { title: 'Corridor Manager', color: 'text-purple-400', badge: '⚡ System Admin' },
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -226,7 +226,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="flex items-center gap-2">
                 <span className="text-sm">🌱</span>
-                <span>Green Impact Ledger</span>
+                <span>Clean Environment Report</span>
               </div>
               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             </button>
