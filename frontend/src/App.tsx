@@ -13,7 +13,7 @@ import ESGLedgerModal from './components/shared/ESGLedgerModal';
 import PCBScanner from './components/shared/PCBScanner';
 import CorridorMap from './components/shared/CorridorMap';
 import KabaadAIFloatingWidget from './components/shared/KabaadAIFloatingWidget';
-import { ShieldAlert, ArrowRight, Lock } from 'lucide-react';
+import { ShieldAlert, ArrowRight, Lock, LogOut } from 'lucide-react';
 
 const ROLE_DEFAULT_VIEWS: Record<UserRole, string> = {
   seller: 'seller',
@@ -40,6 +40,7 @@ export const App: React.FC = () => {
   const [activeView, setActiveView] = useState<string>('dashboard');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
   const [isESGOpen, setIsESGOpen] = useState<boolean>(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState<boolean>(false);
 
   // When logging in, route user to their role-specific landing page
   const handleLogin = (user: UserProfile) => {
@@ -94,7 +95,7 @@ export const App: React.FC = () => {
         activeView={activeView}
         setActiveView={setActiveView}
         currentUser={currentUser}
-        onLogout={handleLogout}
+        onLogout={() => setShowLogoutConfirm(true)}
         onOpenESG={() => setIsESGOpen(true)}
         isOpenMobile={mobileSidebarOpen}
         setIsOpenMobile={setMobileSidebarOpen}
@@ -111,6 +112,7 @@ export const App: React.FC = () => {
           onOpenESG={() => setIsESGOpen(true)}
           onToggleMobileSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
           onSwitchRole={handleSwitchRole}
+          onLogout={() => setShowLogoutConfirm(true)}
         />
 
         {/* Dynamic Main View */}
@@ -215,7 +217,7 @@ export const App: React.FC = () => {
         </main>
 
         {/* Bottom Corridor Footer */}
-        <footer className="border-t border-slate-900 bg-slate-950/80 py-5 text-center text-xs text-slate-500">
+        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/80 py-4 text-center text-xs text-slate-500">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div>
               <strong>SYMBIOMESH (सिम्बियो-मेश)</strong> • Indore-Pithampur Industrial Circular Economy
@@ -223,7 +225,7 @@ export const App: React.FC = () => {
             <div className="flex items-center gap-4 text-slate-400">
               <span>Current Role: <strong className={ROLE_LABELS[currentUser.role]?.color}>{ROLE_LABELS[currentUser.role]?.title}</strong></span>
               <span>•</span>
-              <span>Yash & Tanisha • TiE Global Summit</span>
+              <span>TiE Global Summit • Verified Industrial Mesh</span>
             </div>
           </div>
         </footer>
@@ -233,6 +235,66 @@ export const App: React.FC = () => {
       {/* Corridor Circularity ESG Ledger Modal */}
       {isESGOpen && (
         <ESGLedgerModal isOpen={isESGOpen} onClose={() => setIsESGOpen(false)} />
+      )}
+
+      {/* Logout Confirmation Dialog */}
+      {showLogoutConfirm && (
+        <div 
+          onClick={() => setShowLogoutConfirm(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn cursor-pointer"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center cursor-default card-elevated"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 flex items-center justify-center mx-auto text-rose-600 dark:text-rose-400">
+              <LogOut className="w-6 h-6" />
+            </div>
+
+            <div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                Sign Out Confirmation
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                Are you sure you want to end your current session as <strong className="text-slate-800 dark:text-slate-200">{currentUser.name}</strong>?
+              </p>
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+                (क्या आप वाकई लॉग आउट करना चाहते हैं?)
+              </p>
+            </div>
+
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 flex items-center gap-2.5 text-left">
+              <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+                {currentUser.avatarText}
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{currentUser.name}</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{currentUser.company}</div>
+              </div>
+            </div>
+
+            <div className="flex gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95"
+              >
+                Cancel (रद्द करें)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowLogoutConfirm(false);
+                  handleLogout();
+                }}
+                className="flex-1 py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs shadow-xs transition active:scale-95 flex items-center justify-center gap-1.5"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out (लॉग आउट)</span>
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Floating Kabaad-AI Vernacular Voice & Chat Assistant Button */}

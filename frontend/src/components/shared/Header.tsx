@@ -9,7 +9,8 @@ import {
   Globe,
   Sun,
   Moon,
-  X
+  X,
+  LogOut
 } from 'lucide-react';
 import { UserProfile, UserRole } from '../auth/LoginPage';
 import { NAV_ITEMS, ROLE_LABELS } from './Sidebar';
@@ -22,6 +23,7 @@ interface HeaderProps {
   onOpenESG: () => void;
   onToggleMobileSidebar: () => void;
   onSwitchRole?: (role: UserRole) => void;
+  onLogout?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -30,6 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenESG,
   onToggleMobileSidebar,
   onSwitchRole,
+  onLogout,
 }) => {
   const { language, toggleLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
@@ -389,6 +392,22 @@ export const Header: React.FC<HeaderProps> = ({
                     );
                   })}
                 </div>
+
+                {onLogout && (
+                  <div className="pt-2 mt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowRoleMenu(false);
+                        onLogout();
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition flex items-center gap-2 active:scale-98"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Sign Out (लॉग आउट)</span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
