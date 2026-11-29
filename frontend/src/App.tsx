@@ -118,8 +118,8 @@ export const App: React.FC = () => {
           
           {/* RBAC Route Guard Screen (If user navigates to an unauthorized view) */}
           {!isAuthorized && (
-            <div className="bg-slate-900 border border-amber-500/30 rounded-2xl p-8 max-w-2xl mx-auto text-center space-y-4 my-12 shadow-2xl animate-fadeIn">
-              <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 mx-auto flex items-center justify-center">
+            <div className="bg-slate-900 border border-slate-700 rounded-2xl p-8 max-w-2xl mx-auto text-center space-y-4 my-12 shadow-2xl animate-fadeIn">
+              <div className="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 text-slate-300 mx-auto flex items-center justify-center">
                 <ShieldAlert className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-bold text-white">Access Restricted: Role Authorization Required</h3>
@@ -130,7 +130,7 @@ export const App: React.FC = () => {
                 {currentNavItem?.allowedRoles.map((r) => (
                   <span
                     key={r}
-                    className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs font-semibold text-amber-300"
+                    className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs font-semibold text-slate-200"
                   >
                     {ROLE_LABELS[r]?.badge || r}
                   </span>
@@ -153,7 +153,7 @@ export const App: React.FC = () => {
                 {currentNavItem?.allowedRoles[0] && (
                   <button
                     onClick={() => handleSwitchRole(currentNavItem.allowedRoles[0])}
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     <span>Switch to {ROLE_LABELS[currentNavItem.allowedRoles[0]]?.title}</span>

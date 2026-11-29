@@ -286,7 +286,8 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                   <h3 className={`text-sm font-black tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
                     Kabaad AI (कबाड़ AI)
                   </h3>
-                  <span className="text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono font-bold rounded">
+                  <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono font-bold rounded-md shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     LIVE
                   </span>
                 </div>
@@ -310,7 +311,7 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                 className={`p-1.5 rounded-lg transition ${
                   isMuted 
                     ? isLight ? 'text-slate-400 hover:text-slate-600' : 'text-slate-500 hover:text-slate-400' 
-                    : isLight ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100' : 'text-emerald-400 hover:text-emerald-300 bg-emerald-500/10'
+                    : isLight ? 'text-slate-800 bg-slate-100 hover:bg-slate-200' : 'text-slate-200 hover:text-white bg-slate-800'
                 }`}
                 title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
               >

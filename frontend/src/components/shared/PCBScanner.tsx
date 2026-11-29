@@ -267,12 +267,9 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
                     <h4 className="font-bold text-slate-900 dark:text-white text-base">{selectedChip.name}</h4>
                     <span className="text-xs text-emerald-600 dark:text-emerald-400 font-mono">{selectedChip.partNumber}</span>
                   </div>
-                  <span className={`px-2.5 py-1 text-xs font-bold rounded-lg ${
-                    selectedChip.healthStatus === 'HEALTHY' 
-                      ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60' 
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
-                  }`}>
-                    {selectedChip.healthStatus === 'HEALTHY' ? '✅ Reusable / साबुत' : '⚠️ Checked'} ({selectedChip.viabilityScore}%)
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <span className={`w-1.5 h-1.5 rounded-full ${selectedChip.healthStatus === 'HEALTHY' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                    {selectedChip.healthStatus === 'HEALTHY' ? 'Reusable / साबुत' : 'Checked'} ({selectedChip.viabilityScore}%)
                   </span>
                 </div>
 
@@ -315,20 +312,23 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
                           const isBlemish = defectInference.healthStatus === 'SLIGHT_BURNING' || defectInference.defect_risk_category === 'MINOR_BLEMISH';
                           if (isDamaged) {
                             return (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm">
+                                <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                                 DAMAGED / CRATER BURNT (गंभीर जला हुआ चिप)
                               </span>
                             );
                           }
                           if (isBlemish) {
                             return (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/60">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                                 MINOR BLEMISH (मामूली जलने का निशान)
                               </span>
                             );
                           }
                           return (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-tight bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                               CLEAN & WORKING (बिल्कुल सही)
                             </span>
                           );
@@ -451,7 +451,7 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
           {/* Value Proposition Badges */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl mt-8 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 text-left">
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 shadow-sm">
-              <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
+              <span className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 <Cpu className="w-4 h-4" />
               </span>
               <div>
@@ -461,7 +461,7 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 shadow-sm">
-              <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
+              <span className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 <AlertTriangle className="w-4 h-4" />
               </span>
               <div>
@@ -471,7 +471,7 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 shadow-sm">
-              <span className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
+              <span className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 <Sparkles className="w-4 h-4" />
               </span>
               <div>

@@ -347,9 +347,8 @@ export const CorridorMap: React.FC = () => {
                     >
                       <div className="flex items-center justify-between text-xs mb-1">
                         <span className="font-bold text-white truncate">{p.name}</span>
-                        <span className={`text-[9px] px-1.5 py-0.5 rounded font-mono ${
-                          isBuyer ? 'bg-blue-500/20 text-blue-400' : 'bg-emerald-500/20 text-emerald-400'
-                        }`}>
+                        <span className="inline-flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-md font-mono bg-slate-800 text-slate-200 border border-slate-700">
+                          <span className={`w-1 h-1 rounded-full ${isBuyer ? 'bg-slate-400' : 'bg-emerald-500'}`} />
                           {isBuyer ? 'BUYER (खरीदार)' : 'SELLER (विक्रेता)'}
                         </span>
                       </div>
@@ -378,7 +377,8 @@ export const CorridorMap: React.FC = () => {
             <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
               <div className="flex justify-between items-start border-b border-slate-800 pb-3">
                 <div>
-                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-teal-500/20 text-teal-400 rounded">
+                  <span className="inline-flex items-center gap-1 text-[10px] uppercase font-mono px-2 py-0.5 bg-slate-800 text-slate-200 border border-slate-700 rounded-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     {selectedPlant.id}
                   </span>
                   <h3 className="text-sm font-bold text-white mt-1">{selectedPlant.name}</h3>
@@ -406,8 +406,8 @@ export const CorridorMap: React.FC = () => {
                   </p>
                 </div>
                 {selectedPlant.idleMachineHours && (
-                  <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg">
-                    <span className="text-amber-400 font-semibold flex items-center gap-1">
+                  <div className="p-2.5 bg-slate-900 border border-slate-800 rounded-lg">
+                    <span className="text-slate-200 font-semibold flex items-center gap-1">
                       ⚙️ Available Machine Time (उपलब्ध मशीन):
                     </span>
                     <p className="text-slate-300 mt-0.5">{selectedPlant.idleMachineHours}</p>

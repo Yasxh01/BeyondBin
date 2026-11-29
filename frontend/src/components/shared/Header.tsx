@@ -268,7 +268,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <span className="font-bold text-white">Live Corridor Alerts</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 font-semibold">
+                    <span className="text-[10px] text-slate-200 font-mono bg-slate-800 px-2 py-0.5 rounded-full border border-slate-700 font-semibold">
                       {roleAlerts.length} New
                     </span>
                     <button

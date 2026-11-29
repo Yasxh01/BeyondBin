@@ -311,7 +311,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-2xl font-black text-white tracking-tight">SYMBIOMESH</h1>
-                  <span className="text-xs font-bold text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="text-xs font-bold text-slate-200 font-mono bg-slate-800 px-2 py-0.5 rounded-full border border-slate-700">
                     सिम्बियो-मेश
                   </span>
                 </div>
@@ -323,8 +323,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
             {/* Headline */}
             <div className="mt-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-full text-xs font-semibold shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 {language === 'hi' ? 'रोल-आधारित औद्योगिक नेटवर्क' : 'Role-Based Industrial Workspace'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
@@ -341,8 +341,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
             {/* 3 Impact Highlights */}
             <div className="mt-7 space-y-3">
-              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-emerald-500/30 transition">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-sm flex-shrink-0">
+              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-slate-700 transition">
+                <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 font-bold text-sm flex-shrink-0">
                   ₹
                 </div>
                 <div>
@@ -355,8 +355,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-teal-500/30 transition">
-                <div className="w-8 h-8 rounded-xl bg-teal-500/20 flex items-center justify-center text-teal-400 font-bold text-sm flex-shrink-0">
+              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-slate-700 transition">
+                <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 font-bold text-sm flex-shrink-0">
                   🛡️
                 </div>
                 <div>
@@ -369,8 +369,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-blue-500/30 transition">
-                <div className="w-8 h-8 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">
+              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-slate-700 transition">
+                <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 font-bold text-sm flex-shrink-0">
                   📜
                 </div>
                 <div>
@@ -503,13 +503,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         onClick={() => setSelectedRole('seller')}
                         className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
                           selectedRole === 'seller'
-                            ? 'bg-amber-950/40 border-amber-500 text-white shadow-md'
+                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
                             : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <Factory className={`w-4 h-4 ${selectedRole === 'seller' ? 'text-amber-400' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
+                          <Factory className={`w-4 h-4 ${selectedRole === 'seller' ? 'text-white' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             SELLER
                           </span>
                         </div>
@@ -527,13 +527,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         onClick={() => setSelectedRole('buyer')}
                         className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
                           selectedRole === 'buyer'
-                            ? 'bg-emerald-950/40 border-emerald-500 text-white shadow-md'
+                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
                             : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <ShoppingBag className={`w-4 h-4 ${selectedRole === 'buyer' ? 'text-emerald-400' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                          <ShoppingBag className={`w-4 h-4 ${selectedRole === 'buyer' ? 'text-white' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             BUYER
                           </span>
                         </div>
@@ -551,13 +551,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         onClick={() => setSelectedRole('technician')}
                         className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
                           selectedRole === 'technician'
-                            ? 'bg-indigo-950/40 border-indigo-500 text-white shadow-md'
+                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
                             : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <Cpu className={`w-4 h-4 ${selectedRole === 'technician' ? 'text-indigo-400' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">
+                          <Cpu className={`w-4 h-4 ${selectedRole === 'technician' ? 'text-white' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             REPAIR
                           </span>
                         </div>
@@ -575,13 +575,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         onClick={() => setSelectedRole('admin')}
                         className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
                           selectedRole === 'admin'
-                            ? 'bg-purple-950/40 border-purple-500 text-white shadow-md'
+                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
                             : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <ShieldAlert className={`w-4 h-4 ${selectedRole === 'admin' ? 'text-purple-400' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
+                          <ShieldAlert className={`w-4 h-4 ${selectedRole === 'admin' ? 'text-white' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             AUDIT
                           </span>
                         </div>
@@ -790,21 +790,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                     <button
                       type="button"
                       onClick={() => handleQuickFill('buyer@symbiomesh.in')}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 rounded-lg text-[10px] text-slate-300 transition"
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
                     >
                       🛒 buyer@symbiomesh.in
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('seller@symbiomesh.in')}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-amber-950/60 border border-slate-800 hover:border-amber-500/50 rounded-lg text-[10px] text-slate-300 transition"
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
                     >
                       🏭 seller@symbiomesh.in
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('tech@symbiomesh.in')}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-indigo-950/60 border border-slate-800 hover:border-indigo-500/50 rounded-lg text-[10px] text-slate-300 transition"
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
                     >
                       🔬 tech@symbiomesh.in
                     </button>
@@ -846,25 +846,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.seller)}
-                  className="group p-2.5 bg-slate-950 hover:bg-amber-950/40 border border-slate-800 hover:border-amber-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
+                  className="group p-2.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">
+                    <div className="w-6 h-6 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xs">
                       <Factory className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[8px] bg-amber-500/20 text-amber-300 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
                       SELLER
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-amber-300 leading-tight">
+                    <div className="text-xs font-bold text-white group-hover:text-slate-200 leading-tight">
                       Rajesh Sharma
                     </div>
                     <div className="text-[10px] text-slate-400 truncate mt-0.5">
                       Malwa Auto Castings
                     </div>
                   </div>
-                  <div className="text-[9px] text-amber-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
                     Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
@@ -873,18 +873,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.buyer)}
-                  className="group p-2.5 bg-slate-950 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
+                  className="group p-2.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+                    <div className="w-6 h-6 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xs">
                       <ShoppingBag className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[8px] bg-emerald-500/20 text-emerald-300 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
                       BUYER
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-emerald-300 leading-tight">
+                    <div className="text-xs font-bold text-white group-hover:text-slate-200 leading-tight">
                       Tanisha Gupta
                     </div>
                     <div className="text-[10px] text-slate-400 truncate mt-0.5">
@@ -900,25 +900,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.technician)}
-                  className="group p-2.5 bg-slate-950 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
+                  className="group p-2.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">
+                    <div className="w-6 h-6 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xs">
                       <Cpu className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[8px] bg-indigo-500/20 text-indigo-300 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
                       REPAIR
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-indigo-300 leading-tight">
+                    <div className="text-xs font-bold text-white group-hover:text-slate-200 leading-tight">
                       Yash Joshi
                     </div>
                     <div className="text-[10px] text-slate-400 truncate mt-0.5">
                       Silver Sanctorum Lab
                     </div>
                   </div>
-                  <div className="text-[9px] text-indigo-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
                     Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
@@ -927,25 +927,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.admin)}
-                  className="group p-2.5 bg-slate-950 hover:bg-purple-950/40 border border-slate-800 hover:border-purple-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
+                  className="group p-2.5 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">
+                    <div className="w-6 h-6 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xs">
                       <ShieldAlert className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[8px] bg-purple-500/20 text-purple-300 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
                       ADMIN
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-purple-300 leading-tight">
+                    <div className="text-xs font-bold text-white group-hover:text-slate-200 leading-tight">
                       Auditor Tiwari
                     </div>
                     <div className="text-[10px] text-slate-400 truncate mt-0.5">
                       CPCB & Corridor HQ
                     </div>
                   </div>
-                  <div className="text-[9px] text-purple-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
                     Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>

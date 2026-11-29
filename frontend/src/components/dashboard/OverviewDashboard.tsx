@@ -411,7 +411,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
             <h3 className="text-base font-bold text-white">How Material Moves Safely (Step-by-Step)</h3>
             <p className="text-xs text-slate-400">Every kilogram is weighed, quality-checked, and paid through verified digital escrow</p>
           </div>
-          <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-md text-xs font-mono font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             100% Traceable
           </span>
         </div>
@@ -420,7 +421,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
           {/* Step 1 */}
           <div className="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-full bg-slate-800 text-emerald-400 border border-slate-700 flex items-center justify-center mb-2">
               <Factory className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-white">1. Factory Source</span>
@@ -429,7 +430,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
 
           {/* Step 2 */}
           <div className="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center mb-2">
               <Scale className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-white">2. Weighbridge</span>
@@ -438,7 +439,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
 
           {/* Step 3 */}
           <div className="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center mb-2">
               <Cpu className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-white">3. Shared Machines</span>
@@ -447,7 +448,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
 
           {/* Step 4 */}
           <div className="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-full bg-slate-800 text-emerald-400 border border-slate-700 flex items-center justify-center mb-2">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-white">4. Quality Passed</span>
@@ -456,7 +457,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
 
           {/* Step 5 */}
           <div className="bg-slate-950 border border-slate-800 p-4 rounded-xl text-center flex flex-col items-center col-span-2 sm:col-span-1">
-            <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2">
+            <div className="w-10 h-10 rounded-full bg-slate-800 text-emerald-400 border border-slate-700 flex items-center justify-center mb-2">
               <Truck className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-white">5. Safe Payment</span>
@@ -501,7 +502,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   <td className="py-3 px-3 font-medium text-white">Aluminum Swarf (Grade 6061)</td>
                   <td className="py-3 px-3 text-slate-400">Malwa Auto Castings</td>
                   <td className="py-3 px-3">
-                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-semibold text-[10px] border border-emerald-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Weighbridge Checked
                     </span>
                   </td>
@@ -514,7 +516,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   <td className="py-3 px-3 font-medium text-white">Cotton Fabric Offcuts</td>
                   <td className="py-3 px-3 text-slate-400">Pratibha Syntex Ltd</td>
                   <td className="py-3 px-3">
-                    <span className="px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded font-semibold text-[10px] border border-blue-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500" />
                       Dispatched
                     </span>
                   </td>
@@ -527,7 +530,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   <td className="py-3 px-3 font-medium text-white">Telecom Circuit Microchips</td>
                   <td className="py-3 px-3 text-slate-400">OptiComm Systems</td>
                   <td className="py-3 px-3">
-                    <span className="px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded font-semibold text-[10px] border border-purple-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Salvaged (Not Burned)
                     </span>
                   </td>
@@ -540,7 +544,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   <td className="py-3 px-3 font-medium text-white">Foundry Silica Sand</td>
                   <td className="py-3 px-3 text-slate-400">Force Motors Foundry</td>
                   <td className="py-3 px-3">
-                    <span className="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded font-semibold text-[10px] border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       Bidding Live
                     </span>
                   </td>
@@ -713,10 +718,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         {(!currentUser || currentUser.role === 'technician') && (
           <button
             onClick={() => onNavigate('pcb')}
-            className="p-4 bg-slate-900 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl text-left transition group"
           >
             <span className="text-xl">🔬</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-indigo-400 transition">Circuit Scanner</div>
+            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Circuit Scanner</div>
             <div className="text-[11px] text-slate-400">Detect chips & claim bounties</div>
           </button>
         )}

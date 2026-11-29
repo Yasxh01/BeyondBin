@@ -209,7 +209,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         isActive
                           ? 'bg-white/20 text-white'
                           : item.badge === 'Live'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                          ? 'bg-slate-800 text-slate-200 border border-slate-700'
                           : 'bg-slate-800 text-slate-400'
                       }`}
                     >
@@ -287,7 +287,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* User Profile Card */}
           <div className="p-2 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center flex-shrink-0 border border-emerald-500/30">
+              <div className="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 font-bold text-xs flex items-center justify-center flex-shrink-0 border border-slate-700">
                 {currentUser.avatarText}
               </div>
               <div className="min-w-0">

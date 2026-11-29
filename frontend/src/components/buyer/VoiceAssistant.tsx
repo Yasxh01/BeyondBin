@@ -139,8 +139,8 @@ export default function VoiceAssistant() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/20 px-2.5 py-0.5 text-xs font-semibold text-purple-300 ring-1 ring-purple-400/30">
-            <Volume2 className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-xs font-semibold tracking-tight shadow-sm">
+            <Volume2 className="h-3.5 w-3.5 text-slate-400" />
             Vernacular Kabaad-AI & WhatsApp Interface
           </span>
           <h2 className="mt-1 text-xl font-bold text-white">Bilingual Audio Broker & Omnichannel Gateway</h2>
@@ -151,7 +151,7 @@ export default function VoiceAssistant() {
           <button
             onClick={() => { stopPlayback(); setActiveTab('clips'); }}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              activeTab === 'clips' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+              activeTab === 'clips' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'
             }`}
           >
             📻 Audio Notes
@@ -159,7 +159,7 @@ export default function VoiceAssistant() {
           <button
             onClick={() => { stopPlayback(); setActiveTab('nlp'); }}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              activeTab === 'nlp' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+              activeTab === 'nlp' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'
             }`}
           >
             🎙️ Live Voice NLP
@@ -205,7 +205,7 @@ export default function VoiceAssistant() {
               <button
                 type="button"
                 onClick={togglePlay}
-                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg transition hover:bg-purple-500"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg transition hover:bg-emerald-500"
               >
                 {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 fill-white" />}
               </button>
@@ -217,7 +217,7 @@ export default function VoiceAssistant() {
                       key={idx}
                       style={{ height: `${barHeight}%` }}
                       className={`flex-1 rounded-full transition-colors ${
-                        idx < activeBars ? 'bg-purple-400' : 'bg-slate-700'
+                        idx < activeBars ? 'bg-emerald-400' : 'bg-slate-700'
                       }`}
                     />
                   ))}
@@ -227,7 +227,7 @@ export default function VoiceAssistant() {
               <button
                 type="button"
                 onClick={() => setPlaybackRate((prev) => (prev === 1 ? 1.5 : 1))}
-                className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-mono text-purple-300 border border-purple-500/30"
+                className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-mono text-slate-200 border border-slate-700"
               >
                 {playbackRate}x
               </button>
@@ -236,7 +236,7 @@ export default function VoiceAssistant() {
             {/* Translation Script */}
             <div className="p-3.5 bg-slate-900 border border-slate-800 rounded-xl space-y-2 text-xs">
               <div>
-                <span className="text-[10px] uppercase font-mono text-purple-400 block mb-0.5">Hindi Spoken Note:</span>
+                <span className="text-[10px] uppercase font-mono text-emerald-400 block mb-0.5">Hindi Spoken Note:</span>
                 <p className="text-white font-medium text-sm leading-relaxed">{activeClip.hindiText}</p>
               </div>
               <div className="border-t border-slate-800 pt-2">
@@ -262,13 +262,13 @@ export default function VoiceAssistant() {
                 onChange={(e) => setQueryText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleRunVoiceNLP()}
                 placeholder="e.g. bhaiya aluminum ka kya rate hai? / bhatti khali hai kya?"
-                className="flex-1 bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-purple-500"
+                className="flex-1 bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-emerald-500"
               />
               <button
                 type="button"
                 disabled={nlpLoading}
                 onClick={handleRunVoiceNLP}
-                className="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow transition disabled:opacity-50"
+                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow transition disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
                 {nlpLoading ? 'Processing...' : 'Ask Kabaad-AI'}
@@ -304,26 +304,27 @@ export default function VoiceAssistant() {
           </div>
 
           {nlpResult && (
-            <div className="p-4 bg-purple-950/40 border border-purple-500/30 rounded-xl space-y-2 text-xs">
-              <div className="flex justify-between items-center border-b border-purple-500/20 pb-2">
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded">
+            <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2 text-xs">
+              <div className="flex justify-between items-center border-b border-slate-800 pb-2">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-slate-800 border border-slate-700 text-slate-200 rounded text-[10px] uppercase font-mono font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   Intent: {nlpResult.intent}
                 </span>
                 <button
                   type="button"
                   onClick={() => speakText(nlpResult.spokenHindi)}
-                  className="inline-flex items-center gap-1 text-[11px] text-purple-300 hover:text-white"
+                  className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white"
                 >
                   <Volume2 className="h-3.5 w-3.5" /> Speak Aloud
                 </button>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-mono text-purple-400 block">Spoken Answer:</span>
+                <span className="text-[10px] uppercase font-mono text-slate-400 block">Spoken Answer:</span>
                 <p className="text-white font-medium text-sm mt-0.5">{nlpResult.spokenHindi}</p>
               </div>
 
-              <div className="border-t border-purple-500/20 pt-2">
+              <div className="border-t border-slate-800 pt-2">
                 <span className="text-[10px] uppercase font-mono text-slate-400 block">English Context:</span>
                 <p className="text-slate-300 mt-0.5">{nlpResult.spokenEnglish}</p>
               </div>

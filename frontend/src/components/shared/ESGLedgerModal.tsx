@@ -45,18 +45,18 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
     >
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="bg-slate-900 border border-teal-500/40 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden p-6 relative cursor-default"
+        className="bg-slate-900 border border-slate-700 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden p-6 relative cursor-default"
       >
         <div className="flex justify-between items-start border-b border-slate-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 font-bold text-lg">
+            <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 font-bold text-lg">
               🌱
             </div>
             <div>
               <h3 className="text-lg font-bold text-white uppercase tracking-wide">
                 {t('esg.title', 'Clean Environment & Pollution Savings Report')}
               </h3>
-              <p className="text-xs text-teal-400 font-mono">
+              <p className="text-xs text-slate-400 font-mono">
                 {t('esg.sub', 'Indore-Pithampur Industrial Corridor • Saving Factory Scrap & Keeping Air Clean')}
               </p>
             </div>

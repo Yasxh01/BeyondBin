@@ -40,14 +40,14 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
       <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-emerald-500/50 bg-slate-900 p-6 shadow-2xl">
         <div className="flex items-start justify-between border-b border-slate-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/20 text-xs font-bold text-emerald-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-slate-200">
               CPCB
             </div>
             <div>
               <h3 className="text-lg font-bold uppercase tracking-wide text-white">
                 Extended Producer Responsibility (EPR) Certificate
               </h3>
-              <p className="font-mono text-xs text-emerald-400">
+              <p className="font-mono text-xs text-slate-400">
                 Corridor Circularity Proof • CPCB Compliant
               </p>
             </div>
@@ -121,7 +121,7 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
             type="button"
             onClick={handleVerifyOnCPCB}
             disabled={verifying}
-            className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-950/40 px-3.5 py-2 text-xs font-semibold text-teal-300 transition hover:bg-teal-900/60 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-750 hover:text-white disabled:opacity-50"
           >
             {verifying ? 'Checking Govt Records...' : '🔍 Check Govt Verification (सरकारी रिकॉर्ड में जांचें)'}
           </button>
