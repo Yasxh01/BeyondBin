@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow, factorymesh, esg_ledger, voice_nlp, webhook
+from app.routers import pcb_vision, symbiosis, auction, corridor_gis, escrow, factorymesh, esg_ledger, voice_nlp, webhook, auth
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -42,6 +42,7 @@ app.include_router(factorymesh.router, prefix=settings.API_V1_STR)
 app.include_router(esg_ledger.router, prefix=settings.API_V1_STR)
 app.include_router(voice_nlp.router, prefix=settings.API_V1_STR)
 app.include_router(webhook.router, prefix=settings.API_V1_STR)
+app.include_router(auth.router, prefix=settings.API_V1_STR)
 
 @app.get("/")
 async def root():

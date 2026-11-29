@@ -13,6 +13,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import type { EscrowSettlement } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 const STEPS = [
   { step: 1 as const, label: 'Scrap Dispatched', subtext: 'Truck leaves factory', icon: Truck },
@@ -27,6 +28,7 @@ interface TrustWeighStepperProps {
 export default function TrustWeighStepper({
   apiBaseUrl = 'http://localhost:8000',
 }: TrustWeighStepperProps) {
+  const { t } = useLanguage();
   const [escrow, setEscrow] = useState<EscrowSettlement>({
     lotId: 'LOT-PTH-402',
     sellerName: 'Malwa Auto Castings Ltd.',
@@ -116,14 +118,14 @@ export default function TrustWeighStepper({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-white tracking-tight">
-                Safe Pay (Trust-Weigh™ Digital Escrow)
+                {t('escrow.title', 'Safe Pay: Weigh on Scale & Get Paid Instantly')}
               </h3>
               <span className="text-[10px] bg-teal-500/20 text-teal-300 font-mono px-2 py-0.5 rounded border border-teal-500/30">
-                Automatic Release
+                Automatic Bank Transfer
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              {escrow.lotId} • Seller: <span className="text-white font-medium">{escrow.sellerName}</span> &rarr; Buyer: <span className="text-white font-medium">{escrow.buyerName}</span>
+              {t('escrow.sub', 'Zero payment risk: Money is safely held and released to the seller the moment the truck weight is confirmed on the scale.')}
             </p>
           </div>
         </div>

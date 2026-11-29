@@ -63,43 +63,43 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
 
         <div className="my-5 space-y-3.5 rounded-xl border border-emerald-500/20 bg-slate-950/70 p-5 font-mono text-xs text-slate-300">
           <div className="flex justify-between border-b border-slate-800 pb-2">
-            <span className="text-slate-400">PASSPORT REGISTRATION ID:</span>
+            <span className="text-slate-400">CERTIFICATE ID (प्रमाणपत्र संख्या):</span>
             <span className="font-bold text-emerald-400">{passport.id}</span>
           </div>
 
           <div className="flex justify-between border-b border-slate-800 pb-2">
-            <span className="text-slate-400">ISSUED TO GENERATOR:</span>
+            <span className="text-slate-400">SELLER FACTORY (बेचने वाली फैक्ट्री):</span>
             <span className="font-semibold text-white">{passport.plantName}</span>
           </div>
 
           <div className="flex justify-between border-b border-slate-800 pb-2">
-            <span className="text-slate-400">INDUSTRIAL ZONE:</span>
+            <span className="text-slate-400">INDUSTRIAL ZONE (क्षेत्र):</span>
             <span className="text-white">{passport.sector}, Pithampur Corridor</span>
           </div>
 
           <div className="flex justify-between border-b border-slate-800 pb-2">
-            <span className="text-slate-400">DIVERTED BYPRODUCT:</span>
+            <span className="text-slate-400">RECYCLED SCRAP (बेचा गया कबाड़):</span>
             <span className="font-bold text-white">
               {passport.materialName} ({passport.monthlyTonnageKg.toLocaleString()} kg/mo)
             </span>
           </div>
 
           <div className="flex justify-between border-b border-slate-800 pb-2">
-            <span className="text-slate-400">RECIPIENT MANUFACTURING PLANT:</span>
+            <span className="text-slate-400">BUYER FACTORY (खरीदने वाली फैक्ट्री):</span>
             <span className="font-bold text-emerald-400">
               {passport.compatibleBuyerPlant}
             </span>
           </div>
 
           <div className="flex justify-between border-b border-slate-800 pb-2">
-            <span className="text-slate-400">SCOPE 3 CO2 ABATEMENT:</span>
+            <span className="text-slate-400">CLEAN AIR SAVED (बचा हुआ प्रदूषण):</span>
             <span className="font-bold text-teal-300">
               {co2Avoided} Metric Tons / Month
             </span>
           </div>
 
           <div className="flex justify-between pt-1">
-            <span className="text-slate-400">CRYPTOGRAPHIC AUDIT HASH:</span>
+            <span className="text-slate-400">DIGITAL SECURITY CODE:</span>
             <span className="font-mono text-slate-400 truncate max-w-[260px]">{hash}</span>
           </div>
 
@@ -107,10 +107,10 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
           {verification && (
             <div className="mt-3 p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-lg space-y-1 text-[11px] text-emerald-300">
               <div className="flex items-center gap-1.5 font-bold text-emerald-400">
-                <span>🛡️</span> CPCB CENTRAL PORTAL VERIFIED (TAMPER-PROOF)
+                <span>🛡️</span> GOVT POLLUTION BOARD VERIFIED (सरकारी मान्यता प्राप्त)
               </div>
               <div>Registration No: <strong>{verification.cpcbRegistrationNo}</strong></div>
-              <div>Blockchain Audit Block: #{verification.blockchainBlockNumber}</div>
+              <div>Digital Certificate Verification: #{verification.blockchainBlockNumber}</div>
               <div>Timestamp: {verification.issuedAt}</div>
             </div>
           )}
@@ -123,7 +123,7 @@ export const EPRCertificateModal: React.FC<EPRCertificateModalProps> = ({
             disabled={verifying}
             className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-950/40 px-3.5 py-2 text-xs font-semibold text-teal-300 transition hover:bg-teal-900/60 disabled:opacity-50"
           >
-            {verifying ? 'Querying CPCB Registry...' : '🔍 Live CPCB Cryptographic Verify'}
+            {verifying ? 'Checking Govt Records...' : '🔍 Check Govt Verification (सरकारी रिकॉर्ड में जांचें)'}
           </button>
 
           <button

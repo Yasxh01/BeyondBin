@@ -1,14 +1,45 @@
 import React, { useState } from 'react';
-import { ShieldCheck, ArrowRight, Factory, ShoppingBag, Cpu, Leaf, Sparkles, Lock, Mail, ShieldAlert } from 'lucide-react';
+import { 
+  ShieldCheck, 
+  ArrowRight, 
+  Factory, 
+  ShoppingBag, 
+  Cpu, 
+  Leaf, 
+  Sparkles, 
+  Lock, 
+  Mail, 
+  ShieldAlert, 
+  Globe, 
+  Sun, 
+  Moon,
+  Eye,
+  EyeOff,
+  User,
+  Building2,
+  MapPin,
+  Phone,
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  HelpCircle,
+  X
+} from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
+import { SymbioMeshAPI } from '../../services/api';
 
 export type UserRole = 'seller' | 'buyer' | 'technician' | 'admin';
 
 export interface UserProfile {
+  id?: string;
   name: string;
   role: UserRole;
   company: string;
   location: string;
   avatarText: string;
+  email?: string;
+  phone?: string;
 }
 
 interface LoginPageProps {
@@ -17,195 +48,824 @@ interface LoginPageProps {
 
 export const DEMO_USERS: Record<UserRole, UserProfile> = {
   seller: {
+    id: 'usr-seller-demo',
     name: 'Rajesh Sharma',
     role: 'seller',
     company: 'Malwa Auto Castings Ltd',
     location: 'Pithampur Sector 1, Indore',
     avatarText: 'RS',
+    email: 'seller@symbiomesh.in',
+    phone: '+91 98260 11223'
   },
   buyer: {
+    id: 'usr-buyer-demo',
     name: 'Tanisha Gupta',
     role: 'buyer',
     company: 'Indore EcoAlloys Re-Melting',
     location: 'Sanwer Road Industrial Area',
     avatarText: 'TG',
+    email: 'buyer@symbiomesh.in',
+    phone: '+91 98261 44556'
   },
   technician: {
+    id: 'usr-tech-demo',
     name: 'Yash Joshi',
     role: 'technician',
     company: 'Silver Sanctorum Repair Hub',
     location: 'Indore Electronics Market',
     avatarText: 'YJ',
+    email: 'tech@symbiomesh.in',
+    phone: '+91 98262 77889'
   },
   admin: {
+    id: 'usr-admin-demo',
     name: 'Auditor Tiwari',
     role: 'admin',
     company: 'CPCB & TiE Regulatory Desk',
     location: 'Indore-Pithampur HQ',
     avatarText: 'AT',
+    email: 'admin@symbiomesh.in',
+    phone: '+91 98263 99001'
   },
 };
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [isSignUp, setIsSignUp] = useState(false);
+  const { language, toggleLanguage, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
 
-  const handleManualSubmit = (e: React.FormEvent) => {
+  // Mode: Sign In vs Register
+  const [isSignUp, setIsSignUp] = useState<boolean>(false);
+
+  // Form Fields
+  const [email, setEmail] = useState<string>('buyer@symbiomesh.in');
+  const [password, setPassword] = useState<string>('password123');
+  const [name, setName] = useState<string>('');
+  const [confirmPassword, setConfirmPassword] = useState<string>('');
+  const [selectedRole, setSelectedRole] = useState<UserRole>('buyer');
+  const [company, setCompany] = useState<string>('');
+  const [location, setLocation] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [rememberMe, setRememberMe] = useState<boolean>(true);
+  const [termsAccepted, setTermsAccepted] = useState<boolean>(true);
+
+  // UI state
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [showForgotModal, setShowForgotModal] = useState<boolean>(false);
+
+  // Handle Quick Pre-fill
+  const handleQuickFill = (demoEmail: string) => {
+    setEmail(demoEmail);
+    setPassword('password123');
+    setErrorMessage(null);
+  };
+
+  // Helper to derive avatar text
+  const getAvatar = (fullName: string): string => {
+    if (!fullName) return 'SM';
+    const parts = fullName.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
+
+  // Switch between tabs
+  const handleTabSwitch = (signUpMode: boolean) => {
+    setIsSignUp(signUpMode);
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    if (signUpMode) {
+      if (!name) setName('');
+      if (!company) setCompany('');
+      if (!location) setLocation('Pithampur Sector 1, Indore');
+      setPassword('');
+      setConfirmPassword('');
+    } else {
+      if (!email) setEmail('buyer@symbiomesh.in');
+      setPassword('password123');
+    }
+  };
+
+  // Handle Form Submission
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const fallbackName = email ? email.split('@')[0] : 'Operations Manager';
-    onLogin({
-      name: fallbackName.charAt(0).toUpperCase() + fallbackName.slice(1),
-      role: 'buyer',
-      company: 'Pithampur Clean Industries',
-      location: 'Indore-Pithampur Corridor',
-      avatarText: fallbackName.slice(0, 2).toUpperCase(),
-    });
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    // SIGN IN FLOW
+    if (!isSignUp) {
+      if (!email.trim()) {
+        setErrorMessage(language === 'hi' ? 'कृपया अपना ईमेल पता दर्ज करें।' : 'Please enter your email address.');
+        return;
+      }
+      if (!password) {
+        setErrorMessage(language === 'hi' ? 'कृपया अपना पासवर्ड दर्ज करें।' : 'Please enter your password.');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await SymbioMeshAPI.login({
+          email: email.trim(),
+          password
+        });
+
+        setSuccessMessage(language === 'hi' ? 'सत्यापन सफल! वर्कस्पेस लोड हो रहा है...' : 'Signed in successfully! Loading workspace...');
+        
+        const authenticatedUser: UserProfile = {
+          id: response.user.id,
+          name: response.user.name,
+          role: response.user.role as UserRole,
+          company: response.user.company,
+          location: response.user.location,
+          email: response.user.email,
+          phone: response.user.phone,
+          avatarText: getAvatar(response.user.name)
+        };
+
+        setTimeout(() => {
+          onLogin(authenticatedUser);
+        }, 400);
+      } catch (err: any) {
+        setErrorMessage(err.message || (language === 'hi' ? 'लॉगिन विफल रहा।' : 'Authentication failed. Please check credentials.'));
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // REGISTRATION FLOW
+    if (!name.trim()) {
+      setErrorMessage(language === 'hi' ? 'कृपया अपना पूरा नाम दर्ज करें।' : 'Please enter your full name.');
+      return;
+    }
+    if (!email.trim() || !email.includes('@')) {
+      setErrorMessage(language === 'hi' ? 'कृपया एक वैध ईमेल पता दर्ज करें।' : 'Please enter a valid email address.');
+      return;
+    }
+    if (!company.trim()) {
+      setErrorMessage(language === 'hi' ? 'कृपया अपनी कंपनी या फैक्ट्री का नाम दर्ज करें।' : 'Please enter your factory or company name.');
+      return;
+    }
+    if (password.length < 6) {
+      setErrorMessage(language === 'hi' ? 'पासवर्ड में कम से कम 6 अक्षर होने चाहिए।' : 'Password must be at least 6 characters long.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setErrorMessage(language === 'hi' ? 'पासवर्ड मेल नहीं खा रहे हैं। पुनः जांचें।' : 'Passwords do not match. Please re-enter.');
+      return;
+    }
+    if (!termsAccepted) {
+      setErrorMessage(language === 'hi' ? 'कृपया नियमों और सीपीसीबी पर्यावरण दिशानिर्देशों को स्वीकार करें।' : 'Please accept the platform terms and environmental guidelines.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await SymbioMeshAPI.register({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        role: selectedRole,
+        company: company.trim(),
+        location: location.trim() || 'Indore-Pithampur Industrial Corridor',
+        phone: phone.trim() || undefined
+      });
+
+      setSuccessMessage(
+        language === 'hi' 
+          ? `खाता सफलतापूर्वक बनाया गया! ${response.user.name} के रूप में स्वागत है।` 
+          : `Account registered successfully! Welcome ${response.user.name}.`
+      );
+
+      const registeredProfile: UserProfile = {
+        id: response.user.id,
+        name: response.user.name,
+        role: response.user.role as UserRole,
+        company: response.user.company,
+        location: response.user.location,
+        email: response.user.email,
+        phone: response.user.phone,
+        avatarText: getAvatar(response.user.name)
+      };
+
+      setTimeout(() => {
+        onLogin(registeredProfile);
+      }, 700);
+    } catch (err: any) {
+      setErrorMessage(err.message || (language === 'hi' ? 'पंजीकरण विफल रहा।' : 'Registration failed. Please try again.'));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-10 font-sans text-slate-100 selection:bg-emerald-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-3 sm:p-6 lg:p-8 font-sans selection:bg-emerald-500 selection:text-slate-950 relative overflow-x-hidden">
+      
+      {/* Top right language & theme quick switcher */}
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 flex items-center gap-2">
+        <button
+          onClick={toggleLanguage}
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 rounded-xl text-xs font-semibold text-slate-200 transition shadow-md active:scale-95"
+          title="Switch Language"
+        >
+          <Globe className="w-3.5 h-3.5 text-teal-400" />
+          <span className="font-bold">{language === 'en' ? 'EN' : 'हिन्दी'}</span>
+          <span className="text-[10px] text-slate-400 font-normal hidden sm:inline">
+            {language === 'en' ? 'हिन्दी' : 'English'}
+          </span>
+        </button>
+
+        <button
+          onClick={toggleTheme}
+          className="p-2 text-slate-400 hover:text-white rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition shadow-md active:scale-95"
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label="Toggle Theme"
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400" />
+          ) : (
+            <Moon className="w-4 h-4 text-indigo-400" />
+          )}
+        </button>
+      </div>
+
       {/* Background ambient eco glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-emerald-600/15 rounded-full blur-[128px]" />
         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-teal-600/15 rounded-full blur-[128px]" />
       </div>
 
-      <div className="w-full max-w-6xl bg-slate-900/90 border border-slate-800 rounded-3xl shadow-2xl backdrop-blur-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10">
+      {/* Main Glassmorphic Card */}
+      <div className="w-full max-w-6xl bg-slate-900/95 border border-slate-800 rounded-3xl shadow-2xl backdrop-blur-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10 my-4">
         
-        {/* Left Side: Brand Story & Impact */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
+        {/* Left Side: Brand Story, Stats & Industrial Mission */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950/90 via-slate-900 to-slate-950 p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
           <div>
-            {/* Logo */}
+            {/* Logo & Headline */}
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-emerald-500/20">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-emerald-500/25">
                 <Leaf className="w-6 h-6 fill-slate-950" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-xl font-black text-white tracking-tight">SYMBIOMESH</h1>
-                  <span className="text-xs font-semibold text-emerald-400 font-mono">सिम्बियो-मेश</span>
+                  <h1 className="text-2xl font-black text-white tracking-tight">SYMBIOMESH</h1>
+                  <span className="text-xs font-bold text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    सिम्बियो-मेश
+                  </span>
                 </div>
-                <p className="text-[11px] text-slate-400">Waste-to-Value Network • Indore-Pithampur</p>
+                <p className="text-[11px] text-slate-400 font-medium">
+                  Industrial Circular Economy • Indore-Pithampur
+                </p>
               </div>
             </div>
 
-            {/* Clear Headline */}
+            {/* Headline */}
             <div className="mt-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                Role-Based Industrial Workspace
+                {language === 'hi' ? 'रोल-आधारित औद्योगिक नेटवर्क' : 'Role-Based Industrial Workspace'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                Turn factory scrap into cash. Buy clean recycled raw material.
+                {language === 'hi' 
+                  ? 'फैक्ट्री कबाड़ को बनाएं मुनाफा। सस्ता कच्चा माल खरीदें।' 
+                  : 'Turn factory scrap into profit. Buy verified recycled raw materials.'}
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Protected with role-based access control. Factory sellers manage scrap & certificates; buyers source secondary feedstock; electronics specialists inspect circuit boards.
+                {language === 'hi'
+                  ? 'पीथमपुर और सांवेर रोड की 50+ फैक्ट्रियों से सीधे जुड़ें। कबाड़ की ऑनलाइन नीलामी, सुरक्षित वेईब्रिज भुगतान और सरकारी सीपीसीबी रीसाइक्लिंग सर्टिफिकेट।'
+                  : 'Connect directly across 50+ manufacturing plants in Pithampur & Sanwer Road. Live byproduct auctions, weighbridge-verified escrow payments, and instant CPCB certificates.'}
               </p>
             </div>
 
             {/* 3 Impact Highlights */}
-            <div className="mt-6 space-y-2.5">
-              <div className="flex items-center gap-3 bg-slate-900/80 border border-slate-800 p-2.5 rounded-xl text-xs">
-                <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-xs flex-shrink-0">
+            <div className="mt-7 space-y-3">
+              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-emerald-500/30 transition">
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-sm flex-shrink-0">
                   ₹
                 </div>
                 <div>
-                  <div className="font-bold text-white">Extra Factory Profit</div>
-                  <div className="text-[10px] text-slate-400">Up to 12x higher value than burning or dumping scrap</div>
+                  <div className="font-bold text-white">
+                    {language === 'hi' ? 'अतिरिक्त फैक्ट्री मुनाफा' : '12x Economic Arbitrage'}
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    {language === 'hi' ? 'कबाड़ जलाने या फेंकने से 12 गुना अधिक कमाई' : 'Earn up to 12x higher value than burning or scrap dumping'}
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 bg-slate-900/80 border border-slate-800 p-2.5 rounded-xl text-xs">
-                <div className="w-7 h-7 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400 font-bold text-xs flex-shrink-0">
+              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-teal-500/30 transition">
+                <div className="w-8 h-8 rounded-xl bg-teal-500/20 flex items-center justify-center text-teal-400 font-bold text-sm flex-shrink-0">
                   🛡️
                 </div>
                 <div>
-                  <div className="font-bold text-white">Safe Pay Escrow Protection</div>
-                  <div className="text-[10px] text-slate-400">Payment released only after weighbridge scale verification</div>
+                  <div className="font-bold text-white">
+                    {language === 'hi' ? 'सेफ-पे वेईब्रिज एस्क्रो सुरक्षा' : 'Weighbridge Escrow Protection'}
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    {language === 'hi' ? 'कांटे पर सही वजन आने पर ही भुगतान जारी होता है' : 'Payment released only after electronic weighbridge verification'}
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 bg-slate-900/80 border border-slate-800 p-2.5 rounded-xl text-xs">
-                <div className="w-7 h-7 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xs flex-shrink-0">
+              <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs hover:border-blue-500/30 transition">
+                <div className="w-8 h-8 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm flex-shrink-0">
                   📜
                 </div>
                 <div>
-                  <div className="font-bold text-white">Government CPCB Certificates</div>
-                  <div className="text-[10px] text-slate-400">Official EPR recycling points generated automatically</div>
+                  <div className="font-bold text-white">
+                    {language === 'hi' ? 'सरकारी सीपीसीबी सर्टिफिकेट' : 'Automated CPCB EPR Certificates'}
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    {language === 'hi' ? 'रीसाइक्लिंग के आधिकारिक पॉइंट्स और क्रेडिट स्वतः जारी' : 'Auditable environmental credits generated for every tonne saved'}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-            <span>Built for BUILD 2036 Hackathon</span>
-            <span className="text-emerald-400 font-mono">Indore, MP</span>
+          {/* Hackathon Footer Badge */}
+          <div className="pt-6 mt-6 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              BUILD 2036 Hackathon Finalist
+            </span>
+            <span className="text-emerald-400 font-mono font-semibold">Indore, MP</span>
           </div>
         </div>
 
-        {/* Right Side: Quick Demo Login by Role & Email Form */}
-        <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+        {/* Right Side: Tabbed Sign In / Register Form */}
+        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
           <div>
-            <div className="flex justify-between items-center pb-4 border-b border-slate-800">
+            
+            {/* Form Mode Header & Tabs */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
               <div>
-                <h3 className="text-xl font-bold text-white">Select Your Role</h3>
-                <p className="text-xs text-slate-400 mt-0.5">Each role has customized permissions and dedicated workspaces</p>
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  {isSignUp ? t('auth.registerTitle') : t('auth.signInTitle')}
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  {isSignUp ? t('auth.registerSubtitle') : t('auth.signInSubtitle')}
+                </p>
               </div>
-              <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-medium">
+
+              {/* Mode Toggle Pills */}
+              <div className="flex bg-slate-950 p-1.5 rounded-2xl border border-slate-800 text-xs font-semibold flex-shrink-0 self-start sm:self-center">
                 <button
                   type="button"
-                  onClick={() => setIsSignUp(false)}
-                  className={`px-3 py-1.5 rounded-lg transition ${
-                    !isSignUp ? 'bg-emerald-600 text-white font-semibold shadow' : 'text-slate-400 hover:text-white'
+                  onClick={() => handleTabSwitch(false)}
+                  className={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${
+                    !isSignUp 
+                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-900/30 font-bold' 
+                      : 'text-slate-400 hover:text-white hover:bg-slate-900'
                   }`}
                 >
-                  Sign In
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>{t('auth.signInTab')}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsSignUp(true)}
-                  className={`px-3 py-1.5 rounded-lg transition ${
-                    isSignUp ? 'bg-emerald-600 text-white font-semibold shadow' : 'text-slate-400 hover:text-white'
+                  onClick={() => handleTabSwitch(true)}
+                  className={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${
+                    isSignUp 
+                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-900/30 font-bold' 
+                      : 'text-slate-400 hover:text-white hover:bg-slate-900'
                   }`}
                 >
-                  Register
+                  <User className="w-3.5 h-3.5" />
+                  <span>{t('auth.registerTab')}</span>
                 </button>
               </div>
             </div>
 
-            {/* 4 Role-Based Demo Profiles */}
-            <div className="mt-5">
-              <label className="text-xs font-bold text-emerald-400 uppercase tracking-wider block mb-2.5 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
-                Quick 1-Click Role Profiles (Evaluator Demo)
-              </label>
+            {/* Error & Success Feedback Banners */}
+            {errorMessage && (
+              <div className="mt-4 p-3.5 bg-rose-950/60 border border-rose-500/50 rounded-2xl flex items-start gap-3 text-xs text-rose-200 animate-fadeIn">
+                <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+                <div className="flex-1 font-medium">{errorMessage}</div>
+                <button 
+                  type="button" 
+                  onClick={() => setErrorMessage(null)} 
+                  className="text-rose-400 hover:text-white p-0.5"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {successMessage && (
+              <div className="mt-4 p-3.5 bg-emerald-950/60 border border-emerald-500/50 rounded-2xl flex items-center gap-3 text-xs text-emerald-200 animate-fadeIn">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <div className="flex-1 font-medium">{successMessage}</div>
+              </div>
+            )}
+
+            {/* FORM CONTAINER */}
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              
+              {/* REGISTER ONLY FIELDS: Full Name & Role Selection */}
+              {isSignUp && (
+                <>
+                  {/* Full Name */}
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
+                      <User className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{t('auth.fullName')}</span>
+                      <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={t('auth.fullNamePlaceholder')}
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  {/* Role Selector Cards */}
+                  <div>
+                    <label className="text-[11px] font-bold text-emerald-400 mb-2 block flex items-center justify-between">
+                      <span className="flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        {t('auth.role')}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-normal">
+                        {language === 'hi' ? 'अपनी कार्यप्रणाली चुनें' : 'Select your workspace type'}
+                      </span>
+                    </label>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {/* 1. Seller */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRole('seller')}
+                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                          selectedRole === 'seller'
+                            ? 'bg-amber-950/40 border-amber-500 text-white shadow-md'
+                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <Factory className={`w-4 h-4 ${selectedRole === 'seller' ? 'text-amber-400' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
+                            SELLER
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                          {t('role.seller')}
+                        </div>
+                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                          {language === 'hi' ? 'कबाड़ विक्रेता' : 'List factory scrap'}
+                        </div>
+                      </button>
+
+                      {/* 2. Buyer */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRole('buyer')}
+                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                          selectedRole === 'buyer'
+                            ? 'bg-emerald-950/40 border-emerald-500 text-white shadow-md'
+                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <ShoppingBag className={`w-4 h-4 ${selectedRole === 'buyer' ? 'text-emerald-400' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                            BUYER
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                          {t('role.buyer')}
+                        </div>
+                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                          {language === 'hi' ? 'सस्ता कच्चा माल' : 'Buy raw materials'}
+                        </div>
+                      </button>
+
+                      {/* 3. Technician */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRole('technician')}
+                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                          selectedRole === 'technician'
+                            ? 'bg-indigo-950/40 border-indigo-500 text-white shadow-md'
+                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <Cpu className={`w-4 h-4 ${selectedRole === 'technician' ? 'text-indigo-400' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">
+                            REPAIR
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                          {t('role.technician')}
+                        </div>
+                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                          {language === 'hi' ? 'चिप व बोर्ड' : 'Scan circuit chips'}
+                        </div>
+                      </button>
+
+                      {/* 4. Admin */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRole('admin')}
+                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                          selectedRole === 'admin'
+                            ? 'bg-purple-950/40 border-purple-500 text-white shadow-md'
+                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <ShieldAlert className={`w-4 h-4 ${selectedRole === 'admin' ? 'text-purple-400' : 'text-slate-500'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
+                            AUDIT
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                          {t('role.admin')}
+                        </div>
+                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                          {language === 'hi' ? 'कॉरिडोर प्रबंधक' : 'CPCB compliance'}
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Company & Location (2 columns) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
+                        <Building2 className="w-3.5 h-3.5 text-teal-400" />
+                        <span>{t('auth.companyName')}</span>
+                        <span className="text-rose-400">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder={t('auth.companyPlaceholder')}
+                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-teal-400" />
+                        <span>{t('auth.location')}</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        placeholder={t('auth.locationPlaceholder')}
+                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* COMMON FIELDS: Email & Phone (if register) */}
+              <div className={isSignUp ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
+                {/* Email Address */}
+                <div>
+                  <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
+                    <Mail className="w-3.5 h-3.5 text-teal-400" />
+                    <span>{isSignUp ? t('auth.emailOrPhone') : t('auth.emailOrPhone')}</span>
+                    <span className="text-rose-400">*</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t('auth.emailPlaceholder')}
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                {/* Optional Phone if Registering */}
+                {isSignUp && (
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
+                      <Phone className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{t('auth.phone')}</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder={t('auth.phonePlaceholder')}
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Password Fields */}
+              <div className={isSignUp ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
+                {/* Password */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-[11px] font-bold text-slate-300 flex items-center gap-1">
+                      <Lock className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{t('auth.password')}</span>
+                      <span className="text-rose-400">*</span>
+                    </label>
+                    {!isSignUp && (
+                      <button
+                        type="button"
+                        onClick={() => setShowForgotModal(true)}
+                        className="text-[10px] text-teal-400 hover:text-teal-300 transition"
+                      >
+                        {t('auth.forgotPassword')}
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={t('auth.passwordPlaceholder')}
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Confirm Password (Register Only) */}
+                {isSignUp && (
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
+                      <Lock className="w-3.5 h-3.5 text-teal-400" />
+                      <span>{t('auth.confirmPassword')}</span>
+                      <span className="text-rose-400">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder={t('auth.confirmPasswordPlaceholder')}
+                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Remember Me / Terms Checkbox */}
+              <div className="flex items-start justify-between text-xs pt-1">
+                {!isSignUp ? (
+                  <label className="flex items-center gap-2 text-slate-300 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="w-4 h-4 rounded border-slate-700 bg-slate-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0"
+                    />
+                    <span className="text-[11px]">{t('auth.rememberMe')}</span>
+                  </label>
+                ) : (
+                  <label className="flex items-start gap-2 text-slate-300 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={termsAccepted}
+                      onChange={(e) => setTermsAccepted(e.target.checked)}
+                      className="w-4 h-4 rounded border-slate-700 bg-slate-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 mt-0.5"
+                    />
+                    <span className="text-[11px] text-slate-300 leading-tight">
+                      {t('auth.termsAgree')}
+                    </span>
+                  </label>
+                )}
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/50 transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>{language === 'hi' ? 'सत्यापन हो रहा है...' : 'Verifying Credentials...'}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{isSignUp ? t('auth.createAccountBtn') : t('auth.signInBtn')}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+
+              {/* Quick Fill / Hint Pills for Sign In */}
+              {!isSignUp && (
+                <div className="bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-[11px]">
+                  <div className="text-slate-400 font-medium mb-2 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-teal-400 font-semibold">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      {language === 'hi' ? 'त्वरित ऑटो-फ़िल डेमो खाते:' : 'Click to autofill demo credentials:'}
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-400">pwd: password123</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleQuickFill('buyer@symbiomesh.in')}
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/50 rounded-lg text-[10px] text-slate-300 transition"
+                    >
+                      🛒 buyer@symbiomesh.in
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleQuickFill('seller@symbiomesh.in')}
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-amber-950/60 border border-slate-800 hover:border-amber-500/50 rounded-lg text-[10px] text-slate-300 transition"
+                    >
+                      🏭 seller@symbiomesh.in
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleQuickFill('tech@symbiomesh.in')}
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-indigo-950/60 border border-slate-800 hover:border-indigo-500/50 rounded-lg text-[10px] text-slate-300 transition"
+                    >
+                      🔬 tech@symbiomesh.in
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Switch Link */}
+              <div className="text-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleTabSwitch(!isSignUp)}
+                  className="text-xs text-slate-400 hover:text-emerald-400 transition font-medium"
+                >
+                  {isSignUp ? t('auth.alreadyHaveAccount') : t('auth.dontHaveAccount')}
+                </button>
+              </div>
+            </form>
+
+            {/* DIVIDER */}
+            <div className="relative my-6 text-center">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-800" />
+              </div>
+              <span className="relative bg-slate-900 px-3 text-[10px] uppercase tracking-wider text-emerald-400 font-bold flex items-center justify-center gap-1">
+                <Sparkles className="w-3 h-3" />
+                {t('auth.evaluatorDemoTitle')}
+              </span>
+            </div>
+
+            {/* 4 INSTANT 1-CLICK DEMO PROFILES (EVALUATORS / JUDGES) */}
+            <div>
+              <p className="text-[11px] text-slate-400 text-center mb-3">
+                {t('auth.evaluatorDemoSub')}
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {/* 1. Factory Seller */}
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.seller)}
-                  className="group p-3 bg-slate-950 hover:bg-emerald-950/40 border border-slate-800 hover:border-amber-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between space-y-2"
+                  className="group p-2.5 bg-slate-950 hover:bg-amber-950/40 border border-slate-800 hover:border-amber-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">
                       <Factory className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[9px] bg-amber-500/20 text-amber-300 font-mono px-2 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-amber-500/20 text-amber-300 font-mono px-1.5 py-0.5 rounded font-bold">
                       SELLER
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-amber-300">
-                      Factory Waste Seller
+                    <div className="text-xs font-bold text-white group-hover:text-amber-300 leading-tight">
+                      Rajesh Sharma
                     </div>
-                    <div className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                      Lists scrap, downloads CPCB certificates & tracks weighbridge.
+                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      Malwa Auto Castings
                     </div>
                   </div>
-                  <div className="text-[10px] text-amber-400 font-semibold flex items-center gap-1 pt-1">
-                    Enter as Seller <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" />
+                  <div className="text-[9px] text-amber-400 font-semibold flex items-center gap-1 pt-1.5">
+                    Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
 
@@ -213,26 +873,26 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.buyer)}
-                  className="group p-3 bg-slate-950 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between space-y-2"
+                  className="group p-2.5 bg-slate-950 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
                       <ShoppingBag className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[9px] bg-emerald-500/20 text-emerald-300 font-mono px-2 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-emerald-500/20 text-emerald-300 font-mono px-1.5 py-0.5 rounded font-bold">
                       BUYER
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-emerald-300">
-                      Material Recycler / Buyer
+                    <div className="text-xs font-bold text-white group-hover:text-emerald-300 leading-tight">
+                      Tanisha Gupta
                     </div>
-                    <div className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                      Buys clean feedstock, bids in auctions & optimizes freight.
+                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      Indore EcoAlloys
                     </div>
                   </div>
-                  <div className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1 pt-1">
-                    Enter as Buyer <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" />
+                  <div className="text-[9px] text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
+                    Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
 
@@ -240,26 +900,26 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.technician)}
-                  className="group p-3 bg-slate-950 hover:bg-emerald-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between space-y-2"
+                  className="group p-2.5 bg-slate-950 hover:bg-indigo-950/40 border border-slate-800 hover:border-indigo-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="w-7 h-7 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">
                       <Cpu className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[9px] bg-indigo-500/20 text-indigo-300 font-mono px-2 py-0.5 rounded font-bold">
-                      REPAIRER
+                    <span className="text-[8px] bg-indigo-500/20 text-indigo-300 font-mono px-1.5 py-0.5 rounded font-bold">
+                      REPAIR
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-indigo-300">
-                      Circuit Board Specialist
+                    <div className="text-xs font-bold text-white group-hover:text-indigo-300 leading-tight">
+                      Yash Joshi
                     </div>
-                    <div className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                      Scans circuit boards, inspects chip health & claims bounties.
+                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      Silver Sanctorum Lab
                     </div>
                   </div>
-                  <div className="text-[10px] text-indigo-400 font-semibold flex items-center gap-1 pt-1">
-                    Enter as Repairer <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" />
+                  <div className="text-[9px] text-indigo-400 font-semibold flex items-center gap-1 pt-1.5">
+                    Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
 
@@ -267,88 +927,101 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.admin)}
-                  className="group p-3 bg-slate-950 hover:bg-purple-950/40 border border-slate-800 hover:border-purple-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between space-y-2"
+                  className="group p-2.5 bg-slate-950 hover:bg-purple-950/40 border border-slate-800 hover:border-purple-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="w-7 h-7 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">
                       <ShieldAlert className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[9px] bg-purple-500/20 text-purple-300 font-mono px-2 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-purple-500/20 text-purple-300 font-mono px-1.5 py-0.5 rounded font-bold">
                       ADMIN
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-purple-300">
-                      Corridor Admin / Auditor
+                    <div className="text-xs font-bold text-white group-hover:text-purple-300 leading-tight">
+                      Auditor Tiwari
                     </div>
-                    <div className="text-[11px] text-slate-400 leading-tight mt-0.5">
-                      Full access to all 10 microservices, maps & ESG ledgers.
+                    <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                      CPCB & Corridor HQ
                     </div>
                   </div>
-                  <div className="text-[10px] text-purple-400 font-semibold flex items-center gap-1 pt-1">
-                    Enter as Admin <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" />
+                  <div className="text-[9px] text-purple-400 font-semibold flex items-center gap-1 pt-1.5">
+                    Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="relative my-4 text-center">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-800" />
-              </div>
-              <span className="relative bg-slate-900 px-3 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                Or sign in with custom credentials
-              </span>
-            </div>
-
-            {/* Standard Login Form */}
-            <form onSubmit={handleManualSubmit} className="space-y-3">
-              <div>
-                <label className="text-[11px] font-semibold text-slate-300 mb-1 block">Email / Phone</label>
-                <div className="relative">
-                  <Mail className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="text"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="manager@factory.com or +91 98765 43210"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none transition"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-[11px] font-semibold text-slate-300 mb-1 block">Password</label>
-                <div className="relative">
-                  <Lock className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none transition"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2"
-              >
-                <span>{isSignUp ? 'Create Free Account' : 'Sign In with Email'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
           </div>
 
-          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[11px] text-slate-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Strict Role-Based Access Control • CPCB compliant</span>
+          {/* Footer Security Badges */}
+          <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <div className="flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>SHA-256 Protected & CPCB Regulatory Compliant</span>
+            </div>
+            <div className="text-slate-400">
+              v2.4.0 • TiE Indore
+            </div>
           </div>
         </div>
 
       </div>
+
+      {/* Forgot Password Modal */}
+      {showForgotModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <HelpCircle className="w-5 h-5 text-teal-400" />
+                <h4 className="text-base font-bold text-white">
+                  {language === 'hi' ? 'पासवर्ड सहायता' : 'Account Recovery & Demo Credentials'}
+                </h4>
+              </div>
+              <button
+                onClick={() => setShowForgotModal(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {language === 'hi'
+                ? 'सिम्बियो-मेश हैकाथॉन डेमो में, सभी डिफ़ॉल्ट खातों का पासवर्ड "password123" पर रीसेट किया जा सकता है। आप तुरंत लॉगिन करने के लिए निम्नलिखित डेमो खातों का उपयोग कर सकते हैं:'
+                : 'In the SYMBIOMESH Hackathon sandbox, all pre-seeded factory accounts use the standard password "password123". You can immediately log in with any of these:'}
+            </p>
+
+            <div className="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs">
+              <div className="flex justify-between items-center text-slate-300">
+                <span>buyer@symbiomesh.in</span>
+                <span className="text-emerald-400">password123</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span>seller@symbiomesh.in</span>
+                <span className="text-amber-400">password123</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span>tech@symbiomesh.in</span>
+                <span className="text-indigo-400">password123</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                setShowForgotModal(false);
+                setEmail('buyer@symbiomesh.in');
+                setPassword('password123');
+              }}
+              className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition"
+            >
+              {language === 'hi' ? 'डेमो क्रेडेंशियल भरें और बंद करें' : 'Autofill Demo Account & Close'}
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };

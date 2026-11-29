@@ -12,6 +12,7 @@ import {
   Truck,
 } from 'lucide-react';
 import type { ByproductListing } from '@/types/symbiomesh';
+import { useLanguage } from '../../context/LanguageContext';
 
 const DEFAULT_LISTINGS: ByproductListing[] = [
   {
@@ -83,6 +84,7 @@ export default function BuyerDashboard({
   listings = DEFAULT_LISTINGS,
   onSelectForAuction,
 }: BuyerDashboardProps) {
+  const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>(listings[0]?.id ?? '');
   const [demandKg, setDemandKg] = useState<number>(5000);
 
@@ -251,10 +253,10 @@ export default function BuyerDashboard({
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">
-                  Corporate Savings Calculator
+                  {t('buyer.calcTitle', 'Buyer Savings Calculator')}
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Bottom-line surplus for {selectedListing?.category}
+                  {t('buyer.calcSub', 'Calculate how much your factory saves on raw materials')}
                 </p>
               </div>
             </div>
@@ -266,7 +268,7 @@ export default function BuyerDashboard({
                   htmlFor="demand-slider"
                   className="text-sm font-medium text-slate-700"
                 >
-                  Monthly Raw Material Demand
+                  {t('buyer.demand', 'Monthly Raw Material Needed')}
                 </label>
                 <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200">
                   {demandKg.toLocaleString('en-IN')} kg / mo
@@ -293,17 +295,17 @@ export default function BuyerDashboard({
             {/* Unit Economics Breakdown */}
             <div className="mt-6 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200/80">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Arbitrage Formula Breakdown
+                {t('buyer.calcTitle', 'Savings Breakdown')}
               </p>
               <div className="mt-3 space-y-2 text-sm">
                 <div className="flex justify-between text-slate-600">
-                  <span>Virgin Material Benchmark</span>
+                  <span>{t('buyer.virginPrice', 'Market Price for Brand New Material')}</span>
                   <span className="font-semibold text-slate-900">
                     ₹{economics.virginPrice.toFixed(2)}/kg
                   </span>
                 </div>
                 <div className="flex justify-between text-slate-600">
-                  <span>SYMBIOMESH Byproduct Price</span>
+                  <span>{t('buyer.scrapPrice', 'Recycled Scrap Material Price')}</span>
                   <span className="font-semibold text-emerald-700">
                     - ₹{economics.byproductPrice.toFixed(2)}/kg
                   </span>
@@ -311,14 +313,14 @@ export default function BuyerDashboard({
                 <div className="flex justify-between text-slate-600">
                   <span className="inline-flex items-center gap-1">
                     <Truck className="h-3.5 w-3.5 text-slate-400" />
-                    Corridor Freight ({selectedListing?.distanceKm} km)
+                    {t('buyer.freight', 'Truck Delivery')} ({selectedListing?.distanceKm} km)
                   </span>
                   <span className="font-semibold text-amber-700">
                     - ₹{economics.transportCost.toFixed(2)}/kg
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-slate-900">
-                  <span>Net Surplus Margin</span>
+                  <span>{t('buyer.netMargin', 'Net Money Saved Per Kg')}</span>
                   <span className="text-emerald-700">
                     ₹{economics.netPerKg.toFixed(2)}/kg
                   </span>

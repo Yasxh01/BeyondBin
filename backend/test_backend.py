@@ -171,7 +171,29 @@ async def run_direct_smoke_tests():
     assert sim_res["status"] == "SIMULATION_SUCCESS"
     print(f"  ✅ WhatsApp Kabaad-AI Webhook: Inbound query parsed -> Arbitrage Multiplier {wa_res.arbitrageGainMultiplier}x | Action: {wa_res.action} (Interactive Simulator Verified)")
 
-    print("\n🎉 ALL 10 BACKEND MODULES + 2 MACHINE LEARNING ENGINES + WEBSOCKETS + SQLITE PERSISTENCE VERIFIED (100% PASSING)!")
+    # 11. Test User Authentication & SQLite User Management (Sign In & Register)
+    from app.routers.auth import register, login, UserRegisterInput, UserLoginInput
+    import time
+    test_email = f"test_{int(time.time())}@malwa.com"
+    reg_payload = UserRegisterInput(
+        name="Sunil Patidar",
+        email=test_email,
+        password="securePassword123",
+        role="seller",
+        company="Malwa Engineering Works",
+        location="Pithampur Sector 1, Indore"
+    )
+    reg_res = await register(reg_payload)
+    assert reg_res.success is True
+    assert reg_res.user["role"] == "seller"
+    assert reg_res.user["email"] == test_email
+
+    login_res = await login(UserLoginInput(email=test_email, password="securePassword123"))
+    assert login_res.success is True
+    assert login_res.user["name"] == "Sunil Patidar"
+    print(f"  ✅ Industrial Auth Engine: User '{login_res.user['name']}' registered & authenticated as {login_res.user['role']} (SQLite persistent)")
+
+    print("\n🎉 ALL 11 BACKEND MODULES + AUTHENTICATION + 2 MACHINE LEARNING ENGINES + WEBSOCKETS + SQLITE PERSISTENCE VERIFIED (100% PASSING)!")
 
 if __name__ == "__main__":
     asyncio.run(run_direct_smoke_tests())

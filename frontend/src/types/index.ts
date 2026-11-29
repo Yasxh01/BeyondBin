@@ -228,3 +228,48 @@ export interface ChipDefectInferenceResponse {
   defectObservations: string[];
   modelConfidence: number;
 }
+
+export type UserRole = 'seller' | 'buyer' | 'technician' | 'admin';
+
+export interface UserProfile {
+  id?: string;
+  name: string;
+  role: UserRole;
+  company: string;
+  location: string;
+  avatarText: string;
+  email?: string;
+  phone?: string;
+}
+
+export interface UserRegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  company: string;
+  location: string;
+  phone?: string;
+}
+
+export interface UserLoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface AuthResponse {
+  success: boolean;
+  message: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    role: UserRole;
+    company: string;
+    location: string;
+    phone?: string;
+    created_at?: string;
+  };
+  token: string;
+}
+

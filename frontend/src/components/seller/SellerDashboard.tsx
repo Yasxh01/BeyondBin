@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { MaterialPassportResponse, ArbitrageMLPrediction } from '../../types';
 import MaterialPassportModal from './MaterialPassportModal';
 import EPRCertificateModal from './EPRCertificateModal';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface SellerDashboardProps {
   onOpenPCBScanner?: () => void;
 }
 
 export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScanner }) => {
+  const { t } = useLanguage();
   const [isPassportModalOpen, setIsPassportModalOpen] = useState(false);
   const [isEPROpen, setIsEPROpen] = useState(false);
   const [activePassport, setActivePassport] = useState<MaterialPassportResponse | null>({
@@ -49,20 +51,20 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
               onClick={() => setIsPassportModalOpen(true)}
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shadow-md transition duration-200 flex items-center gap-1.5"
             >
-              <span>+</span> List New Scrap Material
+              <span>+</span> {t('seller.listScrap', 'List New Scrap Material')}
             </button>
             <button
               onClick={() => setIsEPROpen(true)}
               className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold rounded-xl text-xs transition duration-200 flex items-center gap-1.5"
             >
-              📜 Govt Recycling Certificate
+              {t('seller.govtCert', '📜 Govt Recycling Certificate')}
             </button>
             {onOpenPCBScanner && (
               <button
                 onClick={onOpenPCBScanner}
                 className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs shadow-md transition duration-200 flex items-center gap-1.5"
               >
-                🔬 Circuit Scanner
+                {t('seller.circuitScan', '🔬 Circuit Scanner')}
               </button>
             )}
           </div>
@@ -71,34 +73,34 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
         {/* Real-time KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <div className="bg-slate-800/60 border border-slate-700/60 p-4 rounded-xl">
-            <span className="text-xs text-slate-400 font-medium">Monthly Byproduct Diverted</span>
+            <span className="text-xs text-slate-400 font-medium">Factory Scrap Recycled</span>
             <div className="text-2xl font-bold text-white mt-1">4,500 <span className="text-sm text-emerald-400 font-normal">kg</span></div>
-            <span className="text-xs text-emerald-400 flex items-center gap-1 mt-1">↑ 100% from landfill dumping</span>
+            <span className="text-xs text-emerald-400 flex items-center gap-1 mt-1">↑ 100% saved from garbage dumps</span>
           </div>
 
           <div className="bg-slate-800/60 border border-slate-700/60 p-4 rounded-xl">
-            <span className="text-xs text-slate-400 font-medium">Avoided Dumping Fees</span>
+            <span className="text-xs text-slate-400 font-medium">Dumping Fees Saved</span>
             <div className="text-2xl font-bold text-white mt-1">₹22,500 <span className="text-xs text-slate-400 font-normal">/mo</span></div>
-            <span className="text-xs text-slate-400 mt-1">₹5.00/kg standard Pithampur tipping fee</span>
+            <span className="text-xs text-slate-400 mt-1">Saved ₹5.00/kg normal dumping cost</span>
           </div>
 
           <div className="bg-slate-800/60 border border-slate-700/60 p-4 rounded-xl">
-            <span className="text-xs text-slate-400 font-medium">Net Symbiosis Revenue</span>
+            <span className="text-xs text-slate-400 font-medium">Scrap Sales Money Earned</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1">₹279,000 <span className="text-xs text-slate-400 font-normal">/mo</span></div>
-            <span className="text-xs text-emerald-400 mt-1">Direct buyer contract active</span>
+            <span className="text-xs text-emerald-400 mt-1">Direct buyer agreement active</span>
           </div>
 
           <div className="bg-slate-800/60 border border-slate-700/60 p-4 rounded-xl">
-            <span className="text-xs text-slate-400 font-medium">Scope 3 CO2 Abatement</span>
-            <div className="text-2xl font-bold text-teal-300 mt-1">41.4 <span className="text-sm text-teal-300 font-normal">MT</span></div>
-            <span className="text-xs text-teal-400 mt-1">Certified for ESG compliance audit</span>
+            <span className="text-xs text-slate-400 font-medium">Clean Air Saved (No Burning)</span>
+            <div className="text-2xl font-bold text-teal-300 mt-1">41.4 <span className="text-sm text-teal-300 font-normal">Tons</span></div>
+            <span className="text-xs text-teal-400 mt-1">Verified for Govt Green Credits</span>
           </div>
         </div>
       </div>
 
       {/* Active Material Passports List */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-        <h3 className="text-lg font-bold text-white mb-4">Active Corridor Material Passports</h3>
+        <h3 className="text-lg font-bold text-white mb-4">{t('seller.listedBatches', 'Your Listed Scrap Batches for Sale')}</h3>
         
         {activePassport && (
           <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-5 hover:border-emerald-500/40 transition">
@@ -109,23 +111,23 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
                   <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-md border border-emerald-500/30">
                     {activePassport.category}
                   </span>
-                  <span className="text-xs text-slate-400 font-mono">ID: {activePassport.id}</span>
+                  <span className="text-xs text-slate-400 font-mono">Batch ID: {activePassport.id}</span>
                 </div>
                 <div className="text-sm text-slate-300 mt-2 space-y-1">
-                  <p>📍 Matched Buyer: <strong className="text-emerald-400">{activePassport.compatibleBuyerPlant}</strong></p>
-                  <p>⚙️ Industrial Use: {activePassport.recommendedApplication} ({activePassport.targetBuyerIndustry})</p>
-                  <p>📊 Quality: {activePassport.purityPercent}% Purity • {activePassport.moisturePercent}% Moisture • {activePassport.monthlyTonnageKg.toLocaleString()} kg/mo</p>
+                  <p>📍 Matched Buyer Factory: <strong className="text-emerald-400">{activePassport.compatibleBuyerPlant}</strong></p>
+                  <p>⚙️ Used For: {activePassport.recommendedApplication} ({activePassport.targetBuyerIndustry})</p>
+                  <p>📊 Quality: {activePassport.purityPercent}% Clean Purity • {activePassport.moisturePercent}% Moisture • {activePassport.monthlyTonnageKg.toLocaleString()} kg/month</p>
                 </div>
               </div>
 
               <div className="text-right">
-                <span className="text-xs text-slate-400">Total Monthly Economic Gain</span>
+                <span className="text-xs text-slate-400">Total Extra Money Earned / Month</span>
                 <div className="text-2xl font-black text-emerald-400">₹{activePassport.potentialMonthlyBenefitRupees.toLocaleString()}</div>
                 <button
                   onClick={() => setIsEPROpen(true)}
                   className="mt-2 text-xs text-emerald-400 hover:text-emerald-300 underline font-medium"
                 >
-                  Download Cryptographic EPR Slip →
+                  Download Govt Recycling Certificate →
                 </button>
               </div>
             </div>

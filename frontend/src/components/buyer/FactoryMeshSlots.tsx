@@ -51,17 +51,17 @@ export const FactoryMeshSlots: React.FC = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-md text-xs font-semibold uppercase tracking-wider mb-2">
-              <span>⚙️</span> FactoryMesh™ Industrial Capacity Sharing
+              <span>⚙️</span> Rent Nearby Factory Machines (मशीन किराए पर लें)
             </div>
-            <h2 className="text-2xl font-bold text-white">Idle Machinery Slot Booking Exchange</h2>
+            <h2 className="text-2xl font-bold text-white">Rent Furnaces, Shredders & Crushers by the Hour</h2>
             <p className="text-xs text-slate-400 max-w-2xl mt-1">
-              Transform byproducts into high-value feedstocks before transport by booking verified idle furnaces, shredders, and compactors during non-peak shifts across Pithampur.
+              Shred, clean, or melt scrap before selling it to get 2x to 5x higher market prices. Rent idle machines from nearby Pithampur factories during their off-hours.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 rounded-lg text-xs font-mono">
-              Corridor Hub: NH-47 Sector 1-3
+              Pithampur Industrial Hub • NH-47
             </span>
           </div>
         </div>
@@ -192,22 +192,22 @@ export const FactoryMeshSlots: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-400 block mb-1">Byproduct Stream:</label>
+                    <label className="text-slate-400 block mb-1">Material to Process (सामग्री का प्रकार):</label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value as ByproductCategory)}
                       className="w-full bg-slate-950 border border-slate-700 text-white rounded-lg p-2 focus:outline-none focus:border-amber-500"
                     >
-                      <option value="ALUMINUM_SWARF">Aluminum Swarf</option>
-                      <option value="TEXTILE_OFFCUTS">Textile Offcuts</option>
-                      <option value="FOUNDRY_SAND">Foundry Sand</option>
-                      <option value="WOOD_RESIDUE">Wood Residue</option>
-                      <option value="SPENT_SOLVENT">Spent Solvent</option>
+                      <option value="ALUMINUM_SWARF">Aluminum Swarf (एल्युमिनियम छीलन)</option>
+                      <option value="TEXTILE_OFFCUTS">Textile Offcuts (कपड़ा कतरन)</option>
+                      <option value="FOUNDRY_SAND">Foundry Sand (फाउंड्री रेत)</option>
+                      <option value="WOOD_RESIDUE">Wood Residue (लकड़ी का बुरादा)</option>
+                      <option value="SPENT_SOLVENT">Spent Solvent (सॉल्वेंट)</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="text-slate-400 block mb-1">Tonnage to Process (kg):</label>
+                    <label className="text-slate-400 block mb-1">Total Weight to Process (कुल वजन - किलो):</label>
                     <input
                       type="number"
                       value={tonnageKg}

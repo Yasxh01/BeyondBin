@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SymbioMeshAPI } from '../../services/api';
 import { CorridorESGLedgerResponse } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface ESGLedgerModalProps {
   isOpen?: boolean;
@@ -8,6 +9,7 @@ interface ESGLedgerModalProps {
 }
 
 export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, onClose }) => {
+  const { t } = useLanguage();
   const [ledger, setLedger] = useState<CorridorESGLedgerResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -52,10 +54,10 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
             </div>
             <div>
               <h3 className="text-lg font-bold text-white uppercase tracking-wide">
-                Indore-Pithampur Corridor ESG & Decarbonization Ledger
+                {t('esg.title', 'Clean Environment & Pollution Savings Report')}
               </h3>
               <p className="text-xs text-teal-400 font-mono">
-                Real-Time Macro Industrial Circularity Telemetry • CPCB Compliant
+                {t('esg.sub', 'Indore-Pithampur Industrial Corridor • Saving Factory Scrap & Keeping Air Clean')}
               </p>
             </div>
           </div>
@@ -69,30 +71,30 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
 
         {loading || !ledger ? (
           <div className="py-12 text-center text-xs text-slate-400 font-mono">
-            Loading real-time CPCB corridor telemetry...
+            Loading environmental savings report...
           </div>
         ) : (
           <div className="my-5 space-y-5">
             {/* 4 Macro KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Monthly Byproduct Diverted</span>
+                <span className="text-[11px] text-slate-400">{t('esg.wasteRecycled', 'Factory Waste Recycled')}</span>
                 <div className="text-xl font-bold text-white mt-1">
                   {ledger.totalMonthlyTonnageDivertedKg.toLocaleString()} <span className="text-xs text-emerald-400 font-normal">kg</span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-mono">{ledger.annualizedTonnageDivertedMT} MT Annualized</span>
+                <span className="text-[10px] text-slate-500 font-mono">{ledger.annualizedTonnageDivertedMT} MT Total</span>
               </div>
 
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Scope 3 CO2 Abated</span>
+                <span className="text-[11px] text-slate-400">{t('esg.cleanAirSaved', 'Clean Air Saved')}</span>
                 <div className="text-xl font-bold text-teal-300 mt-1">
                   {ledger.totalMonthlyCO2AvoidedMT} <span className="text-xs text-teal-400 font-normal">MT/mo</span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-mono">{ledger.annualizedCO2AvoidedMT} MT Annualized</span>
+                <span className="text-[10px] text-slate-500 font-mono">{ledger.annualizedCO2AvoidedMT} MT Smoke Prevented</span>
               </div>
 
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Net Economic Surplus</span>
+                <span className="text-[11px] text-slate-400">{t('esg.extraProfit', 'Extra Factory Profit')}</span>
                 <div className="text-xl font-bold text-emerald-400 mt-1">
                   ₹{(ledger.totalMonthlyEconomicSurplusRupees / 100000).toFixed(2)} <span className="text-xs text-slate-400 font-normal">Lakhs/mo</span>
                 </div>
@@ -100,28 +102,28 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
               </div>
 
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">CPCB Compliance Rate</span>
+                <span className="text-[11px] text-slate-400">{t('esg.govtCertified', 'Govt Certified Safe')}</span>
                 <div className="text-xl font-bold text-emerald-300 mt-1">
                   {ledger.cpcbComplianceRatePercent}%
                 </div>
-                <span className="text-[10px] text-emerald-400 font-mono">10/10 Certified Plants</span>
+                <span className="text-[10px] text-emerald-400 font-mono">10/10 Certified Safe</span>
               </div>
             </div>
 
             {/* Breakdown Table */}
             <div>
               <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                Corridor Waste-to-Value Stream Matrix
+                Recycled Materials Breakdown (रिसाइकल सामान का विवरण)
               </h4>
               <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/70">
                 <table className="w-full text-left text-xs text-slate-300">
                   <thead className="bg-slate-900 border-b border-slate-800 text-[10px] uppercase font-mono text-slate-400">
                     <tr>
-                      <th className="p-3">Byproduct Stream</th>
-                      <th className="p-3 text-right">Monthly Volume</th>
-                      <th className="p-3 text-right">Avoided CO2</th>
-                      <th className="p-3 text-right">Avoided Tipping Fee</th>
-                      <th className="p-3 text-right">Upcycled Market Value</th>
+                      <th className="p-3">Material (कबाड़)</th>
+                      <th className="p-3 text-right">Monthly Weight</th>
+                      <th className="p-3 text-right">Smoke Prevented</th>
+                      <th className="p-3 text-right">Dumping Fees Saved</th>
+                      <th className="p-3 text-right">Cash Earned</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">

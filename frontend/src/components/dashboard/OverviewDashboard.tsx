@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { UserProfile } from '../auth/LoginPage';
 import { ROLE_LABELS } from '../shared/Sidebar';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface OverviewDashboardProps {
   onNavigate: (view: string) => void;
@@ -24,6 +25,7 @@ interface OverviewDashboardProps {
 }
 
 export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate, onOpenESG, currentUser }) => {
+  const { t } = useLanguage();
   const [selectedTimeframe, setSelectedTimeframe] = useState<'this-month' | 'last-quarter'>('this-month');
 
   return (
@@ -45,21 +47,21 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
           </div>
           <h2 className="text-2xl font-black text-white tracking-tight">
             {currentUser?.role === 'seller'
-              ? 'Factory Waste Seller Command'
+              ? t('dash.sellerTitle', 'Factory Scrap Selling Hub')
               : currentUser?.role === 'buyer'
-              ? 'Secondary Feedstock Sourcing Portal'
+              ? t('dash.buyerTitle', 'Recycled Raw Material Buying Hub')
               : currentUser?.role === 'technician'
-              ? 'Circuit Salvage & Component Lab'
-              : 'Indore-Pithampur Industrial Recycling Hub'}
+              ? t('dash.techTitle', 'Circuit Board & Chip Repair Lab')
+              : t('dash.adminTitle', 'Indore-Pithampur Industrial Recycling Hub')}
           </h2>
           <p className="text-xs text-slate-400 mt-1 max-w-2xl">
             {currentUser?.role === 'seller'
-              ? 'List scrap metal & fabric batches, monitor live auction bids, and download CPCB tamper-proof certificates.'
+              ? 'List factory scrap metal, sand & fabrics, see live buyer bids, and get govt environmental certificates.'
               : currentUser?.role === 'buyer'
-              ? 'Purchase recycled aluminum, foundry sand & textiles at 40-60% below virgin costs with digital weighbridge guarantee.'
+              ? 'Buy clean recycled aluminum, sand & fabric at 40-60% lower cost with safe weight-scale payment protection.'
               : currentUser?.role === 'technician'
-              ? 'Scan discarded motherboards, classify microchips using computer vision, and claim repair bounties at Silver Sanctorum.'
-              : 'Connecting 10 manufacturing plants across NH-47 to reuse scrap metals, fabrics, and circuits instead of throwing them away.'}
+              ? 'Scan circuit boards with camera, spot reusable chips, and sell them directly to repair shops in Indore.'
+              : 'Connecting 10 manufacturing factories across Indore-Pithampur to turn scrap into cash and stop pollution.'}
           </p>
         </div>
 
@@ -80,18 +82,18 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
             onClick={onOpenESG}
             className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-950/50 transition transform active:scale-95"
           >
-            <span>🌱</span> Green Impact
+            <span>🌱</span> {t('dash.greenImpact', 'Green Impact')}
           </button>
         </div>
       </div>
 
-      {/* 4 Key Metric Cards (Accessible terminology) */}
+      {/* 4 Key Metric Cards (Accessible terminology with Multilingual Support) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Waste Diverted */}
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Scrap Diverted from Dumps
+              {t('dash.kpi.diverted', 'Scrap Diverted from Dumps')}
             </span>
             <span className="flex items-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               <TrendingUp className="w-3 h-3 mr-0.5" /> +14.2%
@@ -110,7 +112,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Extra Factory Profit Earned
+              {t('dash.kpi.profit', 'Extra Factory Profit Earned')}
             </span>
             <span className="flex items-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               <TrendingUp className="w-3 h-3 mr-0.5" /> +18.5%
@@ -129,7 +131,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Pollution Prevented (CO₂)
+              {t('dash.kpi.air', 'Clean Air Saved (No Burning)')}
             </span>
             <span className="flex items-center text-[10px] text-teal-400 font-bold bg-teal-500/10 px-2 py-0.5 rounded-full border border-teal-500/20">
               <Sparkles className="w-3 h-3 mr-0.5" /> High Impact

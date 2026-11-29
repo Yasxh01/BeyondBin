@@ -5,10 +5,15 @@ import {
   Bell, 
   Leaf, 
   UserCheck,
-  ChevronDown
+  ChevronDown,
+  Globe,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { UserProfile, UserRole } from '../auth/LoginPage';
 import { NAV_ITEMS, ROLE_LABELS } from './Sidebar';
+import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 
 interface HeaderProps {
   activeView: string;
@@ -25,13 +30,15 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleMobileSidebar,
   onSwitchRole,
 }) => {
+  const { language, toggleLanguage, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
 
-  // Find human-readable title for active view
+  // Find human-readable title for active view with multilingual support
   const currentItem = NAV_ITEMS.find((item) => item.id === activeView);
-  const viewTitle = currentItem?.label || 'Overview Dashboard';
+  const viewTitle = t(`nav.${activeView}`, currentItem?.label || 'Overview Dashboard');
 
   // Role-specific alert notifications
   const getRoleAlerts = () => {
@@ -57,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
       case 'buyer':
         return [
           {
-            title: '📦 New Byproduct Lot Listed',
+            title: '📦 New Recycled Scrap Listed',
             desc: 'Grade 6061 Aluminum Swarf listed by Malwa Castings (9 km away).',
             tag: 'Procurement',
           },
@@ -95,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
         return [
           {
             title: '⚡ TiE Corridor Aggregate',
-            desc: '38,200 kg scrap diverted; ₹8.96 Lakhs net tipping fee saved.',
+            desc: '38,200 kg scrap recycled; ₹8.96 Lakhs dumping fees saved.',
             tag: 'Corridor',
           },
           {
@@ -145,21 +152,49 @@ export const Header: React.FC<HeaderProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search materials, factories, scrap, or machine slots..."
+              placeholder={t('header.search', 'Search materials, factories, scrap, or machine slots...')}
               className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-9 pr-4 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
             />
           </div>
         </div>
 
-        {/* Right: Quick Metrics, Notifications & User Chip */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Quick Metrics, Language Switcher, Theme Switcher, Notifications & User Chip */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Language Switcher (English <-> Hindi) */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 rounded-xl text-xs font-semibold text-slate-200 transition shadow-sm active:scale-95"
+            title={language === 'en' ? 'हिन्दी में बदलें (Switch to Hindi)' : 'Switch to English'}
+            aria-label="Toggle Language"
+          >
+            <Globe className="w-3.5 h-3.5 text-teal-400" />
+            <span className="font-bold">{language === 'en' ? 'EN' : 'हिन्दी'}</span>
+            <span className="text-[10px] text-slate-400 font-normal hidden sm:inline">
+              {language === 'en' ? 'हिन्दी' : 'EN'}
+            </span>
+          </button>
+
+          {/* Dark / Light Mode Switcher */}
+          <button
+            onClick={toggleTheme}
+            className="p-2 text-slate-400 hover:text-white rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/80 transition shadow-sm active:scale-95"
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle Theme"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4 text-amber-400 hover:rotate-45 transition duration-300" />
+            ) : (
+              <Moon className="w-4 h-4 text-indigo-400 hover:-rotate-12 transition duration-300" />
+            )}
+          </button>
+
           {/* Quick Green Metric Pill */}
           <button
             onClick={onOpenESG}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/40 text-emerald-300 rounded-xl text-xs font-semibold transition"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-600/40 text-emerald-300 rounded-xl text-xs font-semibold transition"
           >
             <Leaf className="w-3.5 h-3.5 text-emerald-400" />
-            <span>38,200 kg Saved</span>
+            <span>{t('header.saved', '38,200 kg Saved')}</span>
           </button>
 
           {/* Notifications Dropdown */}

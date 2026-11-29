@@ -96,6 +96,40 @@ def init_db():
             )
         """)
 
+        # 6. Users Table for Real Authentication
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL,
+                company TEXT NOT NULL,
+                location TEXT NOT NULL,
+                phone TEXT,
+                created_at TEXT NOT NULL
+            )
+        """)
+
+        # Seed default registered users if empty
+        cursor.execute("SELECT COUNT(*) FROM users")
+        if cursor.fetchone()[0] == 0:
+            import hashlib
+            def _pwd_hash(p: str) -> str:
+                return hashlib.sha256((p + "symbiomesh_salt_2026").encode()).hexdigest()
+
+            now_iso = datetime.datetime.now().isoformat()
+            default_users_seed = [
+                ("usr-seller-01", "Rajesh Sharma", "seller@symbiomesh.in", _pwd_hash("password123"), "seller", "Malwa Auto Castings Ltd", "Pithampur Sector 1, Indore", "+91 98260 11223", now_iso),
+                ("usr-buyer-02", "Tanisha Gupta", "buyer@symbiomesh.in", _pwd_hash("password123"), "buyer", "Indore EcoAlloys Re-Melting", "Sanwer Road Industrial Area", "+91 98260 44556", now_iso),
+                ("usr-tech-03", "Yash Joshi", "tech@symbiomesh.in", _pwd_hash("password123"), "technician", "Silver Sanctorum Repair Hub", "Indore Electronics Market", "+91 98260 77889", now_iso),
+                ("usr-admin-04", "Auditor Tiwari", "admin@symbiomesh.in", _pwd_hash("password123"), "admin", "CPCB & TiE Regulatory Desk", "Indore-Pithampur HQ", "+91 98260 99000", now_iso),
+            ]
+            cursor.executemany("""
+                INSERT OR IGNORE INTO users (id, name, email, password_hash, role, company, location, phone, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, default_users_seed)
+
         # Seed default auction lots if empty
         cursor.execute("SELECT COUNT(*) FROM auction_lots")
         if cursor.fetchone()[0] == 0:
@@ -252,6 +286,75 @@ def save_escrow(data: Dict[str, Any]):
             datetime.datetime.now().isoformat()
         ))
         conn.commit()
+
+def hash_password(password: str) -> str:
+    import hashlib
+    return hashlib.sha256((password + "symbiomesh_salt_2026").encode()).hexdigest()
+
+def create_user(user_data: Dict[str, Any]) -> Dict[str, Any]:
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        now_iso = datetime.datetime.now().isoformat()
+        user_id = user_data.get("id") or f"usr-{int(datetime.datetime.now().timestamp())}"
+        pwd_hash = hash_password(user_data["password"])
+        cursor.execute("""
+            INSERT INTO users (id, name, email, password_hash, role, company, location, phone, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            user_id,
+            user_data["name"],
+            user_data["email"].strip().lower(),
+            pwd_hash,
+            user_data.get("role", "buyer"),
+            user_data.get("company", "Pithampur Manufacturing Hub"),
+            user_data.get("location", "Pithampur Industrial Corridor"),
+            user_data.get("phone", ""),
+            now_iso
+        ))
+        conn.commit()
+
+        return {
+            "id": user_id,
+            "name": user_data["name"],
+            "email": user_data["email"].strip().lower(),
+            "role": user_data.get("role", "buyer"),
+            "company": user_data.get("company", "Pithampur Manufacturing Hub"),
+            "location": user_data.get("location", "Pithampur Industrial Corridor"),
+            "phone": user_data.get("phone", ""),
+            "avatarText": "".join([part[0] for part in user_data["name"].split()[:2]]).upper() or "SM",
+            "createdAt": now_iso
+        }
+
+def get_user_by_email(email: str) -> Optional[Dict[str, Any]]:
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM users WHERE LOWER(email) = ?", (email.strip().lower(),))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        return dict(row)
+
+def authenticate_user(email: str, password: str) -> Optional[Dict[str, Any]]:
+    user = get_user_by_email(email)
+    if not user:
+        return None
+    
+    expected_hash = user["password_hash"]
+    given_hash = hash_password(password)
+    if expected_hash != given_hash:
+        return None
+
+    return {
+        "id": user["id"],
+        "name": user["name"],
+        "email": user["email"],
+        "role": user["role"],
+        "company": user["company"],
+        "location": user["location"],
+        "phone": user["phone"] or "",
+        "avatarText": "".join([part[0] for part in user["name"].split()[:2]]).upper() or "SM",
+        "createdAt": user["created_at"]
+    }
 
 # Auto-initialize database on import
 init_db()
