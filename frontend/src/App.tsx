@@ -102,8 +102,8 @@ export const App: React.FC = () => {
         onSwitchRole={handleSwitchRole}
       />
 
-      {/* Main Right Area */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+      {/* Main Right Area - Padded for collapsed icon rail (20), pops out smoothly when hovered */}
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-20 transition-all duration-300">
         
         {/* Top Header */}
         <Header
