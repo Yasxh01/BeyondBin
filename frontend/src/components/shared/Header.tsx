@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Menu, 
   Search, 
@@ -8,7 +8,8 @@ import {
   ChevronDown,
   Globe,
   Sun,
-  Moon
+  Moon,
+  X
 } from 'lucide-react';
 import { UserProfile, UserRole } from '../auth/LoginPage';
 import { NAV_ITEMS, ROLE_LABELS } from './Sidebar';
@@ -35,6 +36,45 @@ export const Header: React.FC<HeaderProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
+
+  const notificationRef = useRef<HTMLDivElement>(null);
+  const roleMenuRef = useRef<HTMLDivElement>(null);
+
+  // Automatically close notification and role menu whenever user changes view/navigates
+  useEffect(() => {
+    setShowNotifications(false);
+    setShowRoleMenu(false);
+  }, [activeView]);
+
+  // Click-outside and Escape key listener to dismiss dropdowns and prevent overlapping
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node;
+      if (notificationRef.current && !notificationRef.current.contains(target)) {
+        setShowNotifications(false);
+      }
+      if (roleMenuRef.current && !roleMenuRef.current.contains(target)) {
+        setShowRoleMenu(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowNotifications(false);
+        setShowRoleMenu(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   // Find human-readable title for active view with multilingual support
   const currentItem = NAV_ITEMS.find((item) => item.id === activeView);
@@ -198,44 +238,84 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Notifications Dropdown */}
-          <div className="relative">
+          <div className="relative" ref={notificationRef}>
             <button
               onClick={() => {
-                setShowNotifications(!showNotifications);
+                setShowNotifications((prev) => !prev);
                 setShowRoleMenu(false);
               }}
-              className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition relative"
+              className={`p-2 rounded-xl transition relative ${
+                showNotifications 
+                  ? 'bg-slate-800 text-white' 
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+              }`}
               title="Notifications"
+              aria-expanded={showNotifications}
             >
               <Bell className="w-4 h-4" />
               <span className="w-2 h-2 rounded-full bg-emerald-400 absolute top-1.5 right-1.5 animate-pulse" />
             </button>
 
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-4 text-xs z-50 animate-fadeIn">
-                <div className="flex justify-between items-center pb-2 border-b border-slate-800 mb-2">
-                  <span className="font-bold text-white">Live Corridor Alerts</span>
-                  <span className="text-[10px] text-emerald-400 font-mono">{roleAlerts.length} New</span>
+              <div 
+                className="absolute right-0 mt-2 w-80 sm:w-88 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-4 text-xs z-50 animate-fadeIn"
+                role="dialog"
+                aria-label="Live Corridor Alerts"
+              >
+                <div className="flex justify-between items-center pb-2.5 border-b border-slate-800 mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <Bell className="w-3.5 h-3.5 text-teal-400" />
+                    <span className="font-bold text-white">Live Corridor Alerts</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 font-semibold">
+                      {roleAlerts.length} New
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowNotifications(false)}
+                      className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                      title="Close notifications"
+                      aria-label="Close notifications"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-                <div className="space-y-2 text-slate-300">
+
+                <div className="space-y-2 text-slate-300 max-h-[360px] overflow-y-auto pr-1">
                   {roleAlerts.map((alert, idx) => (
-                    <div key={idx} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 hover:border-emerald-500/30 transition">
-                      <div className="flex justify-between items-start mb-1">
-                        <span className="font-semibold text-white block">{alert.title}</span>
-                        <span className="text-[9px] bg-slate-800 text-emerald-300 px-1.5 py-0.5 rounded font-mono">
+                    <div 
+                      key={idx} 
+                      className="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-emerald-500/30 hover:bg-slate-900/60 transition"
+                    >
+                      <div className="flex justify-between items-start mb-1 gap-2">
+                        <span className="font-semibold text-white block leading-snug">{alert.title}</span>
+                        <span className="text-[9px] bg-slate-800 text-emerald-300 px-1.5 py-0.5 rounded font-mono shrink-0">
                           {alert.tag}
                         </span>
                       </div>
-                      <span className="text-[11px] text-slate-400 block">{alert.desc}</span>
+                      <span className="text-[11px] text-slate-400 block leading-relaxed">{alert.desc}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="pt-2.5 mt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
+                  <span>Auto-updated via IoT node</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowNotifications(false)}
+                    className="text-teal-400 hover:text-teal-300 font-semibold transition"
+                  >
+                    Dismiss
+                  </button>
                 </div>
               </div>
             )}
           </div>
 
           {/* User Profile Avatar Chip with Quick Role Switcher */}
-          <div className="relative">
+          <div className="relative" ref={roleMenuRef}>
             <button
               onClick={() => {
                 setShowRoleMenu(!showRoleMenu);
@@ -260,12 +340,22 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Role Switcher Dropdown */}
             {showRoleMenu && onSwitchRole && (
               <div className="absolute right-0 mt-2 w-64 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-3 text-xs z-50 animate-fadeIn">
-                <div className="pb-2 border-b border-slate-800 mb-2">
-                  <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">
-                    Active Profile
-                  </span>
-                  <span className="font-bold text-white block truncate">{currentUser.name}</span>
-                  <span className="text-[11px] text-slate-400 block truncate">{currentUser.company}</span>
+                <div className="flex items-center justify-between pb-2 border-b border-slate-800 mb-2">
+                  <div>
+                    <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">
+                      Active Profile
+                    </span>
+                    <span className="font-bold text-white block truncate">{currentUser.name}</span>
+                    <span className="text-[11px] text-slate-400 block truncate">{currentUser.company}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowRoleMenu(false)}
+                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                    title="Close"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
                 </div>
 
                 <div className="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1.5 flex items-center gap-1">
