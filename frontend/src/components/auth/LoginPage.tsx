@@ -115,6 +115,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [showForgotModal, setShowForgotModal] = useState<boolean>(false);
 
+  // Interactive Left Pillar State ("make it interactive")
+  const [activeImpactTab, setActiveImpactTab] = useState<'arbitrage' | 'escrow' | 'cpcb'>('arbitrage');
+  const [interactiveBoards, setInteractiveBoards] = useState<number>(20);
+  const [escrowSimStep, setEscrowSimStep] = useState<number>(2);
+  const [cpcbVerified, setCpcbVerified] = useState<boolean>(true);
+
   // Handle Quick Pre-fill
   const handleQuickFill = (demoEmail: string) => {
     setEmail(demoEmail);
@@ -336,48 +342,240 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </p>
             </div>
 
-            {/* 3 Impact Highlights */}
-            <div className="mt-7 space-y-3">
-              <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl text-xs hover:border-slate-300 dark:hover:border-slate-700 transition shadow-2xs">
-                <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 font-bold text-sm flex-shrink-0">
-                  ₹
-                </div>
-                <div>
-                  <div className="font-bold text-slate-900 dark:text-white">
-                    {language === 'hi' ? 'अतिरिक्त फैक्ट्री मुनाफा' : '12x Economic Arbitrage'}
-                  </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {language === 'hi' ? 'कबाड़ जलाने या फेंकने से 12 गुना अधिक कमाई' : 'Earn up to 12x higher value than burning or scrap dumping'}
-                  </div>
-                </div>
+            {/* 3 Impact Highlights - Clickable & Fully Interactive Showcase */}
+            <div className="mt-7 space-y-2.5">
+              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium px-1">
+                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {language === 'hi' ? 'इंटरैक्टिव तकनीकी मॉड्यूल:' : 'Interactive Impact Showcase:'}
+                </span>
+                <span className="text-[10px] text-slate-400">{language === 'hi' ? 'क्लिक करके टेस्ट करें' : 'Click card to preview'}</span>
               </div>
 
-              <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl text-xs hover:border-slate-300 dark:hover:border-slate-700 transition shadow-2xs">
-                <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 font-bold text-sm flex-shrink-0">
-                  🛡️
-                </div>
-                <div>
-                  <div className="font-bold text-slate-900 dark:text-white">
-                    {language === 'hi' ? 'सेफ-पे वेईब्रिज एस्क्रो सुरक्षा' : 'Weighbridge Escrow Protection'}
+              {/* Card 1: 12x Arbitrage */}
+              <div 
+                onClick={() => setActiveImpactTab('arbitrage')}
+                className={`p-3 rounded-2xl text-xs transition cursor-pointer border flex items-center justify-between ${
+                  activeImpactTab === 'arbitrage'
+                    ? 'bg-white dark:bg-slate-900 border-emerald-500 ring-2 ring-emerald-500/20 shadow-md'
+                    : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-bold text-sm flex-shrink-0">
+                    ₹
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {language === 'hi' ? 'कांटे पर सही वजन आने पर ही भुगतान जारी होता है' : 'Payment released only after electronic weighbridge verification'}
+                  <div>
+                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <span>{language === 'hi' ? '12x अतिरिक्त मुनाफा' : '12x Economic Arbitrage'}</span>
+                      {activeImpactTab === 'arbitrage' && (
+                        <span className="text-[9px] px-1.5 py-0.2 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded-md font-mono font-bold">ACTIVE</span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      {language === 'hi' ? 'कबाड़ जलाने या फेंकने से 12 गुना अधिक कमाई' : 'Earn up to 12x higher value than burning or scrap dumping'}
+                    </div>
                   </div>
                 </div>
+                <ArrowRight className={`w-4 h-4 transition ${activeImpactTab === 'arbitrage' ? 'text-emerald-500 translate-x-0.5' : 'text-slate-400'}`} />
               </div>
 
-              <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl text-xs hover:border-slate-300 dark:hover:border-slate-700 transition shadow-2xs">
-                <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 font-bold text-sm flex-shrink-0">
-                  📜
-                </div>
-                <div>
-                  <div className="font-bold text-slate-900 dark:text-white">
-                    {language === 'hi' ? 'सरकारी सीपीसीबी सर्टिफिकेट' : 'Automated CPCB EPR Certificates'}
+              {/* Card 2: Escrow */}
+              <div 
+                onClick={() => setActiveImpactTab('escrow')}
+                className={`p-3 rounded-2xl text-xs transition cursor-pointer border flex items-center justify-between ${
+                  activeImpactTab === 'escrow'
+                    ? 'bg-white dark:bg-slate-900 border-blue-500 ring-2 ring-blue-500/20 shadow-md'
+                    : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-700 dark:text-blue-400 font-bold text-sm flex-shrink-0">
+                    🛡️
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {language === 'hi' ? 'रीसाइक्लिंग के आधिकारिक पॉइंट्स और क्रेडिट स्वतः जारी' : 'Auditable environmental credits generated for every tonne saved'}
+                  <div>
+                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <span>{language === 'hi' ? 'सेफ-पे वेईब्रिज एस्क्रो' : 'Weighbridge Escrow Protection'}</span>
+                      {activeImpactTab === 'escrow' && (
+                        <span className="text-[9px] px-1.5 py-0.2 bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 rounded-md font-mono font-bold">ACTIVE</span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      {language === 'hi' ? 'कांटे पर सही वजन आने पर ही भुगतान जारी होता है' : 'Payment released only after electronic weighbridge verification'}
+                    </div>
                   </div>
                 </div>
+                <ArrowRight className={`w-4 h-4 transition ${activeImpactTab === 'escrow' ? 'text-blue-500 translate-x-0.5' : 'text-slate-400'}`} />
+              </div>
+
+              {/* Card 3: CPCB */}
+              <div 
+                onClick={() => setActiveImpactTab('cpcb')}
+                className={`p-3 rounded-2xl text-xs transition cursor-pointer border flex items-center justify-between ${
+                  activeImpactTab === 'cpcb'
+                    ? 'bg-white dark:bg-slate-900 border-purple-500 ring-2 ring-purple-500/20 shadow-md'
+                    : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-purple-700 dark:text-purple-400 font-bold text-sm flex-shrink-0">
+                    📜
+                  </div>
+                  <div>
+                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <span>{language === 'hi' ? 'सरकारी सीपीसीबी सर्टिफिकेट' : 'Automated CPCB EPR Certificates'}</span>
+                      {activeImpactTab === 'cpcb' && (
+                        <span className="text-[9px] px-1.5 py-0.2 bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-400 rounded-md font-mono font-bold">ACTIVE</span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      {language === 'hi' ? 'रीसाइक्लिंग के आधिकारिक पॉइंट्स और क्रेडिट स्वतः जारी' : 'Auditable environmental credits generated for every tonne saved'}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight className={`w-4 h-4 transition ${activeImpactTab === 'cpcb' ? 'text-purple-500 translate-x-0.5' : 'text-slate-400'}`} />
+              </div>
+
+              {/* LIVE INTERACTIVE SIMULATION VIEWER */}
+              <div className="mt-3 p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs animate-fadeIn">
+                {activeImpactTab === 'arbitrage' && (
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <Cpu className="w-3.5 h-3.5 text-emerald-500" />
+                        <span>Interactive Salvage Arbitrage Calculator</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/80 px-2 py-0.5 rounded-md">
+                        {interactiveBoards} Inverter Boards
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                        <span>Lot Size: 5 boards</span>
+                        <span>100 boards</span>
+                      </div>
+                      <input 
+                        type="range"
+                        min="5"
+                        max="100"
+                        step="5"
+                        value={interactiveBoards}
+                        onChange={(e) => setInteractiveBoards(Number(e.target.value))}
+                        className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                      <div className="p-2 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 rounded-xl">
+                        <div className="text-[10px] text-rose-600 dark:text-rose-400 font-medium">Acid / Scrap Burning:</div>
+                        <div className="text-sm font-black text-rose-700 dark:text-rose-300">₹{(interactiveBoards * 30).toLocaleString()}</div>
+                        <div className="text-[9px] text-rose-500 mt-0.5">Raw copper melt loss</div>
+                      </div>
+                      <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-xl">
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">BeyondBin Salvage Profit:</div>
+                        <div className="text-sm font-black text-emerald-700 dark:text-emerald-300">₹{(interactiveBoards * 360).toLocaleString()}</div>
+                        <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">+₹{(interactiveBoards * 330).toLocaleString()} (12x value!)</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {activeImpactTab === 'escrow' && (
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
+                        <span>Trust-Weigh Escrow Live Sequence</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-md">
+                        Step {escrowSimStep} of 3
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+                      <button
+                        type="button"
+                        onClick={() => setEscrowSimStep(1)}
+                        className={`p-1.5 rounded-lg border transition ${
+                          escrowSimStep === 1 ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
+                        }`}
+                      >
+                        1. Gross (14.2T)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEscrowSimStep(2)}
+                        className={`p-1.5 rounded-lg border transition ${
+                          escrowSimStep === 2 ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
+                        }`}
+                      >
+                        2. Tare (5.2T)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEscrowSimStep(3)}
+                        className={`p-1.5 rounded-lg border transition ${
+                          escrowSimStep === 3 ? 'bg-emerald-50 dark:bg-emerald-950 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
+                        }`}
+                      >
+                        3. Released ✓
+                      </button>
+                    </div>
+
+                    <div className="p-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                      <div>
+                        <span className="font-semibold">{escrowSimStep === 1 ? 'Truck entering Pithampur weighbridge' : escrowSimStep === 2 ? 'Net Weight Confirmed: 9,000 kg Grade 6061' : '₹34,200 Disbursed via Escrow to Seller Bank'}</span>
+                      </div>
+                      <button 
+                        type="button"
+                        onClick={() => setEscrowSimStep(s => s < 3 ? s + 1 : 1)}
+                        className="px-2 py-0.5 bg-blue-600 hover:bg-blue-500 text-white rounded-md text-[10px] font-bold transition shrink-0"
+                      >
+                        {escrowSimStep === 3 ? 'Restart Flow' : 'Next Step →'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeImpactTab === 'cpcb' && (
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-purple-500" />
+                        <span>Cryptographic CPCB EPR Ledger</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-purple-600 dark:text-purple-400 font-bold bg-purple-50 dark:bg-purple-950/80 px-2 py-0.5 rounded-md">
+                        SHA-256 Valid
+                      </span>
+                    </div>
+
+                    <div className="p-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
+                      <div className="flex justify-between items-center text-[10px]">
+                        <span className="text-slate-500 dark:text-slate-400">Certificate ID:</span>
+                        <span className="font-mono font-bold text-slate-800 dark:text-slate-200">EPR-MP-2026-9042</span>
+                      </div>
+                      <div className="flex justify-between items-center text-[10px]">
+                        <span className="text-slate-500 dark:text-slate-400">Audit Hash:</span>
+                        <span className="font-mono text-purple-600 dark:text-purple-400 truncate max-w-[170px]">0x97fa0251fc49d28...</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-0.5">
+                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        Official CPCB Portal Compliant
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setCpcbVerified(v => !v)}
+                        className="px-2.5 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-[10px] font-bold transition shadow-xs active:scale-95"
+                      >
+                        {cpcbVerified ? 'Verified Valid ✓' : 'Click to Verify'}
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -466,10 +664,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <>
                   {/* Full Name */}
                   <div>
-                    <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
-                      <User className="w-3.5 h-3.5 text-teal-400" />
+                    <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                      <User className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                       <span>{t('auth.fullName')}</span>
-                      <span className="text-rose-400">*</span>
+                      <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -477,18 +675,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t('auth.fullNamePlaceholder')}
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                     />
                   </div>
 
                   {/* Role Selector Cards */}
                   <div>
-                    <label className="text-[11px] font-bold text-emerald-400 mb-2 block flex items-center justify-between">
+                    <label className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 mb-2 block flex items-center justify-between">
                       <span className="flex items-center gap-1">
                         <Sparkles className="w-3.5 h-3.5" />
                         {t('auth.role')}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-normal">
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
                         {language === 'hi' ? 'अपनी कार्यप्रणाली चुनें' : 'Select your workspace type'}
                       </span>
                     </label>
@@ -498,22 +696,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       <button
                         type="button"
                         onClick={() => setSelectedRole('seller')}
-                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                        className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between shadow-2xs ${
                           selectedRole === 'seller'
-                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-500 text-amber-950 dark:text-amber-100 ring-2 ring-amber-500/20 shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-900'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <Factory className={`w-4 h-4 ${selectedRole === 'seller' ? 'text-white' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
+                          <Factory className={`w-4 h-4 ${selectedRole === 'seller' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             SELLER
                           </span>
                         </div>
-                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                        <div className="text-[11px] font-bold leading-tight text-slate-900 dark:text-white">
                           {t('role.seller')}
                         </div>
-                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                        <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                           {language === 'hi' ? 'कबाड़ विक्रेता' : 'List factory scrap'}
                         </div>
                       </button>
@@ -522,22 +720,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       <button
                         type="button"
                         onClick={() => setSelectedRole('buyer')}
-                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                        className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between shadow-2xs ${
                           selectedRole === 'buyer'
-                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-500/20 shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-900'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <ShoppingBag className={`w-4 h-4 ${selectedRole === 'buyer' ? 'text-white' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
+                          <ShoppingBag className={`w-4 h-4 ${selectedRole === 'buyer' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             BUYER
                           </span>
                         </div>
-                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                        <div className="text-[11px] font-bold leading-tight text-slate-900 dark:text-white">
                           {t('role.buyer')}
                         </div>
-                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                        <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                           {language === 'hi' ? 'सस्ता कच्चा माल' : 'Buy raw materials'}
                         </div>
                       </button>
@@ -546,22 +744,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       <button
                         type="button"
                         onClick={() => setSelectedRole('technician')}
-                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                        className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between shadow-2xs ${
                           selectedRole === 'technician'
-                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-500 text-indigo-950 dark:text-indigo-100 ring-2 ring-indigo-500/20 shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-900'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <Cpu className={`w-4 h-4 ${selectedRole === 'technician' ? 'text-white' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
+                          <Cpu className={`w-4 h-4 ${selectedRole === 'technician' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             REPAIR
                           </span>
                         </div>
-                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                        <div className="text-[11px] font-bold leading-tight text-slate-900 dark:text-white">
                           {t('role.technician')}
                         </div>
-                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                        <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                           {language === 'hi' ? 'चिप व बोर्ड' : 'Scan circuit chips'}
                         </div>
                       </button>
@@ -570,22 +768,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       <button
                         type="button"
                         onClick={() => setSelectedRole('admin')}
-                        className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                        className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between shadow-2xs ${
                           selectedRole === 'admin'
-                            ? 'bg-slate-900 border-slate-600 text-white shadow-md'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'bg-purple-50 dark:bg-purple-950/40 border-purple-500 text-purple-950 dark:text-purple-100 ring-2 ring-purple-500/20 shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-900'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <ShieldAlert className={`w-4 h-4 ${selectedRole === 'admin' ? 'text-white' : 'text-slate-500'}`} />
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
+                          <ShieldAlert className={`w-4 h-4 ${selectedRole === 'admin' ? 'text-purple-600 dark:text-purple-400' : 'text-slate-400'}`} />
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold">
                             AUDIT
                           </span>
                         </div>
-                        <div className="text-[11px] font-bold leading-tight text-slate-200">
+                        <div className="text-[11px] font-bold leading-tight text-slate-900 dark:text-white">
                           {t('role.admin')}
                         </div>
-                        <div className="text-[9px] text-slate-500 mt-1 line-clamp-1">
+                        <div className="text-[9px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                           {language === 'hi' ? 'कॉरिडोर प्रबंधक' : 'CPCB compliance'}
                         </div>
                       </button>
@@ -595,10 +793,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   {/* Company & Location (2 columns) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
-                        <Building2 className="w-3.5 h-3.5 text-teal-400" />
+                      <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                        <Building2 className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                         <span>{t('auth.companyName')}</span>
-                        <span className="text-rose-400">*</span>
+                        <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -606,13 +804,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder={t('auth.companyPlaceholder')}
-                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                        className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-teal-400" />
+                      <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                         <span>{t('auth.location')}</span>
                       </label>
                       <input
@@ -620,7 +818,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
                         placeholder={t('auth.locationPlaceholder')}
-                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                        className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                       />
                     </div>
                   </div>
@@ -631,10 +829,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               <div className={isSignUp ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
                 {/* Email Address */}
                 <div>
-                  <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
-                    <Mail className="w-3.5 h-3.5 text-teal-400" />
+                  <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                    <Mail className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                     <span>{isSignUp ? t('auth.emailOrPhone') : t('auth.emailOrPhone')}</span>
-                    <span className="text-rose-400">*</span>
+                    <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -643,7 +841,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t('auth.emailPlaceholder')}
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl pl-3.5 pr-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                     />
                   </div>
                 </div>
@@ -651,8 +849,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 {/* Optional Phone if Registering */}
                 {isSignUp && (
                   <div>
-                    <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-teal-400" />
+                    <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                      <Phone className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                       <span>{t('auth.phone')}</span>
                     </label>
                     <input
@@ -660,7 +858,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={t('auth.phonePlaceholder')}
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                     />
                   </div>
                 )}
@@ -671,16 +869,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 {/* Password */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-[11px] font-bold text-slate-300 flex items-center gap-1">
-                      <Lock className="w-3.5 h-3.5 text-teal-400" />
+                    <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                      <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                       <span>{t('auth.password')}</span>
-                      <span className="text-rose-400">*</span>
+                      <span className="text-rose-500">*</span>
                     </label>
                     {!isSignUp && (
                       <button
                         type="button"
                         onClick={() => setShowForgotModal(true)}
-                        className="text-[10px] text-teal-400 hover:text-teal-300 transition"
+                        className="text-[10px] text-emerald-600 dark:text-teal-400 hover:text-emerald-500 dark:hover:text-teal-300 transition font-semibold"
                       >
                         {t('auth.forgotPassword')}
                       </button>
@@ -693,12 +891,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={t('auth.passwordPlaceholder')}
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white transition p-1"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -708,10 +906,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 {/* Confirm Password (Register Only) */}
                 {isSignUp && (
                   <div>
-                    <label className="text-[11px] font-bold text-slate-300 mb-1.5 block flex items-center gap-1">
-                      <Lock className="w-3.5 h-3.5 text-teal-400" />
+                    <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5 block flex items-center gap-1">
+                      <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-teal-400" />
                       <span>{t('auth.confirmPassword')}</span>
-                      <span className="text-rose-400">*</span>
+                      <span className="text-rose-500">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -720,7 +918,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder={t('auth.confirmPasswordPlaceholder')}
-                        className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition focus:ring-1 focus:ring-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-950 rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition focus:ring-2 focus:ring-emerald-500/20 shadow-2xs"
                       />
                     </div>
                   </div>
@@ -730,24 +928,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               {/* Remember Me / Terms Checkbox */}
               <div className="flex items-start justify-between text-xs pt-1">
                 {!isSignUp ? (
-                  <label className="flex items-center gap-2 text-slate-300 cursor-pointer select-none">
+                  <label className="flex items-center gap-2 text-slate-700 dark:text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-700 bg-slate-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0"
+                      className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-emerald-600 focus:ring-emerald-500"
                     />
-                    <span className="text-[11px]">{t('auth.rememberMe')}</span>
+                    <span className="text-[11px] font-medium">{t('auth.rememberMe')}</span>
                   </label>
                 ) : (
-                  <label className="flex items-start gap-2 text-slate-300 cursor-pointer select-none">
+                  <label className="flex items-start gap-2 text-slate-700 dark:text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={termsAccepted}
                       onChange={(e) => setTermsAccepted(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-700 bg-slate-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 mt-0.5"
+                      className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-emerald-600 focus:ring-emerald-500 mt-0.5"
                     />
-                    <span className="text-[11px] text-slate-300 leading-tight">
+                    <span className="text-[11px] text-slate-700 dark:text-slate-300 leading-tight font-medium">
                       {t('auth.termsAgree')}
                     </span>
                   </label>
@@ -758,7 +956,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/50 transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/20 transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -775,33 +973,33 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
               {/* Quick Fill / Hint Pills for Sign In */}
               {!isSignUp && (
-                <div className="bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 text-[11px]">
-                  <div className="text-slate-400 font-medium mb-2 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-teal-400 font-semibold">
+                <div className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-[11px]">
+                  <div className="text-slate-600 dark:text-slate-400 font-medium mb-2 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-emerald-600 dark:text-teal-400 font-semibold">
                       <Sparkles className="w-3.5 h-3.5" />
                       {language === 'hi' ? 'त्वरित ऑटो-फ़िल डेमो खाते:' : 'Click to autofill demo credentials:'}
                     </span>
-                    <span className="font-mono text-[10px] text-slate-400">pwd: password123</span>
+                    <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">pwd: password123</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleQuickFill('buyer@beyondbin.in')}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
+                      className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
                     >
                       🛒 buyer@beyondbin.in
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('seller@beyondbin.in')}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
+                      className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
                     >
                       🏭 seller@beyondbin.in
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('tech@beyondbin.in')}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
+                      className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
                     >
                       🔬 tech@beyondbin.in
                     </button>
@@ -814,7 +1012,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => handleTabSwitch(!isSignUp)}
-                  className="text-xs text-slate-400 hover:text-emerald-400 transition font-medium"
+                  className="text-xs text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition font-medium"
                 >
                   {isSignUp ? t('auth.alreadyHaveAccount') : t('auth.dontHaveAccount')}
                 </button>
@@ -824,11 +1022,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             {/* DIVIDER */}
             <div className="relative my-6 text-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-800" />
+                <div className="w-full border-t border-slate-200 dark:border-slate-800" />
               </div>
-              <span className="relative bg-slate-900 px-3 text-[10px] uppercase tracking-wider text-emerald-400 font-bold flex items-center justify-center gap-1">
-                <Sparkles className="w-3 h-3" />
-                {t('auth.evaluatorDemoTitle')}
+              <span className="relative bg-white dark:bg-[#070b14] px-3.5 py-1 border border-slate-200 dark:border-slate-800 rounded-full text-[10px] uppercase tracking-wider text-slate-700 dark:text-emerald-400 font-bold flex items-center justify-center gap-1.5 shadow-2xs w-fit mx-auto">
+                <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                <span>{t('auth.evaluatorDemoTitle')}</span>
               </span>
             </div>
 
@@ -952,12 +1150,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           </div>
 
           {/* Footer Security Badges */}
-          <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>SHA-256 Protected & CPCB Regulatory Compliant</span>
             </div>
-            <div className="text-slate-400">
+            <div className="text-slate-500 dark:text-slate-400">
               v2.4.0 • TiE Indore
             </div>
           </div>
@@ -967,41 +1165,41 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
       {/* Forgot Password Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-teal-400" />
-                <h4 className="text-base font-bold text-white">
+                <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-teal-400" />
+                <h4 className="text-base font-bold text-slate-900 dark:text-white">
                   {language === 'hi' ? 'पासवर्ड सहायता' : 'Account Recovery & Demo Credentials'}
                 </h4>
               </div>
               <button
                 onClick={() => setShowForgotModal(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {language === 'hi'
                 ? 'BeyondBin हैकाथॉन डेमो में, सभी डिफ़ॉल्ट खातों का पासवर्ड "password123" पर रीसेट किया जा सकता है। आप तुरंत लॉगिन करने के लिए निम्नलिखित डेमो खातों का उपयोग कर सकते हैं:'
                 : 'In the BeyondBin Hackathon sandbox, all pre-seeded factory accounts use the standard password "password123". You can immediately log in with any of these:'}
             </p>
 
-            <div className="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs">
-              <div className="flex justify-between items-center text-slate-300">
+            <div className="space-y-2 bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 font-mono text-xs">
+              <div className="flex justify-between items-center text-slate-800 dark:text-slate-300">
                 <span>buyer@beyondbin.in</span>
-                <span className="text-emerald-400">password123</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">password123</span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
+              <div className="flex justify-between items-center text-slate-800 dark:text-slate-300">
                 <span>seller@beyondbin.in</span>
-                <span className="text-amber-400">password123</span>
+                <span className="text-amber-600 dark:text-amber-400 font-bold">password123</span>
               </div>
-              <div className="flex justify-between items-center text-slate-300">
+              <div className="flex justify-between items-center text-slate-800 dark:text-slate-300">
                 <span>tech@beyondbin.in</span>
-                <span className="text-indigo-400">password123</span>
+                <span className="text-indigo-600 dark:text-indigo-400 font-bold">password123</span>
               </div>
             </div>
 
