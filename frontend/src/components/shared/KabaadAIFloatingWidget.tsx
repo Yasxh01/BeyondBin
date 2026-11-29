@@ -14,6 +14,7 @@ import {
   CheckCheck
 } from 'lucide-react';
 import { SymbioMeshAPI } from '../../services/api';
+import { useTheme } from '../../context/ThemeContext';
 
 interface Message {
   id: string;
@@ -36,6 +37,9 @@ const QUICK_PROMPTS = [
 ];
 
 export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ onOpenFullVoice }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [isOpen, setIsOpen] = useState(false);
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -247,28 +251,48 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
       {/* ============================================================ */}
       {isOpen && (
         <div 
-          className="fixed bottom-24 right-4 sm:right-6 z-50 w-[380px] sm:w-[420px] max-w-[calc(100vw-32px)] max-h-[580px] bg-slate-900/95 border border-slate-800 rounded-3xl shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden animate-fadeIn"
-          style={{ boxShadow: '0 25px 60px -15px rgba(15, 23, 42, 0.9), 0 0 40px rgba(99, 102, 241, 0.2)' }}
+          className={`fixed bottom-24 right-4 sm:right-6 z-50 w-[380px] sm:w-[420px] max-w-[calc(100vw-32px)] max-h-[580px] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fadeIn border ${
+            isLight 
+              ? 'bg-white border-slate-200' 
+              : 'bg-slate-900/95 border-slate-800 backdrop-blur-2xl'
+          }`}
+          style={{ 
+            boxShadow: isLight 
+              ? '0 20px 50px -10px rgba(0, 0, 0, 0.15), 0 0 30px rgba(99, 102, 241, 0.1)' 
+              : '0 25px 60px -15px rgba(15, 23, 42, 0.9), 0 0 40px rgba(99, 102, 241, 0.2)' 
+          }}
         >
           {/* Card Top Header */}
-          <div className="p-4 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950/80 border-b border-slate-800 flex items-center justify-between">
+          <div className={`p-4 border-b flex items-center justify-between ${
+            isLight 
+              ? 'bg-white border-slate-200' 
+              : 'bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950/80 border-slate-800'
+          }`}>
             <div className="flex items-center gap-3">
               {/* Mini Robot Avatar */}
               <div className="relative w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-teal-400 p-[1.5px] shadow-md shadow-indigo-500/20">
-                <div className="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-indigo-400" />
+                <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
+                  isLight ? 'bg-slate-100' : 'bg-slate-950'
+                }`}>
+                  <Bot className={`w-5 h-5 ${isLight ? 'text-indigo-600' : 'text-indigo-400'}`} />
                 </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 rounded-full border-2 border-slate-950 animate-pulse" />
+                <span className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 rounded-full border-2 animate-pulse ${
+                  isLight ? 'border-white' : 'border-slate-950'
+                }`} />
               </div>
 
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-sm font-black text-white tracking-tight">Kabaad AI (कबाड़ AI)</h3>
-                  <span className="text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 font-mono font-bold rounded">
+                  <h3 className={`text-sm font-black tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                    Kabaad AI (कबाड़ AI)
+                  </h3>
+                  <span className="text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono font-bold rounded">
                     LIVE
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-400">Indore-Pithampur Vernacular Assistant</p>
+                <p className={`text-[10px] ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                  Indore-Pithampur Vernacular Assistant
+                </p>
               </div>
             </div>
 
@@ -284,7 +308,9 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                   }
                 }}
                 className={`p-1.5 rounded-lg transition ${
-                  isMuted ? 'text-slate-500 hover:text-slate-400' : 'text-emerald-400 hover:text-emerald-300 bg-emerald-500/10'
+                  isMuted 
+                    ? isLight ? 'text-slate-400 hover:text-slate-600' : 'text-slate-500 hover:text-slate-400' 
+                    : isLight ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100' : 'text-emerald-400 hover:text-emerald-300 bg-emerald-500/10'
                 }`}
                 title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
               >
@@ -298,7 +324,11 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                     onOpenFullVoice();
                     setIsOpen(false);
                   }}
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+                  className={`p-1.5 rounded-lg transition ${
+                    isLight 
+                      ? 'text-slate-500 hover:text-slate-900 hover:bg-slate-100' 
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  }`}
                   title="Open Full Voice Desk"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -313,7 +343,11 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                     window.speechSynthesis.cancel();
                   }
                 }}
-                className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-800 transition ml-1"
+                className={`p-1.5 rounded-lg transition ml-1 ${
+                  isLight 
+                    ? 'text-slate-500 hover:text-rose-600 hover:bg-rose-50' 
+                    : 'text-slate-400 hover:text-rose-400 hover:bg-slate-800'
+                }`}
                 title="Close Chat"
               >
                 <X className="w-4 h-4" />
@@ -322,13 +356,19 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
           </div>
 
           {/* Quick Prompts Carousel Bar */}
-          <div className="px-3 py-2 bg-slate-950/60 border-b border-slate-800/80 overflow-x-auto no-scrollbar flex gap-1.5">
+          <div className={`px-3 py-2 border-b overflow-x-auto no-scrollbar flex gap-1.5 ${
+            isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800/80'
+          }`}>
             {QUICK_PROMPTS.map((prompt, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSendMessage(prompt)}
                 disabled={loading}
-                className="whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-800 hover:bg-indigo-950/60 border border-slate-700/80 hover:border-indigo-500/40 text-[11px] text-slate-300 hover:text-white transition flex-shrink-0"
+                className={`whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium transition flex-shrink-0 ${
+                  isLight 
+                    ? 'bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-900 shadow-sm' 
+                    : 'bg-slate-800 hover:bg-indigo-950/60 border border-slate-700/80 hover:border-indigo-500/40 text-slate-300 hover:text-white'
+                }`}
               >
                 {prompt}
               </button>
@@ -336,7 +376,9 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
           </div>
 
           {/* Chat Messages Body */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs">
+          <div className={`flex-1 overflow-y-auto p-4 space-y-3.5 text-xs ${
+            isLight ? 'bg-slate-50/50' : ''
+          }`}>
             {messages.map((msg) => {
               const isUser = msg.sender === 'user';
               return (
@@ -345,36 +387,54 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                   className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} animate-fadeIn`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl p-3 shadow-md ${
+                    className={`max-w-[85%] rounded-2xl p-3.5 shadow-sm ${
                       isUser
-                        ? 'bg-gradient-to-tr from-emerald-600 to-teal-600 text-white rounded-br-none'
-                        : 'bg-slate-800/90 border border-slate-700/80 text-slate-200 rounded-bl-none'
+                        ? 'bg-gradient-to-tr from-emerald-600 to-teal-600 text-white rounded-br-none shadow-emerald-950/20'
+                        : isLight
+                        ? 'kabaad-bot-bubble bg-white border border-slate-200 text-slate-900 rounded-bl-none shadow-sm'
+                        : 'bg-slate-800/90 border border-slate-700/80 text-slate-100 rounded-bl-none'
                     }`}
                   >
-                    <div className="whitespace-pre-line leading-relaxed text-xs">
+                    <div className={`whitespace-pre-line leading-relaxed text-xs ${
+                      isUser 
+                        ? 'text-white' 
+                        : isLight 
+                        ? 'text-slate-900 font-medium' 
+                        : 'text-slate-100'
+                    }`}>
                       {msg.text}
                     </div>
 
                     {/* Bot Voice Replay Button */}
                     {!isUser && msg.hindiSpeech && (
-                      <div className="mt-2 pt-2 border-t border-slate-700/60 flex items-center justify-between">
-                        <span className="text-[10px] text-indigo-400 font-mono font-medium flex items-center gap-1">
+                      <div className={`mt-2.5 pt-2 border-t flex items-center justify-between ${
+                        isLight ? 'border-slate-200' : 'border-slate-700/60'
+                      }`}>
+                        <span className={`text-[10px] font-mono font-medium flex items-center gap-1 ${
+                          isLight ? 'text-indigo-600' : 'text-indigo-400'
+                        }`}>
                           <Sparkles className="w-3 h-3" />
                           {msg.intent || 'CORRIDOR_INSIGHT'}
                         </span>
                         <button
                           onClick={() => speakHindi(msg.hindiSpeech!)}
-                          className="flex items-center gap-1 text-[10px] text-slate-300 hover:text-emerald-400 bg-slate-900/60 px-2 py-0.5 rounded-md transition"
+                          className={`flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md transition ${
+                            isLight 
+                              ? 'text-slate-700 hover:text-emerald-700 bg-slate-100 border border-slate-200 hover:bg-emerald-50' 
+                              : 'text-slate-300 hover:text-emerald-400 bg-slate-900/60'
+                          }`}
                           title="Listen in Hindi"
                         >
-                          <Volume2 className="w-3 h-3 text-emerald-400" />
-                          <span>सुनें</span>
+                          <Volume2 className="w-3 h-3 text-emerald-500" />
+                          <span className="font-semibold">सुनें</span>
                         </button>
                       </div>
                     )}
                   </div>
 
-                  <span className="text-[9px] text-slate-400 mt-1 px-1 font-mono">
+                  <span className={`text-[9px] mt-1 px-1 font-mono ${
+                    isLight ? 'text-slate-400' : 'text-slate-500'
+                  }`}>
                     {msg.timestamp}
                   </span>
                 </div>
@@ -383,8 +443,12 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
 
             {/* Typing Loader Indicator */}
             {loading && (
-              <div className="flex items-center gap-2 text-slate-400 text-xs bg-slate-800/60 border border-slate-700/60 w-fit p-3 rounded-2xl rounded-bl-none animate-pulse">
-                <Bot className="w-4 h-4 text-indigo-400" />
+              <div className={`flex items-center gap-2 text-xs w-fit p-3 rounded-2xl rounded-bl-none animate-pulse ${
+                isLight 
+                  ? 'bg-white border border-slate-200 text-slate-600' 
+                  : 'bg-slate-800/60 border border-slate-700/60 text-slate-400'
+              }`}>
+                <Bot className={`w-4 h-4 ${isLight ? 'text-indigo-600' : 'text-indigo-400'}`} />
                 <span>Kabaad AI सोच रहा है...</span>
               </div>
             )}
@@ -393,7 +457,9 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
           </div>
 
           {/* Chat Input Bar */}
-          <div className="p-3 bg-slate-950 border-t border-slate-800">
+          <div className={`p-3 border-t ${
+            isLight ? 'bg-white border-slate-200' : 'bg-slate-950 border-slate-800'
+          }`}>
             <div className="flex items-center gap-2">
               {/* Mic Button */}
               <button
@@ -402,6 +468,8 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                 className={`p-2 rounded-xl transition ${
                   isListening
                     ? 'bg-rose-500 text-white animate-pulse shadow-md shadow-rose-500/50'
+                    : isLight
+                    ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
                     : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
                 }`}
                 title={isListening ? 'Listening... Speak now' : 'Voice Input (बोलकर पूछें)'}
@@ -416,7 +484,11 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Type in Hindi, English, or बोलकर पूछें..."
-                className="flex-1 bg-slate-900 border border-slate-800 focus:border-indigo-500 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+                className={`flex-1 rounded-xl px-3.5 py-2 text-xs transition border focus:outline-none ${
+                  isLight 
+                    ? 'bg-slate-100 border-slate-300 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-500' 
+                    : 'bg-slate-900 border-slate-800 text-white placeholder-slate-500 focus:border-indigo-500'
+                }`}
               />
 
               {/* Send button */}
@@ -435,7 +507,7 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
             <div className="mt-2 text-[10px] text-slate-400 text-center flex items-center justify-center gap-1.5">
               <span>Powered by Kabaad-AI Vernacular Voice Engine</span>
               <span>•</span>
-              <span className="text-emerald-400 font-medium">Indore-Pithampur</span>
+              <span className="text-emerald-600 font-medium">Indore-Pithampur</span>
             </div>
           </div>
 
