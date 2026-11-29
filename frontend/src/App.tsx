@@ -100,6 +100,7 @@ export const App: React.FC = () => {
         <Header
           activeView={activeView}
           currentUser={currentUser}
+          onNavigate={(view) => setActiveView(view)}
           onOpenESG={() => setIsESGOpen(true)}
           onToggleMobileSidebar={() => setMobileSidebarOpen(!mobileSidebarOpen)}
           onSwitchRole={handleSwitchRole}

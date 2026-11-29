@@ -230,24 +230,34 @@ export default function AuctionRoom({
         </div>
 
         <div
-          className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 border transition ${
+          className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 border transition shadow-xs ${
             secondsLeft === 0
-              ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+              ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
               : isClosingSoon
-                ? 'bg-slate-900 dark:bg-slate-800 text-emerald-400 border-emerald-500/60'
-                : 'bg-slate-900 dark:bg-slate-800 text-white border-slate-800 dark:border-slate-700'
+                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-300 dark:border-rose-800'
+                : 'bg-emerald-50 dark:bg-slate-800 border-emerald-300 dark:border-slate-700'
           }`}
         >
           <Clock
-            className={`h-4 w-4 ${
-              isClosingSoon ? 'text-emerald-600 dark:text-emerald-400' : 'text-emerald-400'
+            className={`h-5 w-5 flex-shrink-0 ${
+              secondsLeft === 0
+                ? 'text-slate-500'
+                : isClosingSoon
+                  ? 'text-rose-600 dark:text-rose-400 animate-pulse'
+                  : 'text-emerald-600 dark:text-emerald-400'
             }`}
           />
           <div>
-            <p className="text-[10px] font-medium uppercase tracking-wider opacity-75">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t('auction.timeLeft', 'Auction Ends In')}
             </p>
-            <p className="font-mono text-xl font-bold leading-none">
+            <p className={`font-mono text-xl font-black leading-none mt-0.5 ${
+              secondsLeft === 0
+                ? 'text-slate-500'
+                : isClosingSoon
+                  ? 'text-rose-600 dark:text-rose-400'
+                  : 'text-slate-900 dark:text-emerald-400'
+            }`}>
               {secondsLeft === 0 ? 'CLOSED' : formatTime(secondsLeft)}
             </p>
           </div>

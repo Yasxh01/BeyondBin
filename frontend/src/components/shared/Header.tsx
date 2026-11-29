@@ -10,7 +10,17 @@ import {
   Sun,
   Moon,
   X,
-  LogOut
+  LogOut,
+  Flame,
+  ShoppingBag,
+  Factory,
+  Wrench,
+  Scale,
+  Cpu,
+  MapPin,
+  Mic,
+  LayoutDashboard,
+  ArrowRight
 } from 'lucide-react';
 import { UserProfile, UserRole } from '../auth/LoginPage';
 import { NAV_ITEMS, ROLE_LABELS } from './Sidebar';
@@ -20,6 +30,7 @@ import { useTheme } from '../../context/ThemeContext';
 interface HeaderProps {
   activeView: string;
   currentUser: UserProfile;
+  onNavigate?: (view: string) => void;
   onOpenESG: () => void;
   onToggleMobileSidebar: () => void;
   onSwitchRole?: (role: UserRole) => void;
@@ -29,6 +40,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeView,
   currentUser,
+  onNavigate,
   onOpenESG,
   onToggleMobileSidebar,
   onSwitchRole,
@@ -37,16 +49,20 @@ export const Header: React.FC<HeaderProps> = ({
   const { language, toggleLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
 
   const notificationRef = useRef<HTMLDivElement>(null);
   const roleMenuRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
 
-  // Automatically close notification and role menu whenever user changes view/navigates
+  // Automatically close notification, role menu & search whenever user changes view/navigates
   useEffect(() => {
     setShowNotifications(false);
     setShowRoleMenu(false);
+    setSearchFocused(false);
   }, [activeView]);
 
   // Click-outside and Escape key listener to dismiss dropdowns and prevent overlapping
@@ -59,12 +75,24 @@ export const Header: React.FC<HeaderProps> = ({
       if (roleMenuRef.current && !roleMenuRef.current.contains(target)) {
         setShowRoleMenu(false);
       }
+      if (searchContainerRef.current && !searchContainerRef.current.contains(target)) {
+        setSearchFocused(false);
+      }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setShowNotifications(false);
         setShowRoleMenu(false);
+        setSearchFocused(false);
+      } else if (
+        event.key === '/' && 
+        document.activeElement?.tagName !== 'INPUT' && 
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+        setSearchFocused(true);
       }
     };
 
@@ -78,6 +106,125 @@ export const Header: React.FC<HeaderProps> = ({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  // Search catalog of BeyondBin platform modules
+  const searchItems = [
+    {
+      id: 'auction',
+      title: 'Live Scrap Auctions',
+      desc: 'Real-time spot auctions for aluminum swarf, copper, and textile offcuts',
+      category: 'Trading',
+      icon: Flame,
+      keywords: ['auction', 'live', 'scrap', 'auctions', 'bids', 'bidding', 'spot', 'नीलामी', 'aluminum', 'copper'],
+      action: () => onNavigate?.('auction'),
+    },
+    {
+      id: 'catalog',
+      title: 'Buy Recycled Materials',
+      desc: 'Order verified circular secondary raw materials directly from factories',
+      category: 'Procurement',
+      icon: ShoppingBag,
+      keywords: ['buy', 'purchase', 'recycled', 'materials', 'order', 'procure', 'खरीदें', 'कच्चा माल'],
+      action: () => onNavigate?.('catalog'),
+    },
+    {
+      id: 'seller',
+      title: 'Sell Factory Waste / Scrap',
+      desc: 'List factory byproducts and industrial scrap with digital passport',
+      category: 'Selling',
+      icon: Factory,
+      keywords: ['sell', 'factory', 'scrap', 'waste', 'list', 'lot', 'बेचें', 'कबाड़'],
+      action: () => onNavigate?.('seller'),
+    },
+    {
+      id: 'pcb',
+      title: 'Circuit Board Scanner',
+      desc: 'AI visual chip detection and repair bounty matching before melting',
+      category: 'AI Diagnostics',
+      icon: Cpu,
+      keywords: ['circuit', 'board', 'scanner', 'pcb', 'chips', 'ic', 'salvage', 'सर्किट', 'चिप'],
+      action: () => onNavigate?.('pcb'),
+    },
+    {
+      id: 'factorymesh',
+      title: 'Rent Machines by Hour',
+      desc: 'Book idle induction furnaces, hydraulic presses, and shredders',
+      category: 'Machinery',
+      icon: Wrench,
+      keywords: ['rent', 'machines', 'furnace', 'factorymesh', 'shredder', 'slots', 'मशीन', 'किराया'],
+      action: () => onNavigate?.('factorymesh'),
+    },
+    {
+      id: 'escrow',
+      title: 'Safe Pay Weight Scale',
+      desc: 'Electronic weighbridge verification and automated escrow settlement',
+      category: 'Finance',
+      icon: Scale,
+      keywords: ['safe', 'pay', 'weight', 'scale', 'escrow', 'weighbridge', 'payment', 'कांटा'],
+      action: () => onNavigate?.('escrow'),
+    },
+    {
+      id: 'gis',
+      title: 'Truck Route Calculator',
+      desc: 'Pithampur-Sanwer industrial corridor freight routes and logistics',
+      category: 'Logistics',
+      icon: MapPin,
+      keywords: ['truck', 'route', 'calculator', 'gis', 'corridor', 'logistics', 'map', 'ट्रक', 'रूट'],
+      action: () => onNavigate?.('gis'),
+    },
+    {
+      id: 'voice',
+      title: 'Kabaad AI Voice Assistant',
+      desc: 'Bilingual Hindi/English spoken voice broker for scrap spot rates',
+      category: 'Voice AI',
+      icon: Mic,
+      keywords: ['kabaad', 'ai', 'voice', 'assistant', 'speech', 'hindi', 'बोलकर', 'आवाज'],
+      action: () => onNavigate?.('voice'),
+    },
+    {
+      id: 'dashboard',
+      title: 'Overview Dashboard',
+      desc: 'Complete industrial corridor metrics, carbon savings, and active lots',
+      category: 'Analytics',
+      icon: LayoutDashboard,
+      keywords: ['overview', 'dashboard', 'home', 'analytics', 'stats', 'डैशबोर्ड'],
+      action: () => onNavigate?.('dashboard'),
+    },
+    {
+      id: 'esg',
+      title: 'Clean Environment Report (ESG)',
+      desc: 'Live CPCB diversion certificate, Scope 3 CO2 ledger, and audit hashes',
+      category: 'Compliance',
+      icon: Leaf,
+      keywords: ['clean', 'environment', 'report', 'esg', 'carbon', 'co2', 'cpcb', 'ledger', 'ईएसजी'],
+      action: () => onOpenESG(),
+    },
+  ];
+
+  const queryClean = searchQuery.trim().toLowerCase();
+  const searchResults = queryClean
+    ? searchItems.filter(item => 
+        item.title.toLowerCase().includes(queryClean) ||
+        item.category.toLowerCase().includes(queryClean) ||
+        item.keywords.some(k => k.toLowerCase().includes(queryClean) || queryClean.includes(k))
+      )
+    : [];
+
+  const handleSelectSearchResult = (item: typeof searchItems[0]) => {
+    item.action();
+    setSearchQuery('');
+    setSearchFocused(false);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      if (searchResults.length > 0) {
+        handleSelectSearchResult(searchResults[0]);
+      }
+    } else if (e.key === 'Escape') {
+      setSearchFocused(false);
+    }
+  };
 
   // Find human-readable title for active view with multilingual support
   const currentItem = NAV_ITEMS.find((item) => item.id === activeView);
@@ -192,21 +339,98 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Center: Search Bar with Keyboard Hint (Linear/Vercel Style) */}
-        <div className="hidden md:flex items-center flex-1 max-w-md mx-4">
+        {/* Center: Search Bar with Keyboard Hint & Interactive Dropdown */}
+        <div className="hidden md:flex items-center flex-1 max-w-md mx-4 relative" ref={searchContainerRef}>
           <div className="relative w-full group">
             <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" />
             <input
+              ref={searchInputRef}
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSearchFocused(true);
+              }}
+              onKeyDown={handleSearchKeyDown}
               placeholder={t('header.search', 'Search byproducts, plants, scrap, or machine slots...')}
               className="w-full bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/90 focus:border-emerald-500 dark:focus:border-emerald-500/80 rounded-xl pl-9 pr-14 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition shadow-inner dark:shadow-none"
             />
-            <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-xs">
-              /
-            </kbd>
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  searchInputRef.current?.focus();
+                }}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+                title="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-xs">
+                /
+              </kbd>
+            )}
           </div>
+
+          {/* Autocomplete Search Dropdown */}
+          {searchFocused && queryClean && (
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden z-50 animate-fadeIn">
+              <div className="p-2 border-b border-slate-100 dark:border-slate-800 text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+                <span>Matching Modules & Features</span>
+                <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">Press Enter ↵ to open</span>
+              </div>
+              <div className="max-h-72 overflow-y-auto p-1.5 space-y-1">
+                {searchResults.length > 0 ? (
+                  searchResults.map((item, idx) => {
+                    const IconComponent = item.icon;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectSearchResult(item)}
+                        className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition group ${
+                          idx === 0 
+                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80' 
+                            : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                            idx === 0 
+                              ? 'bg-emerald-500 text-slate-950 font-bold' 
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          }`}>
+                            <IconComponent className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                            {item.category}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition" />
+                        </div>
+                      </button>
+                    );
+                  })
+                ) : (
+                  <div className="py-6 text-center text-xs text-slate-400">
+                    No matching modules found for <strong className="text-slate-700 dark:text-slate-300">"{searchQuery}"</strong>. Try searching "auction", "scrap", "machines", or "route".
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right: Quick Metrics, Language Switcher, Theme Switcher, Notifications & User Chip */}

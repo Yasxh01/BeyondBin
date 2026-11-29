@@ -125,17 +125,7 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
           <p className="text-xs text-slate-500 dark:text-slate-400">Sell working microchips directly to Indore electronics repair shops for up to 13x more cash than melting.</p>
         </div>
 
-        <div className="flex items-center gap-3">
-          {onClose && (
-            <button 
-              onClick={onClose} 
-              aria-label="Close"
-              className="text-slate-400 hover:text-slate-900 dark:hover:text-white text-xl font-bold p-1 transition"
-            >
-              ✕
-            </button>
-          )}
-        </div>
+        {/* Header Title & Subtitle */}
       </div>
 
       {loading ? (
