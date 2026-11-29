@@ -292,15 +292,10 @@ export const CorridorMap: React.FC = () => {
                     Google Maps Active • {selectedPlant ? selectedPlant.name : 'Indore-Pithampur Corridor'}
                   </div>
 
-                  <div className="absolute bottom-3 right-3 bg-slate-950/90 backdrop-blur-md border border-slate-800 p-2 rounded-xl z-10 flex items-center gap-2 text-xs">
-                    <input
-                      type="text"
-                      placeholder="Optional Google Maps API Key..."
-                      value={apiKey}
-                      onChange={(e) => setApiKey(e.target.value)}
-                      className="bg-slate-900 border border-slate-700 text-white px-2.5 py-1 rounded-lg text-[11px] w-48 focus:outline-none focus:border-teal-500"
-                    />
-                    <span className="text-[10px] text-slate-400">(for custom JS layer)</span>
+                  <div className="absolute bottom-3 right-3 bg-slate-950/90 backdrop-blur-md border border-emerald-500/40 px-3 py-1.5 rounded-xl z-10 flex items-center gap-2 text-xs shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[11px] font-medium text-slate-200">Google Maps Live Gateway</span>
+                    <span className="text-[10px] font-mono text-emerald-400 font-semibold">• Connected (NH-47 Corridor)</span>
                   </div>
                 </div>
               )}

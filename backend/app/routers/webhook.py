@@ -64,7 +64,7 @@ async def incoming_whatsapp_message(request: WhatsAppWebhookRequest):
 
     # Scenario 3: Default Greeting & Factory Help
     reply = (
-        "नमस्ते! BeyondBin (बियॉन्ड-बिन) Kabaad-AI बॉट में आपका स्वागत है।\n\n"
+        "नमस्ते! BeyondBin Kabaad-AI बॉट में आपका स्वागत है।\n\n"
         "आप यहां कर सकते हैं:\n"
         "1. 📸 पुरानी इन्वर्टर या इलेक्ट्रॉनिक प्लेट की फोटो भेजें (IC की सही कीमत जानने हेतु)\n"
         "2. 💰 'भाव' लिखकर पीथमपुर का लाइव स्क्रैप रेट जानें\n"

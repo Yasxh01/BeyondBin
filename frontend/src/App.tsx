@@ -220,7 +220,7 @@ export const App: React.FC = () => {
         <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/80 py-4 text-center text-xs text-slate-500">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div>
-              <strong>BeyondBin (बियॉन्ड-बिन)</strong> • Indore-Pithampur Industrial Circular Economy
+              <strong>BeyondBin</strong> • Indore-Pithampur Industrial Circular Economy
             </div>
             <div className="flex items-center gap-4 text-slate-400">
               <span>Current Role: <strong className={ROLE_LABELS[currentUser.role]?.color}>{ROLE_LABELS[currentUser.role]?.title}</strong></span>

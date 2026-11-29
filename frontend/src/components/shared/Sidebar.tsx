@@ -181,7 +181,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   BeyondBin
                 </h1>
                 <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-tight truncate">
-                  बियॉन्ड-बिन • Circular Indore
+                  Circular Economy • Indore
                 </p>
               </div>
             </div>

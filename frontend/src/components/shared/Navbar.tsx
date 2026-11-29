@@ -18,7 +18,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, onOpe
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-xl font-black text-white tracking-tight">BeyondBin</h1>
-              <span className="text-sm font-semibold text-emerald-400 font-mono">बियॉन्ड-बिन</span>
             </div>
             <p className="text-[11px] text-slate-400">Indore-Pithampur Industrial Circular Economy & E-Waste Salvage</p>
           </div>

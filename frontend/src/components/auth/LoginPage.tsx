@@ -311,9 +311,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">BeyondBin</h1>
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200 font-mono bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
-                    बियॉन्ड-बिन
-                  </span>
                 </div>
                 <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
                   Industrial Circular Economy • Indore-Pithampur
@@ -989,7 +986,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
             <p className="text-xs text-slate-300 leading-relaxed">
               {language === 'hi'
-                ? 'बियॉन्ड-बिन हैकाथॉन डेमो में, सभी डिफ़ॉल्ट खातों का पासवर्ड "password123" पर रीसेट किया जा सकता है। आप तुरंत लॉगिन करने के लिए निम्नलिखित डेमो खातों का उपयोग कर सकते हैं:'
+                ? 'BeyondBin हैकाथॉन डेमो में, सभी डिफ़ॉल्ट खातों का पासवर्ड "password123" पर रीसेट किया जा सकता है। आप तुरंत लॉगिन करने के लिए निम्नलिखित डेमो खातों का उपयोग कर सकते हैं:'
                 : 'In the BeyondBin Hackathon sandbox, all pre-seeded factory accounts use the standard password "password123". You can immediately log in with any of these:'}
             </p>
 

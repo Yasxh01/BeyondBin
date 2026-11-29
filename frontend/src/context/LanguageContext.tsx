@@ -133,7 +133,7 @@ export const DICTIONARY: Translations = {
   'auth.role': { en: 'Choose Your Industry Role', hi: 'अपनी औद्योगिक भूमिका चुनें' },
   'auth.rememberMe': { en: 'Remember my credentials', hi: 'मुझे याद रखें' },
   'auth.forgotPassword': { en: 'Forgot password?', hi: 'पासवर्ड भूल गए?' },
-  'auth.termsAgree': { en: 'I agree to the BeyondBin Platform Terms & CPCB Environmental Guidelines.', hi: 'मैं बियॉन्ड-बिन नियमों और सीपीसीबी पर्यावरण दिशानिर्देशों से सहमत हूं।' },
+  'auth.termsAgree': { en: 'I agree to the BeyondBin Platform Terms & CPCB Environmental Guidelines.', hi: 'मैं BeyondBin नियमों और सीपीसीबी पर्यावरण दिशानिर्देशों से सहमत हूं।' },
   'auth.signInBtn': { en: 'Sign In to Workspace', hi: 'वर्कस्पेस में साइन इन करें' },
   'auth.createAccountBtn': { en: 'Register Factory Account', hi: 'फैक्ट्री खाता रजिस्टर करें' },
   'auth.evaluatorDemoTitle': { en: '⚡ Evaluator Quick Access (1-Click Demo Profiles)', hi: '⚡ मूल्यांकनकर्ता त्वरित पहुंच (1-क्लिक डेमो प्रोफाइल)' },
