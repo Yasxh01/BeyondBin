@@ -102,8 +102,8 @@ export const App: React.FC = () => {
         onSwitchRole={handleSwitchRole}
       />
 
-      {/* Main Right Area - Padded for collapsed icon rail (20), pops out smoothly when hovered */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-20 transition-all duration-300">
+      {/* Main Right Area - Restored to lg:pl-64 so dashboard content has its full design length and is never obscured */}
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
         
         {/* Top Header */}
         <Header
