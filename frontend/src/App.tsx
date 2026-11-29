@@ -12,6 +12,7 @@ import FactoryMeshSlots from './components/buyer/FactoryMeshSlots';
 import ESGLedgerModal from './components/shared/ESGLedgerModal';
 import PCBScanner from './components/shared/PCBScanner';
 import CorridorMap from './components/shared/CorridorMap';
+import KabaadAIFloatingWidget from './components/shared/KabaadAIFloatingWidget';
 import { ShieldAlert, ArrowRight, Lock } from 'lucide-react';
 
 const ROLE_DEFAULT_VIEWS: Record<UserRole, string> = {
@@ -233,6 +234,9 @@ export const App: React.FC = () => {
       {isESGOpen && (
         <ESGLedgerModal isOpen={isESGOpen} onClose={() => setIsESGOpen(false)} />
       )}
+
+      {/* Floating Kabaad-AI Vernacular Voice & Chat Assistant Button */}
+      <KabaadAIFloatingWidget onOpenFullVoice={() => setActiveView('voice')} />
 
     </div>
   );
