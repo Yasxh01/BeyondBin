@@ -220,42 +220,62 @@ export const SymbioMeshAPI = {
       }
       if (res && res.ok) {
         const data = await res.json();
+        const isDamagedStatus = data.healthStatus === 'DAMAGED' || (data.viabilityScore !== undefined && data.viabilityScore < 50);
         return {
           ...data,
-          viability_probability: data.viability_probability ?? ((data.viabilityScore ?? 94) / 100),
-          viabilityScore: data.viabilityScore ?? 94,
+          viability_probability: data.viability_probability ?? ((data.viabilityScore ?? (isDamagedStatus ? 14 : 94)) / 100),
+          viabilityScore: data.viabilityScore ?? (isDamagedStatus ? 14 : 94),
           confidence_pct: data.confidence_pct ?? Math.round((data.modelConfidence ?? 0.96) * 100),
-          defect_risk_category: data.defect_risk_category ?? (data.healthStatus === 'DAMAGED' ? 'COMPROMISED' : data.healthStatus === 'SLIGHT_BURNING' ? 'MINOR_BLEMISH' : 'PRISTINE'),
-          thermal_scorch_detected: data.thermal_scorch_detected ?? (data.healthStatus === 'SLIGHT_BURNING' || data.healthStatus === 'DAMAGED'),
-          recommended_destination: data.recommended_destination ?? 'Silver Sanctorum Drone & Embedded Repair Hub, Indore',
-          defect_observations: data.defect_observations ?? data.defectObservations ?? ['Clean component packaging verified'],
-          defectObservations: data.defectObservations ?? data.defect_observations ?? ['Clean component packaging verified']
+          defect_risk_category: data.defect_risk_category ?? (isDamagedStatus ? 'COMPROMISED' : data.healthStatus === 'SLIGHT_BURNING' ? 'MINOR_BLEMISH' : 'PRISTINE'),
+          thermal_scorch_detected: data.thermal_scorch_detected ?? (isDamagedStatus || data.healthStatus === 'SLIGHT_BURNING'),
+          recommended_destination: data.recommended_destination ?? (isDamagedStatus ? 'Pithampur Metal Recovery Smelting Line (Non-functional scrap)' : 'Silver Sanctorum Drone & Embedded Repair Hub, Indore'),
+          defect_observations: data.defect_observations ?? data.defectObservations ?? (isDamagedStatus ? ['Severe crater blowout & pin charring detected'] : ['Clean component packaging verified']),
+          defectObservations: data.defectObservations ?? data.defect_observations ?? (isDamagedStatus ? ['Severe crater blowout & pin charring detected'] : ['Clean component packaging verified'])
         };
       }
     } catch (e) {
       console.warn('Backend offline, using local ML defect inference fallback');
     }
 
+    // Dynamic local fallback based on specific chip features if backend is offline
+    const isBad = file && typeof file === 'object' && (file.thermal_scorch_score > 0.3 || file.healthStatus === 'DAMAGED' || (file.viabilityScore && file.viabilityScore < 50));
+    const isBurned = file && typeof file === 'object' && (file.thermal_scorch_score > 0.15 && file.thermal_scorch_score <= 0.3 || file.healthStatus === 'SLIGHT_BURNING');
+    const partName = (file && file.part_number) || 'Electronic Component';
+
+    const status = isBad ? 'DAMAGED' : isBurned ? 'SLIGHT_BURNING' : 'HEALTHY';
+    const viability = isBad ? (file?.viabilityScore ?? 14) : isBurned ? (file?.viabilityScore ?? 68) : (file?.viabilityScore ?? 96);
+    const scorchDetected = isBad || isBurned;
+
+    const observations = [];
+    if (isBad) {
+      observations.push('Severe crater blowout on silicon die & charred pin headers');
+      observations.push('Thermal scorch (78%) detected on epoxy substrate');
+      observations.push('Permanent silicon junction rupture — 0% repair viability');
+    } else if (isBurned) {
+      observations.push('Minor thermal scorch (28%) detected on epoxy substrate');
+    } else {
+      observations.push('Zero thermal burns or physical fractures detected (100% Intact)');
+    }
+    if (file && file.pin_corrosion_score > 0.2) {
+      observations.push('Pin oxidation / lead corrosion detected on solder contact points');
+    }
+
     return {
-      healthStatus: 'HEALTHY',
-      viabilityScore: 94,
-      viability_probability: 0.94,
-      confidence_pct: 98,
-      defect_risk_category: 'PRISTINE',
-      thermal_scorch_detected: false,
-      recommended_destination: 'Silver Sanctorum Drone & Embedded Repair Hub, Indore',
+      healthStatus: status,
+      viabilityScore: viability,
+      viability_probability: viability / 100,
+      confidence_pct: isBad ? 92 : isBurned ? 86 : 98,
+      defect_risk_category: isBad ? 'COMPROMISED' : isBurned ? 'MINOR_BLEMISH' : 'PRISTINE',
+      thermal_scorch_detected: scorchDetected,
+      recommended_destination: isBad 
+        ? 'Pithampur Metal Recovery Smelting Line (Non-functional scrap)'
+        : partName.includes('328') || partName.includes('STM')
+        ? 'Silver Sanctorum Drone & Embedded Repair Hub, Indore'
+        : 'Malwa Industrial Automation & EV Repair Works, Pithampur',
       model_name: 'RandomForest-v2026.3',
-      defectObservations: [
-        'Clean pins and intact IC packaging',
-        'No thermal burn or scorch marks',
-        'Verified reusable for repair workshop'
-      ],
-      defect_observations: [
-        'Clean pins and intact IC packaging',
-        'No thermal burn or scorch marks',
-        'Verified reusable for repair workshop'
-      ],
-      modelConfidence: 0.98
+      defectObservations: observations,
+      defect_observations: observations,
+      modelConfidence: isBad ? 0.92 : isBurned ? 0.86 : 0.98
     };
   },
 

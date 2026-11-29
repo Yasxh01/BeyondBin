@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { SymbioMeshAPI } from '../../services/api';
 import { PCBScanResponse, DetectedChip, ChipDefectInferenceResponse } from '../../types';
-import { Upload, Sparkles, AlertTriangle, CheckCircle2, Cpu, ArrowRight } from 'lucide-react';
+import { Upload, UploadCloud, Sparkles, AlertTriangle, Cpu, ArrowRight, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface PCBScannerProps {
@@ -16,45 +16,65 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
   const [uploadedImagePreview, setUploadedImagePreview] = useState<string | null>(null);
   const [defectInference, setDefectInference] = useState<ChipDefectInferenceResponse | null>(null);
   const [defectLoading, setDefectLoading] = useState<boolean>(false);
-  const [imageName, setImageName] = useState<string>('sample-pcb-telecom-01.jpg');
+  const [imageName, setImageName] = useState<string>('');
+  const [isDragging, setIsDragging] = useState<boolean>(false);
 
-  useEffect(() => {
-    loadDefaultScan();
-  }, []);
-
-  const loadDefaultScan = async () => {
+  const processFile = async (file: File) => {
+    if (!file) return;
+    setImageName(file.name);
+    
+    // Create local preview URL so the user immediately sees their photo
+    const objectUrl = URL.createObjectURL(file);
+    setUploadedImagePreview(objectUrl);
+    
     setLoading(true);
-    const res = await SymbioMeshAPI.scanCircuitBoard();
-    setScanResult(res);
-    if (res.chips && res.chips.length > 0) {
-      setSelectedChip(res.chips[0]);
+    try {
+      const res = await SymbioMeshAPI.scanCircuitBoard(file);
+      setScanResult(res);
+      if (res.chips && res.chips.length > 0) {
+        setSelectedChip(res.chips[0]);
+      }
+      setDefectInference(null);
+    } catch (err) {
+      console.error("Scan error:", err);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      setImageName(file.name);
-      
-      // Create local preview URL so the user immediately sees their photo
-      const objectUrl = URL.createObjectURL(file);
-      setUploadedImagePreview(objectUrl);
-      
-      setLoading(true);
-      try {
-        const res = await SymbioMeshAPI.scanCircuitBoard(file);
-        setScanResult(res);
-        if (res.chips && res.chips.length > 0) {
-          setSelectedChip(res.chips[0]);
-        }
-        setDefectInference(null);
-      } catch (err) {
-        console.error("Scan error:", err);
-      } finally {
-        setLoading(false);
-      }
+      processFile(e.target.files[0]);
     }
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      processFile(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleReset = () => {
+    setScanResult(null);
+    setSelectedChip(null);
+    setUploadedImagePreview(null);
+    setDefectInference(null);
+    setImageName('');
   };
 
   const handleSelectChip = (chip: DetectedChip) => {
@@ -65,14 +85,24 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
   const handleRunDefectInference = async (chip: DetectedChip) => {
     setDefectLoading(true);
     try {
-      const isBad = chip.healthStatus !== 'HEALTHY';
+      const isDamaged = chip.healthStatus === 'DAMAGED' || chip.viabilityScore < 60;
+      const isBlemished = chip.healthStatus === 'SLIGHT_BURNING' || (chip.viabilityScore >= 60 && chip.viabilityScore < 85);
+      
+      const scorch = isDamaged ? 0.72 : isBlemished ? 0.32 : 0.05;
+      const corrosion = isDamaged ? 0.48 : isBlemished ? 0.22 : 0.04;
+      const fracture = isDamaged ? 0.40 : 0.02;
+      const scratch = isDamaged ? 0.55 : isBlemished ? 0.25 : 0.07;
+      const shortProb = isDamaged ? 0.45 : isBlemished ? 0.12 : 0.01;
+
       const inference = await SymbioMeshAPI.inspectChipDefect({
         part_number: chip.partNumber,
-        thermal_scorch_score: isBad ? 0.72 : 0.08,
-        pin_corrosion_score: isBad ? 0.45 : 0.06,
-        micro_fracture_risk: isBad ? 0.38 : 0.04,
-        surface_scratch_index: isBad ? 0.50 : 0.10,
-        electrical_short_prob: isBad ? 0.42 : 0.02,
+        healthStatus: chip.healthStatus,
+        viabilityScore: chip.viabilityScore,
+        thermal_scorch_score: scorch,
+        pin_corrosion_score: corrosion,
+        micro_fracture_risk: fracture,
+        surface_scratch_index: scratch,
+        electrical_short_prob: shortProb,
       });
       setDefectInference(inference);
     } catch (err) {
@@ -83,35 +113,39 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6 text-slate-100">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6 animate-fadeIn">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-md text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 rounded-md text-xs font-semibold uppercase tracking-wider mb-2">
             <span>🔬</span> Circuit Board Chip Scanner (सर्किट बोर्ड स्कैनर)
           </div>
-          <h2 className="text-xl font-bold text-white">Find Reusable Chips Before Burning For Copper (तांबे में जलाने से पहले चिप पहचानें)</h2>
-          <p className="text-xs text-slate-400">Sell working microchips directly to Indore electronics repair shops for up to 13x more cash than melting.</p>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Find Reusable Chips Before Burning For Copper (तांबे में जलाने से पहले चिप पहचानें)</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Sell working microchips directly to Indore electronics repair shops for up to 13x more cash than melting.</p>
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs cursor-pointer shadow-md transition flex items-center gap-2 active:scale-95">
-            <Upload className="w-4 h-4" />
-            <span>{t('pcb.upload', 'Upload Circuit Image')}</span>
-            <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
-          </label>
+          {scanResult && (
+            <button
+              onClick={handleReset}
+              className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl text-xs transition flex items-center gap-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>New Upload / नई फोटो</span>
+            </button>
+          )}
           {onClose && (
-            <button onClick={onClose} className="text-slate-400 hover:text-white text-xl font-bold p-1">✕</button>
+            <button onClick={onClose} className="text-slate-400 hover:text-slate-900 dark:hover:text-white text-xl font-bold p-1">✕</button>
           )}
         </div>
       </div>
 
       {loading ? (
-        <div className="py-20 text-center text-slate-400 bg-slate-950/60 rounded-2xl border border-slate-800">
-          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-sm font-bold text-white">Analyzing Circuit Image...</p>
-          <p className="text-xs text-slate-400 mt-1">Detecting IC packages, thermal scorch & matching Indore repair bounties</p>
+        <div className="py-24 text-center text-slate-400 bg-slate-50 dark:bg-slate-950/60 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-sm font-bold text-slate-900 dark:text-white">Analyzing Circuit Image...</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Detecting IC packages, thermal scorch & matching Indore repair bounties</p>
         </div>
       ) : scanResult ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -199,27 +233,27 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
           <div className="lg:col-span-5 space-y-4">
             
             {/* Profit Multiplier Box */}
-            <div className="bg-slate-950 border border-indigo-500/30 rounded-2xl p-5 shadow-lg space-y-3">
-              <span className="text-xs text-indigo-400 uppercase font-bold tracking-wider">
+            <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+              <span className="text-xs text-emerald-700 dark:text-emerald-400 uppercase font-bold tracking-wider">
                 Extra Cash Profit vs Melting Copper (तांबा गलाने से ज्यादा कमाई)
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-4xl font-black text-indigo-400">{scanResult.arbitrageMultiplier}x</span>
-                <span className="text-xs text-slate-300 font-medium">More Cash by Selling Working Chips (साबुत चिप बेचने पर)</span>
+                <span className="text-4xl font-black text-emerald-600 dark:text-emerald-400">{scanResult.arbitrageMultiplier}x</span>
+                <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">More Cash by Selling Working Chips (साबुत चिप बेचने पर)</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800 text-xs">
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-slate-400 block text-[11px]">Total Working Chip Value:</span>
-                  <div className="text-lg font-black text-emerald-400 mt-0.5">₹{scanResult.totalSalvageValueRupees.toFixed(2)}</div>
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                <div className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Working Chips Total Value:</span>
+                  <div className="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5">₹{scanResult.totalSalvageValueRupees.toFixed(2)}</div>
                 </div>
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-slate-400 block text-[11px]">Copper Melt Value:</span>
-                  <div className="text-lg font-bold text-slate-400 mt-0.5">₹{scanResult.totalCopperBurnValueRupees.toFixed(2)}</div>
+                <div className="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Copper Melt Value:</span>
+                  <div className="text-lg font-bold text-slate-500 dark:text-slate-400 mt-0.5">₹{scanResult.totalCopperBurnValueRupees.toFixed(2)}</div>
                 </div>
               </div>
 
-              <div className="text-[11px] text-teal-300 font-medium flex items-center gap-1.5 bg-teal-950/40 p-2 rounded-lg border border-teal-800/40">
+              <div className="text-[11px] text-emerald-800 dark:text-emerald-300 font-medium flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded-lg border border-emerald-200 dark:border-emerald-800/60">
                 <span>🛡️</span>
                 <span>Saves clean air & prevents poisonous smoke ({scanResult.leadCyanidePreventedGrams}g toxic emissions prevented)</span>
               </div>
@@ -227,112 +261,227 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
 
             {/* Selected Chip Details */}
             {selectedChip && (
-              <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-lg">
+              <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="font-bold text-white text-base">{selectedChip.name}</h4>
-                    <span className="text-xs text-indigo-400 font-mono">{selectedChip.partNumber}</span>
+                    <h4 className="font-bold text-slate-900 dark:text-white text-base">{selectedChip.name}</h4>
+                    <span className="text-xs text-emerald-600 dark:text-emerald-400 font-mono">{selectedChip.partNumber}</span>
                   </div>
                   <span className={`px-2.5 py-1 text-xs font-bold rounded-lg ${
                     selectedChip.healthStatus === 'HEALTHY' 
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
-                      : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60' 
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
                   }`}>
                     {selectedChip.healthStatus === 'HEALTHY' ? '✅ Reusable / साबुत' : '⚠️ Checked'} ({selectedChip.viabilityScore}%)
                   </span>
                 </div>
 
-                <div className="text-xs space-y-2 text-slate-300 pt-3 border-t border-slate-800">
+                <div className="text-xs space-y-2 text-slate-600 dark:text-slate-400 pt-3 border-t border-slate-200 dark:border-slate-800">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Interested Repair Shop:</span>
-                    <strong className="text-white">{selectedChip.matchingBuyerShop}</strong>
+                    <span className="text-slate-500 dark:text-slate-400">Interested Repair Shop:</span>
+                    <strong className="text-slate-900 dark:text-white">{selectedChip.matchingBuyerShop}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Shop Address in Indore:</span>
-                    <span className="text-slate-300">{selectedChip.buyerLocation}</span>
+                    <span className="text-slate-500 dark:text-slate-400">Shop Address in Indore:</span>
+                    <span className="text-slate-700 dark:text-slate-300">{selectedChip.buyerLocation}</span>
                   </div>
-                  <div className="flex justify-between pt-2 border-t border-slate-800/80 items-baseline">
-                    <span className="text-slate-400">Cash You Get for this Chip:</span>
-                    <span className="text-emerald-400 font-black text-base">₹{selectedChip.salvageBountyRupees.toFixed(2)}</span>
+                  <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-800 items-baseline">
+                    <span className="text-slate-500 dark:text-slate-400">Cash You Get for this Chip:</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-black text-base">₹{selectedChip.salvageBountyRupees.toFixed(2)}</span>
                   </div>
                 </div>
 
                 {/* Smart Chip Condition Check */}
-                <div className="pt-2 border-t border-slate-800 space-y-2">
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
-                      <Cpu className="w-3.5 h-3.5" /> Smart Chip Condition Check (चिप की जांच)
+                    <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <Cpu className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Smart Chip Condition Check (चिप की जांच)
                     </span>
                     <button
                       onClick={() => handleRunDefectInference(selectedChip)}
                       disabled={defectLoading}
-                      className="px-3 py-1 bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-indigo-200 text-xs font-semibold rounded-lg transition"
+                      className="px-3 py-1 bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg transition"
                     >
-                      {defectLoading ? 'Checking...' : '🔍 Test Chip Condition (हालत जांचें)'}
+                      {defectLoading ? 'Checking...' : '🔍 Test Condition'}
                     </button>
                   </div>
 
                   {defectInference && (
-                    <div className="bg-slate-900 border border-indigo-500/40 rounded-xl p-3 text-xs space-y-1.5 animate-fadeIn">
+                    <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs space-y-2 animate-fadeIn">
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-400">Chip Condition:</span>
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                          (defectInference.defect_risk_category || 'PRISTINE') === 'PRISTINE'
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                            : (defectInference.defect_risk_category || '') === 'MINOR_BLEMISH'
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                            : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-                        }`}>
-                          {(defectInference.defect_risk_category || defectInference.healthStatus) === 'PRISTINE' ? 'Clean & Working (बिल्कुल सही)' : (defectInference.defect_risk_category || defectInference.healthStatus)}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between">
-                        <span className="text-slate-400">Reusability Score:</span>
-                        <span className="font-mono font-bold text-emerald-400">
-                          {defectInference.viabilityScore ?? (defectInference.viability_probability ? Math.round(defectInference.viability_probability * 100) : 94)}% Working (Confidence: {defectInference.confidence_pct ?? Math.round((defectInference.modelConfidence ?? 0.98) * 100)}%)
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between">
-                        <span className="text-slate-400">Burn or Scorch Marks:</span>
-                        <span className={`font-semibold ${defectInference.thermal_scorch_detected ? 'text-rose-400' : 'text-emerald-400'}`}>
-                          {defectInference.thermal_scorch_detected ? '⚠️ Burn Marks Detected' : '✅ No Burns - Clean Pins & Legs'}
-                        </span>
-                      </div>
-
-                      <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
-                        <span className="text-indigo-400 font-semibold">Recommended Buyer: </span>
-                        {defectInference.recommended_destination || 'Silver Sanctorum Drone & Embedded Repair Hub, Indore'}
-                      </div>
-
-                      {((defectInference.defect_observations || defectInference.defectObservations) ?? []).length > 0 && (
-                        <div className="flex flex-wrap gap-1 pt-1">
-                          {((defectInference.defect_observations || defectInference.defectObservations) ?? []).map((obs, idx) => (
-                            <span key={idx} className="bg-slate-800 text-slate-300 px-2 py-0.5 rounded text-[10px] border border-slate-700">
-                              {obs}
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">Chip Condition:</span>
+                        {(() => {
+                          const isDamaged = defectInference.healthStatus === 'DAMAGED' || defectInference.defect_risk_category === 'COMPROMISED' || (defectInference.viabilityScore !== undefined && defectInference.viabilityScore < 50);
+                          const isBlemish = defectInference.healthStatus === 'SLIGHT_BURNING' || defectInference.defect_risk_category === 'MINOR_BLEMISH';
+                          if (isDamaged) {
+                            return (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">
+                                DAMAGED / CRATER BURNT (गंभीर जला हुआ चिप)
+                              </span>
+                            );
+                          }
+                          if (isBlemish) {
+                            return (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/60">
+                                MINOR BLEMISH (मामूली जलने का निशान)
+                              </span>
+                            );
+                          }
+                          return (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                              CLEAN & WORKING (बिल्कुल सही)
                             </span>
+                          );
+                        })()}
+                      </div>
+
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">Reusability Score:</span>
+                        {(() => {
+                          const score = defectInference.viabilityScore ?? (defectInference.viability_probability ? Math.round(defectInference.viability_probability * 100) : 94);
+                          const isLow = score < 50;
+                          return (
+                            <span className={`font-mono font-bold ${isLow ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                              {score}% {isLow ? 'Non-Viable (तांबा गलाने भेजें)' : 'Working'}
+                            </span>
+                          );
+                        })()}
+                      </div>
+
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">Burn or Scorch Marks:</span>
+                        <span className={`font-semibold ${defectInference.thermal_scorch_detected ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                          {defectInference.thermal_scorch_detected ? '⚠️ Severe Core Burn Detected' : '✅ No Burns - Clean Pins & Legs'}
+                        </span>
+                      </div>
+
+                      {/* Observations List */}
+                      {((defectInference.defectObservations || defectInference.defect_observations) && (defectInference.defectObservations || defectInference.defect_observations).length > 0) && (
+                        <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                          <div className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Physical ML Inspection:</div>
+                          {(defectInference.defectObservations || defectInference.defect_observations).map((obs: string, i: number) => (
+                            <div key={i} className="text-[11px] text-slate-700 dark:text-slate-300 flex items-start gap-1">
+                              <span className="text-rose-500 dark:text-rose-400">•</span>
+                              <span>{obs}</span>
+                            </div>
                           ))}
                         </div>
                       )}
+
+                      <div className="text-[11px] text-slate-600 dark:text-slate-400 pt-1.5 border-t border-slate-200 dark:border-slate-800">
+                        <span className="font-semibold text-slate-900 dark:text-white">Recommended Destination: </span>
+                        <span>{defectInference.recommended_destination || 'Silver Sanctorum Drone & Embedded Repair Hub, Indore'}</span>
+                      </div>
                     </div>
                   )}
                 </div>
 
-                <button
-                  onClick={() => alert(`Bounty reserved! ₹${selectedChip.salvageBountyRupees} will be paid upon drop-off at ${selectedChip.matchingBuyerShop} in Indore.`)}
-                  className="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs transition shadow-md active:scale-95 flex items-center justify-center gap-1.5"
-                >
-                  <span>Claim ₹{selectedChip.salvageBountyRupees} Bounty in Indore</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                {/* Primary Action Button */}
+                {selectedChip.healthStatus === 'DAMAGED' || selectedChip.salvageBountyRupees <= 0 ? (
+                  <button
+                    onClick={() => alert(`चिप जला हुआ है (Burnt Component). इसे रिपेयर के बदले पीथमपुर स्मेल्टर लाइन में तांबा गलाने हेतु भेजा गया (₹2.50 कॉपर रिकवरी).`)}
+                    className="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-rose-300 font-bold rounded-xl text-xs transition shadow-sm active:scale-95 flex items-center justify-center gap-1.5 border border-slate-700"
+                  >
+                    <span>⚠️ Send to Copper Smelting Line (₹2.50 तांबा मूल्य)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => alert(`Bounty reserved! ₹${selectedChip.salvageBountyRupees} will be paid upon drop-off at ${selectedChip.matchingBuyerShop} in Indore.`)}
+                    className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition shadow-sm active:scale-95 flex items-center justify-center gap-1.5"
+                  >
+                    <span>Claim ₹{selectedChip.salvageBountyRupees} Bounty in Indore</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             )}
 
           </div>
 
         </div>
-      ) : null}
+      ) : (
+        /* Drag and Drop & Browse Zone before any image is uploaded */
+        <div 
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`relative border-2 border-dashed rounded-3xl p-10 md:p-14 text-center transition-all duration-200 flex flex-col items-center justify-center min-h-[420px] ${
+            isDragging 
+              ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20 scale-[0.99] shadow-inner' 
+              : 'border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/40 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 hover:bg-slate-50 dark:hover:bg-slate-950/70'
+          }`}
+        >
+          {/* Hidden File Input */}
+          <input 
+            type="file" 
+            id="pcb-dropzone-input"
+            accept="image/*" 
+            onChange={handleFileUpload} 
+            className="hidden" 
+          />
+
+          {/* Central Animated Icon Badge */}
+          <div className="w-20 h-20 rounded-3xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center mb-5 shadow-sm">
+            <UploadCloud className="w-10 h-10 text-emerald-600 dark:text-emerald-400" />
+          </div>
+
+          <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-1.5">
+            Drag & Drop Your Circuit Board or Chip Image Here
+          </h3>
+          <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-md">
+            सर्किट बोर्ड या माइक्रोचिप की फोटो यहाँ खींचकर लाएँ या नीचे दिए बटन से सेलेक्ट करें
+          </p>
+
+          {/* Browse Button */}
+          <label 
+            htmlFor="pcb-dropzone-input"
+            className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm cursor-pointer shadow-md hover:shadow-emerald-600/20 transition-all flex items-center gap-2 active:scale-95 mb-6"
+          >
+            <Upload className="w-4 h-4" />
+            <span>Browse Files (फाइल चुनें)</span>
+          </label>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400 dark:text-slate-500 font-mono">
+            <span>Supports: JPG, PNG, WEBP (Max 20MB)</span>
+            <span>•</span>
+            <span>Circuit Boards & Macro IC Closeups Supported</span>
+          </div>
+
+          {/* Value Proposition Badges */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-2xl mt-8 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 text-left">
+            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 shadow-sm">
+              <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
+                <Cpu className="w-4 h-4" />
+              </span>
+              <div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Smart IC Detection</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Isolates microchips & macro closeups automatically</div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 shadow-sm">
+              <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400">
+                <AlertTriangle className="w-4 h-4" />
+              </span>
+              <div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Crater Defect Analysis</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Detects silicon blowout, burns & damaged pins</div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3 shadow-sm">
+              <span className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
+                <Sparkles className="w-4 h-4" />
+              </span>
+              <div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Corridor Arbitrage</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Direct repair shop cash vs smelting value</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

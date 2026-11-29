@@ -390,18 +390,18 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                     className={`max-w-[85%] rounded-2xl p-3.5 shadow-sm ${
                       isUser
                         ? 'bg-gradient-to-tr from-emerald-600 to-teal-600 text-white rounded-br-none shadow-emerald-950/20'
-                        : isLight
-                        ? 'kabaad-bot-bubble bg-white border border-slate-200 text-slate-900 rounded-bl-none shadow-sm'
-                        : 'bg-slate-800/90 border border-slate-700/80 text-slate-100 rounded-bl-none'
+                        : 'kabaad-bot-bubble rounded-bl-none border shadow-sm'
                     }`}
+                    style={!isUser ? {
+                      backgroundColor: isLight ? '#f1f5f9' : '#1e293b',
+                      borderColor: isLight ? '#e2e8f0' : '#334155',
+                      color: isLight ? '#0f172a' : '#f8fafc'
+                    } : undefined}
                   >
-                    <div className={`whitespace-pre-line leading-relaxed text-xs ${
-                      isUser 
-                        ? 'text-white' 
-                        : isLight 
-                        ? 'text-slate-900 font-medium' 
-                        : 'text-slate-100'
-                    }`}>
+                    <div 
+                      className="whitespace-pre-line leading-relaxed text-xs font-medium"
+                      style={{ color: isUser ? '#ffffff' : (isLight ? '#0f172a' : '#f8fafc') }}
+                    >
                       {msg.text}
                     </div>
 

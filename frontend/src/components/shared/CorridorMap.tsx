@@ -228,23 +228,23 @@ export const CorridorMap: React.FC = () => {
   };
 
   return (
-    <div className="bg-slate-900 border border-teal-500/30 rounded-2xl p-6 shadow-xl space-y-6">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-teal-500/20 text-teal-400 border border-teal-500/30 rounded-md text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 rounded-md text-xs font-semibold uppercase tracking-wider mb-2">
             <span>🗺️</span> Indore-Pithampur Industrial Corridor GIS ("Detroit of India")
           </div>
-          <h2 className="text-xl font-bold text-white">Google Maps Corridor Network & Freight Logistics Engine</h2>
-          <p className="text-xs text-slate-400">Real-time GPS telemetry of 10 anchor manufacturing plants across Pithampur Sectors 1-3 & Sanwer Road</p>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Google Maps Corridor Network & Freight Logistics Engine</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Real-time GPS telemetry of 10 anchor manufacturing plants across Pithampur Sectors 1-3 & Sanwer Road</p>
         </div>
 
         {/* View Switcher Controls */}
-        <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs">
+        <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
           <button
             onClick={() => setMapMode('google')}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              mapMode === 'google' ? 'bg-teal-600 text-white shadow' : 'text-slate-400 hover:text-white'
+              mapMode === 'google' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             🛰️ Google Maps
@@ -252,7 +252,7 @@ export const CorridorMap: React.FC = () => {
           <button
             onClick={() => setMapMode('satellite')}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              mapMode === 'satellite' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
+              mapMode === 'satellite' ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             🗺️ Live Satellite View
@@ -260,7 +260,7 @@ export const CorridorMap: React.FC = () => {
           <button
             onClick={() => setMapMode('schematic')}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              mapMode === 'schematic' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'
+              mapMode === 'schematic' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             ⚡ Highway Grid

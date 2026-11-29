@@ -1,4 +1,4 @@
-from fastapi import APIRouter, File, UploadFile, HTTPException
+from fastapi import APIRouter, File, UploadFile, HTTPException, Request
 from app.models.schemas import PCBScanResponse, ChipDefectInferenceResponse
 from app.services.gemini_service import gemini_vision_service
 from app.services.ml_models.pcb_classifier import pcb_defect_classifier
@@ -19,18 +19,28 @@ async def scan_circuit_board(file: UploadFile = File(None)):
     result = await gemini_vision_service.analyze_circuit_board(image_bytes)
     return result
 
-@router.post("/inspect-defect", response_model=ChipDefectInferenceResponse)
-async def inspect_chip_defect(file: UploadFile = File(None)):
+@router.post("/inspect-defect")
+async def inspect_chip_defect(request: Request):
     """
-    Direct ML Computer Vision inference using RandomForest / OpenCV gradient metrics.
-    Predicts chip viability percentage, defects, and thermal scorch ratio.
+    Direct ML Computer Vision inference using RandomForest on optical metrics.
+    Accepts either JSON metrics payload or multipart/form-data image file.
     """
-    image_bytes = None
-    if file:
-        image_bytes = await file.read()
-    
-    result = pcb_defect_classifier.predict_chip_health(image_bytes)
-    return ChipDefectInferenceResponse(**result)
+    content_type = request.headers.get("content-type", "")
+    if "application/json" in content_type:
+        try:
+            body = await request.json()
+            return pcb_defect_classifier.predict_chip_defect_from_metrics(body)
+        except Exception:
+            return pcb_defect_classifier.predict_chip_health(None)
+    elif "multipart/form-data" in content_type:
+        form = await request.form()
+        uploaded_file = form.get("file")
+        image_bytes = None
+        if uploaded_file and hasattr(uploaded_file, "read"):
+            image_bytes = await uploaded_file.read()
+        return pcb_defect_classifier.predict_chip_health(image_bytes)
+    else:
+        return pcb_defect_classifier.predict_chip_health(None)
 
 @router.get("/bounties")
 async def list_active_bounties():

@@ -210,37 +210,37 @@ export default function AuctionRoom({
   const isClosingSoon = secondsLeft > 0 && secondsLeft <= 60;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm animate-fadeIn">
       {/* Header & Countdown */}
-      <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-slate-100 dark:border-slate-800 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-              <Flame className="h-3.5 w-3.5 text-amber-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+              <Flame className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               ⚡ {t('auction.liveTitle', 'Live Scrap Bidding')}
             </span>
-            <span className="text-xs font-medium text-slate-400">{lotId}</span>
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{lotId}</span>
             <span
-              className="rounded-full px-2 py-0.5 text-[11px] font-medium bg-emerald-100 text-emerald-800"
+              className="rounded-full px-2 py-0.5 text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
             >
               Corridor Live Auction
             </span>
           </div>
-          <h3 className="mt-1.5 text-lg font-bold text-slate-900">{lotTitle}</h3>
+          <h3 className="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">{lotTitle}</h3>
         </div>
 
         <div
-          className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 ring-1 ${
+          className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 border transition ${
             secondsLeft === 0
-              ? 'bg-slate-100 text-slate-600 ring-slate-200'
+              ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
               : isClosingSoon
-                ? 'bg-amber-50 text-amber-800 ring-amber-300'
-                : 'bg-slate-900 text-white ring-slate-800'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 animate-pulse'
+                : 'bg-slate-900 dark:bg-slate-800 text-white border-slate-800 dark:border-slate-700'
           }`}
         >
           <Clock
             className={`h-4 w-4 ${
-              isClosingSoon ? 'animate-pulse text-amber-600' : 'text-emerald-400'
+              isClosingSoon ? 'text-emerald-600 dark:text-emerald-400' : 'text-emerald-400'
             }`}
           />
           <div>
@@ -257,35 +257,35 @@ export default function AuctionRoom({
       {/* Leading Bid Spotlight & Bidding Controls */}
       <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12">
         <div className="space-y-4 md:col-span-6">
-          <div className="rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 p-4 ring-1 ring-emerald-200">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 p-4 border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               {t('auction.highestBid', 'Highest Bid So Far')}
             </p>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold text-slate-900">
+              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
                 ₹{leadingBid.toFixed(2)}
               </span>
-              <span className="text-sm font-medium text-slate-600">/ kg</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400">/ kg</span>
             </div>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
               Total Batch Price:{' '}
-              <strong className="text-emerald-800">
+              <strong className="text-emerald-600 dark:text-emerald-400 font-bold">
                 ₹{(leadingBid * quantityKg).toLocaleString('en-IN')}
               </strong>{' '}
-              • Placed by <strong>{bids[0]?.bidderName}</strong>
+              • Placed by <strong className="text-slate-900 dark:text-slate-200">{bids[0]?.bidderName}</strong>
             </p>
           </div>
 
-          <div className="space-y-3 rounded-xl border border-slate-200 p-4">
+          <div className="space-y-3 rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-900">
             <div>
-              <label className="block text-xs font-medium text-slate-600">
+              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
                 Your Company / Factory Name (कंपनी का नाम)
               </label>
               <input
                 type="text"
                 value={bidderName}
                 onChange={(e) => setBidderName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="mt-1 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
 
@@ -297,7 +297,7 @@ export default function AuctionRoom({
                   type="button"
                   disabled={submitting || secondsLeft === 0}
                   onClick={() => submitBid(leadingBid + inc)}
-                  className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:opacity-50"
+                  className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 transition hover:bg-emerald-100 dark:hover:bg-emerald-900/40 disabled:opacity-50"
                 >
                   +₹{inc.toFixed(2)} (₹{(leadingBid + inc).toFixed(2)})
                 </button>
@@ -312,14 +312,14 @@ export default function AuctionRoom({
                   step="0.25"
                   value={customBid}
                   onChange={(e) => setCustomBid(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 py-2 pl-8 pr-3 text-sm font-semibold text-slate-900 focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2 pl-8 pr-3 text-sm font-semibold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 disabled={submitting || secondsLeft === 0}
                 onClick={() => submitBid(Number(customBid))}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50 active:scale-95 shadow-sm"
               >
                 <Gavel className="h-4 w-4" />
                 Place Spot Bid
@@ -327,16 +327,16 @@ export default function AuctionRoom({
             </div>
 
             {errorMsg && (
-              <p className="text-xs font-medium text-amber-700">{errorMsg}</p>
+              <p className="text-xs font-medium text-amber-700 dark:text-amber-400">{errorMsg}</p>
             )}
           </div>
         </div>
 
         {/* Live Bid Feed */}
-        <div className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-4 md:col-span-6">
+        <div className="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 md:col-span-6">
           <div className="mb-3 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
-              <Users className="h-3.5 w-3.5 text-teal-600" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <Users className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               Live Auction History ({bids.length} Bids)
             </span>
             <div className="flex items-center gap-2">
@@ -344,12 +344,12 @@ export default function AuctionRoom({
                 type="button"
                 onClick={fetchBidHistory}
                 disabled={syncing}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
               >
                 <RefreshCw className={`h-3 w-3 ${syncing ? 'animate-spin' : ''}`} />
                 Refresh
               </button>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Escrow Backed
               </span>
@@ -360,28 +360,28 @@ export default function AuctionRoom({
             {bids.map((bid, idx) => (
               <div
                 key={bid.id}
-                className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm ${
+                className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition ${
                   idx === 0
-                    ? 'bg-white shadow-sm ring-1 ring-emerald-400'
-                    : 'bg-white/70 ring-1 ring-slate-200/70'
+                    ? 'bg-white dark:bg-slate-800 shadow-sm border border-emerald-500/40 ring-1 ring-emerald-500/20'
+                    : 'bg-white/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60'
                 }`}
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-slate-900 dark:text-white">
                       {bid.bidderName}
                     </span>
                     {idx === 0 && (
-                      <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                      <span className="rounded bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
                         LEADING
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {bid.location} • {bid.timestamp}
                   </p>
                 </div>
-                <span className="font-mono text-base font-bold text-emerald-700">
+                <span className="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">
                   ₹{bid.amountPerKg.toFixed(2)}/kg
                 </span>
               </div>

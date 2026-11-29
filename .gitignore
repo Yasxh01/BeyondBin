@@ -32,6 +32,7 @@ node_modules/
 # OS / Environment
 .DS_Store
 Thumbs.db
+~$*
 *.log
 *.db
 *.sqlite3

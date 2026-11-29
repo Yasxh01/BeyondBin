@@ -87,6 +87,16 @@ export default function BuyerDashboard({
   const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>(listings[0]?.id ?? '');
   const [demandKg, setDemandKg] = useState<number>(5000);
+  const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>('ALL');
+
+  const categories = useMemo(() => {
+    return ['ALL', ...Array.from(new Set(listings.map(l => l.category)))];
+  }, [listings]);
+
+  const filteredListings = useMemo(() => {
+    if (activeCategoryFilter === 'ALL') return listings;
+    return listings.filter(l => l.category === activeCategoryFilter);
+  }, [listings, activeCategoryFilter]);
 
   const selectedListing = useMemo(
     () => listings.find((item) => item.id === selectedId) ?? listings[0],
@@ -114,30 +124,30 @@ export default function BuyerDashboard({
   }, [demandKg, selectedListing]);
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/60 p-6 text-white shadow-xl">
+    <div className="space-y-6 animate-fadeIn">
+      {/* Header Banner - Clean Minimal Swiss Style */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
-              <Factory className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               Recycled Material Marketplace • Indore–Pithampur
-            </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
+            </div>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Buy Recycled Factory Raw Materials & Save Costs
             </h2>
-            <p className="mt-1 text-xs text-slate-300 max-w-xl">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 max-w-xl">
               Save 30% to 60% by buying verified scrap materials directly from nearby factories instead of costly brand-new raw materials.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 text-right">
-            <div className="rounded-xl bg-slate-950/60 border border-slate-800 px-4 py-2.5">
-              <p className="text-xs text-slate-400">Available Materials</p>
-              <p className="text-xl font-bold text-emerald-400">{listings.length} Types</p>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 py-2.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400">Available Materials</p>
+              <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{listings.length} Types</p>
             </div>
-            <div className="rounded-xl bg-slate-950/60 border border-slate-800 px-4 py-2.5">
-              <p className="text-xs text-slate-400">Avg. Delivery Distance</p>
-              <p className="text-xl font-bold text-teal-300">13.0 km</p>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 py-2.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400">Avg. Delivery Distance</p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">13.0 km</p>
             </div>
           </div>
         </div>
@@ -147,17 +157,30 @@ export default function BuyerDashboard({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Sourcing Catalog */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-white">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Available Materials from Local Factories
             </h3>
-            <span className="text-xs font-medium text-slate-400">
-              Click any item to calculate your savings
-            </span>
+            {/* Category Filter Pills */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategoryFilter(cat)}
+                  className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all ${
+                    activeCategoryFilter === cat
+                      ? 'bg-slate-900 dark:bg-emerald-600 text-white shadow-sm'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {cat === 'ALL' ? 'All (4)' : cat.split(' ')[0]}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {listings.map((item) => {
+            {filteredListings.map((item) => {
               const isSelected = item.id === selectedListing?.id;
               return (
                 <div
@@ -166,44 +189,44 @@ export default function BuyerDashboard({
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => e.key === 'Enter' && setSelectedId(item.id)}
-                  className={`cursor-pointer rounded-xl border p-4 transition-all ${
+                  className={`cursor-pointer rounded-xl border p-4 transition-all duration-200 ${
                     isSelected
-                      ? 'border-emerald-500 bg-emerald-50/50 shadow-md ring-2 ring-emerald-500/20'
-                      : 'border-slate-200 bg-white hover:border-teal-300 hover:shadow-sm'
+                      ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-md ring-2 ring-emerald-500/20'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500/40 hover:shadow-sm'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-mono">
                         {item.id}
                       </span>
-                      <h4 className="font-bold text-slate-900">{item.category}</h4>
+                      <h4 className="font-bold text-slate-900 dark:text-white">{item.category}</h4>
                     </div>
                     {item.cpcbCertified && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
                         <CheckCircle2 className="h-3 w-3" />
                         CPCB Safe
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-1 text-xs text-slate-600">
-                    For: <span className="font-medium text-slate-800">{item.targetSector}</span>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    For: <span className="font-medium text-slate-800 dark:text-slate-200">{item.targetSector}</span>
                   </p>
 
-                  <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+                  <div className="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                     <div className="flex items-center gap-1.5">
                       <Factory className="h-3.5 w-3.5 text-slate-400" />
                       <span>{item.sellerPlant}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-amber-500" />
+                      <MapPin className="h-3.5 w-3.5 text-slate-400" />
                       <span>
-                        {item.sectorLocation} • <strong>{item.distanceKm} km away</strong>
+                        {item.sectorLocation} • <strong className="text-slate-700 dark:text-slate-300">{item.distanceKm} km away</strong>
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <PackageCheck className="h-3.5 w-3.5 text-teal-600" />
+                      <PackageCheck className="h-3.5 w-3.5 text-slate-400" />
                       <span>
                         {item.availableKg.toLocaleString('en-IN')} kg/mo • Moisture {item.moisturePercent}%
                       </span>
@@ -211,18 +234,18 @@ export default function BuyerDashboard({
                   </div>
 
                   {item.needsProcessingHub && (
-                    <div className="mt-2.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200">
+                    <div className="mt-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                       FactoryMesh™ Hub Route: +₹{item.processingFeePerKg?.toFixed(2)}/kg idle shredding
                     </div>
                   )}
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3">
                     <div>
-                      <span className="text-lg font-bold text-emerald-700">
+                      <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
                         ₹{item.byproductPricePerKg}/kg
                       </span>
                       <span className="ml-1.5 text-xs text-slate-400 line-through">
-                        ₹{item.virginPricePerKg}/kg virgin
+                        ₹{item.virginPricePerKg}/kg
                       </span>
                     </div>
                     {onSelectForAuction && (
@@ -232,7 +255,7 @@ export default function BuyerDashboard({
                           e.stopPropagation();
                           onSelectForAuction(item);
                         }}
-                        className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                        className="rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white px-3 py-1.5 text-xs font-semibold transition"
                       >
                         Bid in Auction
                       </button>
@@ -246,16 +269,16 @@ export default function BuyerDashboard({
 
         {/* Interactive Corporate Savings & Surplus Calculator */}
         <div className="lg:col-span-5">
-          <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="sticky top-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
                 <Calculator className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                   {t('buyer.calcTitle', 'Buyer Savings Calculator')}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {t('buyer.calcSub', 'Calculate how much your factory saves on raw materials')}
                 </p>
               </div>
@@ -266,11 +289,11 @@ export default function BuyerDashboard({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="demand-slider"
-                  className="text-sm font-medium text-slate-700"
+                  className="text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   {t('buyer.demand', 'Monthly Raw Material Needed')}
                 </label>
-                <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200">
+                <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-sm font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
                   {demandKg.toLocaleString('en-IN')} kg / mo
                 </span>
               </div>
@@ -282,7 +305,7 @@ export default function BuyerDashboard({
                 step={500}
                 value={demandKg}
                 onChange={(e) => setDemandKg(Number(e.target.value))}
-                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-emerald-600"
+                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800 accent-emerald-600"
               />
               <div className="mt-1.5 flex justify-between text-[11px] font-medium text-slate-400">
                 <span>1,000 kg</span>
@@ -293,63 +316,63 @@ export default function BuyerDashboard({
             </div>
 
             {/* Unit Economics Breakdown */}
-            <div className="mt-6 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200/80">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <div className="mt-6 rounded-xl bg-slate-50 dark:bg-slate-950/60 p-4 border border-slate-200 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {t('buyer.calcTitle', 'Savings Breakdown')}
               </p>
               <div className="mt-3 space-y-2 text-sm">
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>{t('buyer.virginPrice', 'Market Price for Brand New Material')}</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-slate-900 dark:text-white">
                     ₹{economics.virginPrice.toFixed(2)}/kg
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>{t('buyer.scrapPrice', 'Recycled Scrap Material Price')}</span>
-                  <span className="font-semibold text-emerald-700">
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                     - ₹{economics.byproductPrice.toFixed(2)}/kg
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1">
                     <Truck className="h-3.5 w-3.5 text-slate-400" />
                     {t('buyer.freight', 'Truck Delivery')} ({selectedListing?.distanceKm} km)
                   </span>
-                  <span className="font-semibold text-amber-700">
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
                     - ₹{economics.transportCost.toFixed(2)}/kg
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-slate-900">
+                <div className="flex justify-between border-t border-slate-200 dark:border-slate-800 pt-2 font-bold text-slate-900 dark:text-white">
                   <span>{t('buyer.netMargin', 'Net Money Saved Per Kg')}</span>
-                  <span className="text-emerald-700">
+                  <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">
                     ₹{economics.netPerKg.toFixed(2)}/kg
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Result Cards */}
+            {/* Result Cards - Bento High Contrast Minimal Style */}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-emerald-600 p-4 text-white shadow-sm">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-100">
+              <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 p-4 shadow-sm">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                   <TrendingUp className="h-3.5 w-3.5" />
                   Monthly Net Savings
                 </div>
-                <p className="mt-1 text-2xl font-extrabold">
+                <p className="mt-1.5 text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">
                   ₹{economics.monthlySavings.toLocaleString('en-IN')}
                 </p>
-                <p className="text-[11px] text-emerald-100">per month</p>
+                <p className="text-[11px] text-emerald-600/80 dark:text-emerald-400/80">per month saved</p>
               </div>
 
-              <div className="rounded-xl bg-teal-900 p-4 text-white shadow-sm">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-teal-200">
-                  <Leaf className="h-3.5 w-3.5" />
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <Leaf className="h-3.5 w-3.5 text-emerald-500" />
                   Annualized Surplus
                 </div>
-                <p className="mt-1 text-2xl font-extrabold">
+                <p className="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white">
                   ₹{economics.annualSavingsLakhs.toFixed(1)} Lakhs
                 </p>
-                <p className="text-[11px] text-teal-200">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   {economics.co2eTonnesAvoided} MT CO₂e offset/mo
                 </p>
               </div>

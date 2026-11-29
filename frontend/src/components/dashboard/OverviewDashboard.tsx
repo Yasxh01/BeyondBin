@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   TrendingUp, 
   ArrowUpRight, 
@@ -12,7 +12,8 @@ import {
   ShieldCheck, 
   Eye, 
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Sliders
 } from 'lucide-react';
 import { UserProfile } from '../auth/LoginPage';
 import { ROLE_LABELS } from '../shared/Sidebar';
@@ -26,26 +27,78 @@ interface OverviewDashboardProps {
 
 export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate, onOpenESG, currentUser }) => {
   const { t } = useLanguage();
-  const [selectedTimeframe, setSelectedTimeframe] = useState<'this-month' | 'last-quarter'>('this-month');
+  const [timeframe, setTimeframe] = useState<'7d' | '30d' | '90d' | '1y'>('30d');
+  const [simulatedVolumeKg, setSimulatedVolumeKg] = useState<number>(25000);
+
+  // Dynamic KPI calculations based on selected timeframe
+  const kpiData = useMemo(() => {
+    switch (timeframe) {
+      case '7d':
+        return {
+          diverted: '9,450',
+          profit: '2.21',
+          co2: '29.5',
+          compliance: '99.1%',
+          trendD: '+8.4%',
+          trendP: '+11.2%'
+        };
+      case '90d':
+        return {
+          diverted: '114,600',
+          profit: '26.88',
+          co2: '358.5',
+          compliance: '98.8%',
+          trendD: '+19.8%',
+          trendP: '+22.4%'
+        };
+      case '1y':
+        return {
+          diverted: '458,400',
+          profit: '107.52',
+          co2: '1,434.0',
+          compliance: '98.5%',
+          trendD: '+24.6%',
+          trendP: '+28.1%'
+        };
+      case '30d':
+      default:
+        return {
+          diverted: '38,200',
+          profit: '8.96',
+          co2: '119.5',
+          compliance: '98.5%',
+          trendD: '+14.2%',
+          trendP: '+18.5%'
+        };
+    }
+  }, [timeframe]);
+
+  // Real-time calculation for the Volume Arbitrage Scrubber
+  const simMetrics = useMemo(() => {
+    const surplusLakhs = ((simulatedVolumeKg * 23.5) / 100000).toFixed(2);
+    const co2AvoidedMT = ((simulatedVolumeKg * 3.13) / 1000).toFixed(1);
+    const eprCredits = Math.round(simulatedVolumeKg / 100);
+    return { surplusLakhs, co2AvoidedMT, eprCredits };
+  }, [simulatedVolumeKg]);
 
   return (
-    <div className="space-y-6 animate-fadeIn text-slate-100">
+    <div className="space-y-6 animate-fadeIn text-slate-900 dark:text-slate-100">
       
-      {/* Top Banner / Welcome with Accessible Language */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gradient-to-r from-slate-900 via-slate-900/90 to-emerald-950/40 p-6 rounded-2xl border border-slate-800">
+      {/* Top Banner / Welcome with Clean Minimal Palette & Interactive Time Pills */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
         <div>
-          <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider font-mono">
+          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-mono">
               Live Factory Network Active
             </span>
             {currentUser && (
-              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-slate-800 border border-slate-700 ${ROLE_LABELS[currentUser.role]?.color || 'text-white'}`}>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 ${ROLE_LABELS[currentUser.role]?.color || 'text-slate-800 dark:text-white'}`}>
                 {ROLE_LABELS[currentUser.role]?.badge || currentUser.role}
               </span>
             )}
           </div>
-          <h2 className="text-2xl font-black text-white tracking-tight">
+          <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
             {currentUser?.role === 'seller'
               ? t('dash.sellerTitle', 'Factory Scrap Selling Hub')
               : currentUser?.role === 'buyer'
@@ -54,7 +107,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
               ? t('dash.techTitle', 'Circuit Board & Chip Repair Lab')
               : t('dash.adminTitle', 'Indore-Pithampur Industrial Recycling Hub')}
           </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl">
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
             {currentUser?.role === 'seller'
               ? 'List factory scrap metal, sand & fabrics, see live buyer bids, and get govt environmental certificates.'
               : currentUser?.role === 'buyer'
@@ -65,103 +118,108 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-xs text-slate-300">
-            <Calendar className="w-3.5 h-3.5 text-emerald-400" />
-            <select
-              value={selectedTimeframe}
-              onChange={(e) => setSelectedTimeframe(e.target.value as any)}
-              className="bg-transparent text-xs text-slate-200 focus:outline-none cursor-pointer"
-            >
-              <option value="this-month" className="bg-slate-900">This Month (Nov 2026)</option>
-              <option value="last-quarter" className="bg-slate-900">Last Quarter</option>
-            </select>
+        <div className="flex items-center gap-2.5 self-start sm:self-center flex-wrap">
+          {/* Segmented Timeframe Switcher */}
+          <div className="inline-flex rounded-xl p-1 bg-slate-950 border border-slate-800 text-xs font-semibold">
+            {(['7d', '30d', '90d', '1y'] as const).map((tf) => (
+              <button
+                key={tf}
+                onClick={() => setTimeframe(tf)}
+                className={`px-3 py-1 rounded-lg transition-all ${
+                  timeframe === tf
+                    ? 'bg-emerald-600 text-white font-bold shadow-sm'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                }`}
+              >
+                {tf.toUpperCase()}
+              </button>
+            ))}
           </div>
 
           <button
             onClick={onOpenESG}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-950/50 transition transform active:scale-95"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-sm transition transform active:scale-95"
           >
             <span>🌱</span> {t('dash.greenImpact', 'Green Impact')}
           </button>
         </div>
       </div>
 
-      {/* 4 Key Metric Cards (Accessible terminology with Multilingual Support) */}
+      {/* 4 Clean Minimal KPI Cards (Dynamic Values on Time Click) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Waste Diverted */}
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               {t('dash.kpi.diverted', 'Scrap Diverted from Dumps')}
             </span>
-            <span className="flex items-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              <TrendingUp className="w-3 h-3 mr-0.5" /> +14.2%
+            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
+              <TrendingUp className="w-3 h-3 mr-0.5" /> {kpiData.trendD}
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-white">38,200</span>
-            <span className="text-xs text-slate-400 font-medium">kg / month</span>
+            <span className="text-3xl font-black text-slate-900 dark:text-white">{kpiData.diverted}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">kg</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
-            Equivalent to <strong>458.4 MT</strong> recycled per year across 10 plants
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+            Diverted across 10 corridor plants ({timeframe.toUpperCase()})
           </p>
         </div>
 
         {/* Card 2: Money Saved / Profit */}
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               {t('dash.kpi.profit', 'Extra Factory Profit Earned')}
             </span>
-            <span className="flex items-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              <TrendingUp className="w-3 h-3 mr-0.5" /> +18.5%
+            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
+              <TrendingUp className="w-3 h-3 mr-0.5" /> {kpiData.trendP}
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-emerald-400">₹8.96</span>
-            <span className="text-xs text-slate-400 font-medium">Lakhs / mo</span>
+            <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400">₹{kpiData.profit}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Lakhs</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
-            Saved on dumping fees + scrap sales revenue
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+            Avoided dumping fees + byproduct sales revenue
           </p>
         </div>
 
         {/* Card 3: Carbon Offset */}
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              {t('dash.kpi.air', 'Clean Air Saved (No Burning)')}
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              {t('dash.kpi.air', 'Clean Air Saved')}
             </span>
-            <span className="flex items-center text-[10px] text-teal-400 font-bold bg-teal-500/10 px-2 py-0.5 rounded-full border border-teal-500/20">
-              <Sparkles className="w-3 h-3 mr-0.5" /> High Impact
+            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
+              <Sparkles className="w-3 h-3 mr-0.5" /> CPCB Target
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-teal-300">119.5</span>
-            <span className="text-xs text-slate-400 font-medium">Metric Tons</span>
+            <span className="text-3xl font-black text-slate-900 dark:text-white">{kpiData.co2}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Metric Tons</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
-            Avoided toxic burning and virgin metal smelting
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+            Zero burning & virgin smelting emissions
           </p>
         </div>
 
         {/* Card 4: Safe Deals Completed */}
-        <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Govt & Quality Compliant
             </span>
-            <span className="flex items-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              <CheckCircle2 className="w-3 h-3 mr-0.5" /> CPCB Verified
+            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
+              <CheckCircle2 className="w-3 h-3 mr-0.5" /> Verified
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-white">98.5%</span>
-            <span className="text-xs text-slate-400 font-medium">Success Rate</span>
+            <span className="text-3xl font-black text-slate-900 dark:text-white">{kpiData.compliance}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Rate</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-2">
-            10/10 certified plants with tamper-proof certificates
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+            10/10 certified plants with audit trail
           </p>
         </div>
       </div>
@@ -170,11 +228,11 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Left: Material Flow Overview Chart (Reneonix reference) */}
-        <div className="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-800/80">
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <h3 className="text-base font-bold text-white">Material Flow Overview</h3>
-              <p className="text-xs text-slate-400">Weekly breakdown of recycled materials diverted from landfills</p>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Material Flow Overview</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Weekly breakdown of recycled materials diverted from landfills</p>
             </div>
             {/* Legend */}
             <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -265,50 +323,83 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
           </div>
         </div>
 
-        {/* Right: Deep Forest Green Carbon Offset Card (Matching Reneonix top right) */}
-        <div className="lg:col-span-4 bg-gradient-to-br from-emerald-900 via-teal-950 to-slate-950 border border-emerald-600/40 rounded-2xl p-6 shadow-xl flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-
-          <div>
+        {/* Right: Clean Minimal Carbon Offset & Interactive Volume Scrubber */}
+        <div className="lg:col-span-4 space-y-4">
+          
+          {/* Top: Carbon Offset Overview Card (Clean Minimal Bento) */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
             <div className="flex justify-between items-start">
-              <span className="text-xs uppercase font-bold text-emerald-300 tracking-wider">
+              <span className="text-xs uppercase font-bold text-emerald-600 dark:text-emerald-400 tracking-wider">
                 Carbon Offset Overview
               </span>
               <button 
                 onClick={onOpenESG}
-                className="text-xs text-emerald-300 hover:text-white underline font-medium"
+                className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
               >
                 View Details
               </button>
             </div>
 
-            <div className="mt-6">
-              <span className="text-xs text-emerald-200/80 font-medium block">Total Clean Air Savings</span>
+            <div>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Total Clean Air Savings ({timeframe.toUpperCase()})</span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-xs text-emerald-300 font-mono font-bold">tCO₂e</span>
-                <span className="text-4xl font-black text-white tracking-tight">119.5</span>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-mono font-bold">tCO₂e</span>
+                <span className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">{kpiData.co2}</span>
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-2 text-xs text-emerald-300 bg-emerald-950/60 border border-emerald-700/40 p-2.5 rounded-xl">
-              <Sparkles className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>Diverted from 10 certified industrial facilities this month.</span>
+            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">10 certified corridor plants diverted waste locally this cycle.</span>
+            </div>
+          </div>
+
+          {/* Bottom: Interactive Byproduct Arbitrage Scrubber */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Sliders className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                Live Arbitrage Simulator
+              </span>
+              <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold text-xs bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60">
+                {simulatedVolumeKg.toLocaleString()} kg
+              </span>
             </div>
 
-            <p className="text-xs text-slate-300 mt-4 leading-relaxed">
-              By reusing aluminum, fabrics, and microchips locally instead of dumping them or burning for copper, Indore's industrial corridor prevented <strong>119.5 metric tons</strong> of greenhouse gas emissions.
-            </p>
-          </div>
+            <input 
+              type="range" 
+              min="2000" 
+              max="100000" 
+              step="1000" 
+              value={simulatedVolumeKg} 
+              onChange={(e) => setSimulatedVolumeKg(Number(e.target.value))}
+              className="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer accent-emerald-500"
+            />
 
-          <div className="pt-6 border-t border-emerald-800/40 mt-4">
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center text-xs">
+              <div>
+                <span className="text-[10px] text-slate-400 block">Net Surplus</span>
+                <strong className="text-emerald-500 font-mono text-xs font-bold">₹{simMetrics.surplusLakhs}L</strong>
+              </div>
+              <div>
+                <span className="text-[10px] text-slate-400 block">Smoke Avoided</span>
+                <strong className="text-white font-mono text-xs font-bold">{simMetrics.co2AvoidedMT} MT</strong>
+              </div>
+              <div>
+                <span className="text-[10px] text-slate-400 block">EPR Points</span>
+                <strong className="text-white font-mono text-xs font-bold">{simMetrics.eprCredits}</strong>
+              </div>
+            </div>
+
             <button
               onClick={() => onNavigate('gis')}
-              className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-xs transition flex items-center justify-center gap-2"
+              className="w-full mt-2 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95"
             >
-              <span>Explore Corridor Plants on Map</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Explore Plants on Route Map</span>
+              <ExternalLink className="w-3 h-3" />
             </button>
           </div>
+
         </div>
 
       </div>
