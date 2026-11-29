@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
   LayoutDashboard, 
   ShoppingBag, 
@@ -119,10 +119,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSwitchRole,
 }) => {
   const { t } = useLanguage();
-  const [isHovered, setIsHovered] = useState<boolean>(false);
-
-  // Expanded whenever hovered on desktop OR opened on mobile
-  const isExpanded = isOpenMobile || isHovered;
 
   // Role-Based Access Control Filter
   const allowedNavItems = NAV_ITEMS.filter((item) =>
@@ -154,38 +150,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Pop-Out Hoverable Sidebar (ArogyaGrid Style: w-20 collapsed rail -> w-64 pop out on hover) */}
+      {/* Butter-Smooth Pop-Out Hoverable Sidebar (ArogyaGrid Native CSS: w-16 collapsed -> w-64 on hover) */}
       <aside
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className={`fixed top-0 bottom-0 left-0 z-50 bg-white dark:bg-[#070b14] border-r border-slate-200/90 dark:border-slate-800 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] select-none will-change-[width,box-shadow] ${
+        className={`fixed top-0 bottom-0 left-0 z-50 bg-white dark:bg-[#070b14] border-r border-slate-200/90 dark:border-slate-800 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] select-none will-change-[width,box-shadow] group/sidebar ${
           isOpenMobile 
             ? 'w-64 translate-x-0 shadow-2xl' 
-            : isHovered 
-              ? 'w-64 shadow-2xl translate-x-0' 
-              : 'w-20 -translate-x-full lg:translate-x-0 shadow-xs'
+            : 'w-16 -translate-x-full lg:translate-x-0 lg:hover:w-64 lg:hover:shadow-2xl'
         }`}
       >
         <div className="flex-1 flex flex-col min-h-0">
           
           {/* Top Brand Header */}
-          <div className="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between min-h-[64px]">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500 flex items-center justify-center text-slate-950 shadow-xs shrink-0 mx-auto">
-                <Leaf className="w-5 h-5 fill-slate-950 text-slate-950" />
+          <div className="p-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between min-h-[56px]">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-emerald-500 flex items-center justify-center text-slate-950 shadow-xs shrink-0 mx-auto">
+                <Leaf className="w-4 h-4 fill-slate-950 text-slate-950" />
               </div>
               
-              {/* Brand Text - revealed when hovered / expanded */}
-              {isExpanded && (
-                <div className="min-w-0 transition-all duration-300 animate-fadeIn">
-                  <h1 className="text-base font-black text-slate-900 dark:text-white tracking-tight leading-tight truncate">
-                    SYMBIOMESH
-                  </h1>
-                  <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-tight truncate">
-                    सिम्बियो-मेश • Circular Indore
-                  </p>
-                </div>
-              )}
+              {/* Brand Text - Smooth CSS expansion without React re-render */}
+              <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap overflow-hidden ${
+                isOpenMobile
+                  ? 'opacity-100 max-w-[170px]'
+                  : 'opacity-0 max-w-0 group-hover/sidebar:opacity-100 group-hover/sidebar:max-w-[170px]'
+              }`}>
+                <h1 className="text-sm font-black text-slate-900 dark:text-white tracking-tight leading-tight truncate">
+                  SYMBIOMESH
+                </h1>
+                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-tight truncate">
+                  सिम्बियो-मेश • Circular Indore
+                </p>
+              </div>
             </div>
 
             {/* Mobile close button */}
@@ -195,102 +189,83 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className="lg:hidden text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 rounded-lg"
                 aria-label="Close sidebar"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Role Switcher Card - EXACT ArogyaGrid "YOU'RE VIEWING AS" with Dropdown Menu */}
+          {/* Role Switcher Card - ArogyaGrid "YOU'RE VIEWING AS" with Smooth Dropdown Expansion */}
           <div className="p-2 border-b border-slate-100 dark:border-slate-800/80">
-            <div className={`rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden bg-gradient-to-b from-blue-50/90 to-indigo-50/60 dark:from-slate-800/90 dark:to-slate-900/90 border-blue-200/70 dark:border-slate-700 shadow-2xs ${
-              isExpanded ? 'p-2.5' : 'p-1.5'
+            <div className={`rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden bg-gradient-to-b from-blue-50/90 to-indigo-50/60 dark:from-slate-800/90 dark:to-slate-900/90 border-blue-200/70 dark:border-slate-700 shadow-2xs ${
+              isOpenMobile ? 'p-2' : 'p-1.5 group-hover/sidebar:p-2'
             }`}>
-              {isExpanded ? (
-                <div className="space-y-2 animate-fadeIn">
-                  {/* Card Title & Online Status Dot */}
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                      YOU'RE VIEWING AS
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  </div>
+              {/* Card Title line */}
+              <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
+                isOpenMobile
+                  ? 'max-h-6 opacity-100 mb-1.5'
+                  : 'max-h-0 opacity-0 group-hover/sidebar:max-h-6 group-hover/sidebar:opacity-100 group-hover/sidebar:mb-1.5'
+              }`}>
+                <p className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between whitespace-nowrap px-0.5">
+                  <span>YOU'RE VIEWING AS</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                </p>
+              </div>
 
-                  {/* Avatar Icon + Dropdown Select Menu */}
-                  <div className="flex items-center gap-2">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs text-white ${currentRoleMeta.iconBg}`}>
-                      <User className="w-4 h-4" />
-                    </div>
-
-                    <div className="relative flex-1 min-w-0">
-                      <select
-                        value={currentUser.role}
-                        onChange={(e) => onSwitchRole(e.target.value as UserRole)}
-                        className="w-full appearance-none rounded-xl border border-blue-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 pl-2.5 pr-6 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 transition truncate"
-                      >
-                        <option value="buyer">Recycled Material Buyer</option>
-                        <option value="seller">Factory Scrap Seller</option>
-                        <option value="technician">Circuit Board Repairer</option>
-                        <option value="admin">Corridor Admin</option>
-                      </select>
-                      <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                /* Collapsed Icon-Rail Role Indicator */
+              {/* Avatar + Select Dropdown */}
+              <div className="flex items-center gap-1.5">
                 <div 
-                  title={`Viewing as: ${currentRoleMeta.title} (Hover to switch role)`}
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center mx-auto shadow-xs text-white cursor-pointer transition-transform hover:scale-105 ${currentRoleMeta.iconBg}`}
+                  title={`Viewing as: ${currentRoleMeta.title}`}
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-xs text-white ${currentRoleMeta.iconBg}`}
                 >
-                  <User className="w-4.5 h-4.5" />
+                  <User className="w-3.5 h-3.5" />
                 </div>
-              )}
+
+                <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden relative flex-1 min-w-0 ${
+                  isOpenMobile
+                    ? 'opacity-100 max-w-[165px] pointer-events-auto'
+                    : 'opacity-0 max-w-0 pointer-events-none group-hover/sidebar:opacity-100 group-hover/sidebar:max-w-[165px] group-hover/sidebar:pointer-events-auto'
+                }`}>
+                  <select
+                    value={currentUser.role}
+                    onChange={(e) => onSwitchRole(e.target.value as UserRole)}
+                    className="w-full appearance-none rounded-lg border border-blue-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 pl-2 pr-6 py-1.5 text-[11px] font-bold text-slate-800 dark:text-slate-100 shadow-2xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500 transition truncate"
+                  >
+                    <option value="buyer">Recycled Material Buyer</option>
+                    <option value="seller">Factory Scrap Seller</option>
+                    <option value="technician">Circuit Board Repairer</option>
+                    <option value="admin">Corridor Admin</option>
+                  </select>
+                  <ChevronDown className="w-3 h-3 text-slate-400 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Scrollable Navigation Area */}
-          <div className="flex-1 overflow-y-auto px-2 py-3 space-y-1.5 no-scrollbar">
+          <div className="flex-1 overflow-y-auto px-2 py-2 space-y-1 no-scrollbar">
             
-            {/* Section Heading - shown when expanded */}
-            {isExpanded && (
-              <div className="flex justify-between items-center px-2 pt-1 pb-1 animate-fadeIn">
-                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            {/* Section Heading - Smooth CSS fade in */}
+            <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden px-2 pt-1 pb-1 ${
+              isOpenMobile
+                ? 'max-h-6 opacity-100'
+                : 'max-h-0 opacity-0 group-hover/sidebar:max-h-6 group-hover/sidebar:opacity-100'
+            }`}>
+              <div className="flex justify-between items-center whitespace-nowrap">
+                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                   {getSectionTitle()}
                 </span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
+                <span className="text-[9px] text-slate-400 dark:text-slate-500 font-mono">
                   {allowedNavItems.length} modules
                 </span>
               </div>
-            )}
+            </div>
 
-            {/* Nav Items List */}
+            {/* Nav Items List: Sleek icons (w-8 h-8), refined size, smooth text slide-out */}
             <div className="space-y-1">
               {allowedNavItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeView === item.id;
                 const isVoice = item.id === 'voice';
-
-                // High-visibility styling for Voice Assistant
-                if (isVoice) {
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => {
-                        setActiveView(item.id);
-                        setIsOpenMobile(false);
-                      }}
-                      title={t(`nav.${item.id}`, item.label)}
-                      className={`w-full flex items-center rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs transition active:scale-95 ${
-                        isExpanded ? 'px-3 py-2.5 gap-2.5 justify-start' : 'p-2.5 justify-center'
-                      }`}
-                    >
-                      <Mic className="w-4.5 h-4.5 text-white shrink-0" />
-                      {isExpanded && (
-                        <span className="truncate animate-fadeIn">{t(`nav.${item.id}`, item.label)}</span>
-                      )}
-                    </button>
-                  );
-                }
 
                 return (
                   <button
@@ -300,32 +275,45 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       setIsOpenMobile(false);
                     }}
                     title={t(`nav.${item.id}`, item.label)}
-                    className={`w-full flex items-center rounded-2xl text-xs font-semibold transition-all duration-150 active:scale-95 border ${
-                      isExpanded ? 'px-3 py-2.5 justify-between gap-2.5' : 'p-2.5 justify-center'
-                    } ${
+                    className={`w-full flex items-center h-10 px-2 rounded-xl transition-all duration-200 cursor-pointer text-left ${
                       isActive
-                        ? 'bg-emerald-600 text-white font-bold border-transparent shadow-xs'
-                        : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                        ? 'bg-emerald-600 text-white font-bold shadow-xs'
+                        : isVoice
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/40'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <Icon className={`w-4.5 h-4.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`} />
-                      {isExpanded && (
-                        <span className="truncate animate-fadeIn">{t(`nav.${item.id}`, item.label)}</span>
-                      )}
+                    {/* Icon Box: exactly 32px (w-8 h-8), delicate w-4 h-4 icon */}
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                      <Icon className={`w-4 h-4 stroke-[1.8] ${
+                        isActive 
+                          ? 'text-white' 
+                          : isVoice 
+                            ? 'text-emerald-600 dark:text-emerald-400' 
+                            : 'text-slate-500 dark:text-slate-400'
+                      }`} />
                     </div>
 
-                    {isExpanded && item.badge && (
-                      <span
-                        className={`text-[9px] px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono border shrink-0 animate-fadeIn ${
-                          isActive
-                            ? 'bg-white/20 text-white border-transparent'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
-                        }`}
-                      >
-                        {item.badge}
+                    {/* Label and Badge container: smoothly slides out on hover */}
+                    <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap overflow-hidden flex items-center justify-between ml-2 flex-1 min-w-0 ${
+                      isOpenMobile
+                        ? 'opacity-100 max-w-[170px]'
+                        : 'opacity-0 max-w-0 group-hover/sidebar:opacity-100 group-hover/sidebar:max-w-[170px]'
+                    }`}>
+                      <span className="text-xs truncate font-medium">
+                        {t(`nav.${item.id}`, item.label)}
                       </span>
-                    )}
+
+                      {item.badge && (
+                        <span className={`text-[8px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider font-mono shrink-0 ml-1.5 ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
+                        }`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
                   </button>
                 );
               })}
@@ -334,68 +322,61 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 onClick={onOpenESG}
                 title={t('nav.esgReport', 'Clean Environment Report')}
-                className={`w-full flex items-center rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border border-emerald-200/90 dark:border-emerald-800/80 font-bold text-xs hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40 transition active:scale-95 shadow-xs ${
-                  isExpanded ? 'px-3 py-2.5 justify-between gap-2' : 'p-2.5 justify-center'
-                }`}
+                className="w-full flex items-center h-10 px-2 rounded-xl transition-all duration-200 cursor-pointer text-left bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40"
               >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-sm shrink-0">🌱</span>
-                  {isExpanded && (
-                    <span className="truncate animate-fadeIn">{t('nav.esgReport', 'Clean Environment Report')}</span>
-                  )}
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-sm">
+                  🌱
                 </div>
-                {isExpanded && (
-                  <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                )}
+                <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap overflow-hidden flex items-center justify-between ml-2 flex-1 min-w-0 ${
+                  isOpenMobile
+                    ? 'opacity-100 max-w-[170px]'
+                    : 'opacity-0 max-w-0 group-hover/sidebar:opacity-100 group-hover/sidebar:max-w-[170px]'
+                }`}>
+                  <span className="text-xs font-bold truncate">
+                    {t('nav.esgReport', 'Clean Environment Report')}
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-1" />
+                </div>
               </button>
             </div>
           </div>
         </div>
 
         {/* Bottom User Profile Card & Sign Out Confirmation Trigger */}
-        <div className="p-2.5 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/80">
-          {isExpanded ? (
-            <div className="p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-xs animate-fadeIn">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-700">
-                  {currentUser.avatarText}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                    {currentUser.name}
-                  </div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                    {currentUser.company}
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={onLogout}
-                title={t('nav.logout', 'Sign Out')}
-                className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95 shrink-0"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            /* Collapsed Sign Out Button */
-            <div className="flex flex-col items-center gap-2">
+        <div className="p-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/80">
+          <div className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between shadow-2xs">
+            <div className="flex items-center gap-2 min-w-0">
               <div 
                 title={`${currentUser.name} (${currentUser.company})`}
-                className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 shadow-2xs"
+                className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-700"
               >
                 {currentUser.avatarText}
               </div>
-              <button
-                onClick={onLogout}
-                title={t('nav.logout', 'Sign Out')}
-                className="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
+
+              <div className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] whitespace-nowrap overflow-hidden min-w-0 ${
+                isOpenMobile
+                  ? 'opacity-100 max-w-[130px]'
+                  : 'opacity-0 max-w-0 group-hover/sidebar:opacity-100 group-hover/sidebar:max-w-[130px]'
+              }`}>
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  {currentUser.name}
+                </div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                  {currentUser.company}
+                </div>
+              </div>
             </div>
-          )}
+
+            <button
+              onClick={onLogout}
+              title={t('nav.logout', 'Sign Out')}
+              className={`text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95 shrink-0 ${
+                isOpenMobile ? 'block' : 'hidden group-hover/sidebar:block'
+              }`}
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
       </aside>
