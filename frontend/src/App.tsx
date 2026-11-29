@@ -32,6 +32,14 @@ export const App: React.FC = () => {
   const [isESGOpen, setIsESGOpen] = useState<boolean>(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState<boolean>(false);
 
+  // Silent warm-up ping on mount to wake up Render free-tier backend in the background
+  useEffect(() => {
+    try {
+      const baseUrl = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+      fetch(`${baseUrl}/health`, { method: 'GET', mode: 'cors' }).catch(() => {});
+    } catch {}
+  }, []);
+
   // When logging in, route user to their role-specific landing page
   const handleLogin = (user: UserProfile) => {
     setCurrentUser(user);
