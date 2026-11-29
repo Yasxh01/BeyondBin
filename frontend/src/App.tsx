@@ -225,7 +225,7 @@ export const App: React.FC = () => {
             <div className="flex items-center gap-4 text-slate-400">
               <span>Current Role: <strong className={ROLE_LABELS[currentUser.role]?.color}>{ROLE_LABELS[currentUser.role]?.title}</strong></span>
               <span>•</span>
-              <span>TiE Global Summit • Verified Industrial Mesh</span>
+              <span>Indore-Pithampur Corridor • Verified Industrial Mesh</span>
             </div>
           </div>
         </footer>

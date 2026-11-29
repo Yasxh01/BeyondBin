@@ -10,6 +10,8 @@ import {
   PackageCheck,
   TrendingUp,
   Truck,
+  Mic,
+  Volume2,
 } from 'lucide-react';
 import type { ByproductListing } from '@/types/symbiomesh';
 import { useLanguage } from '../../context/LanguageContext';
@@ -88,6 +90,65 @@ export default function BuyerDashboard({
   const [selectedId, setSelectedId] = useState<string>(listings[0]?.id ?? '');
   const [demandKg, setDemandKg] = useState<number>(5000);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>('ALL');
+  const [isVoiceListening, setIsVoiceListening] = useState<boolean>(false);
+  const [voiceSpokenStatus, setVoiceSpokenStatus] = useState<string | null>(null);
+
+  const handleVoiceSearch = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Voice recognition is supported in Google Chrome, Microsoft Edge and Android browsers.");
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'hi-IN';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      setIsVoiceListening(true);
+      setVoiceSpokenStatus("Listening / बोलिए (उदा. 'अल्युमिनियम', 'फाउंड्री सैंड', 'टेक्सटाइल')...");
+
+      recognition.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        setIsVoiceListening(false);
+        setVoiceSpokenStatus(`सुना गया: "${transcript}"`);
+
+        if (transcript.includes('alu') || transcript.includes('एल्यु') || transcript.includes('अल्मु')) {
+          setActiveCategoryFilter('Grade 6061 Aluminum Swarf');
+          setVoiceSpokenStatus('✅ Filtered: Grade 6061 Aluminum Swarf');
+        } else if (transcript.includes('sand') || transcript.includes('सैंड') || transcript.includes('रेत') || transcript.includes('कास्टिंग')) {
+          setActiveCategoryFilter('Spent Foundry Sand');
+          setVoiceSpokenStatus('✅ Filtered: Spent Foundry Sand');
+        } else if (transcript.includes('tex') || transcript.includes('कपड़ा') || transcript.includes('कॉटन')) {
+          setActiveCategoryFilter('Textile Offcuts');
+          setVoiceSpokenStatus('✅ Filtered: Textile Offcuts');
+        } else if (transcript.includes('saw') || transcript.includes('लकड़ी') || transcript.includes('बुरादा')) {
+          setActiveCategoryFilter('Untreated Sawdust');
+          setVoiceSpokenStatus('✅ Filtered: Untreated Sawdust');
+        } else {
+          setActiveCategoryFilter('ALL');
+          setVoiceSpokenStatus(`Showing all materials matching: "${transcript}"`);
+        }
+
+        setTimeout(() => setVoiceSpokenStatus(null), 4000);
+      };
+
+      recognition.onerror = () => {
+        setIsVoiceListening(false);
+        setVoiceSpokenStatus(null);
+      };
+
+      recognition.onend = () => {
+        setIsVoiceListening(false);
+      };
+
+      recognition.start();
+    } catch (err) {
+      setIsVoiceListening(false);
+      setVoiceSpokenStatus(null);
+    }
+  };
 
   const categories = useMemo(() => {
     return ['ALL', ...Array.from(new Set(listings.map(l => l.category)))];
@@ -158,11 +219,31 @@ export default function BuyerDashboard({
         {/* Sourcing Catalog */}
         <div className="space-y-4 lg:col-span-7">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Available Materials from Local Factories
-            </h3>
-            {/* Category Filter Pills */}
+            <div className="flex items-center gap-2">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                Available Materials from Local Factories
+              </h3>
+              {voiceSpokenStatus && (
+                <span className="text-[11px] font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 animate-fadeIn">
+                  {voiceSpokenStatus}
+                </span>
+              )}
+            </div>
+            {/* Category Filter Pills & Kabaad Voice Search Button */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button
+                type="button"
+                onClick={handleVoiceSearch}
+                title="Search materials with Kabaad AI Voice"
+                className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 shadow-xs flex-shrink-0 ${
+                  isVoiceListening
+                    ? 'bg-rose-600 text-white animate-pulse'
+                    : 'bg-emerald-600 hover:bg-emerald-500 text-white active:scale-95'
+                }`}
+              >
+                <Mic className="w-3.5 h-3.5" />
+                <span>{isVoiceListening ? 'Listening...' : 'बोलकर खोजें'}</span>
+              </button>
               {categories.map((cat) => (
                 <button
                   key={cat}

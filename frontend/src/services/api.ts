@@ -62,7 +62,7 @@ function getLocalUsers(): Record<string, StoredLocalUser> {
     },
     'buyer@symbiomesh.in': {
       id: 'usr-buyer-demo',
-      name: 'Tanisha Gupta',
+      name: 'Ananya Verma',
       email: 'buyer@symbiomesh.in',
       role: 'buyer',
       company: 'Indore EcoAlloys Re-Melting',
@@ -73,7 +73,7 @@ function getLocalUsers(): Record<string, StoredLocalUser> {
     },
     'tech@symbiomesh.in': {
       id: 'usr-tech-demo',
-      name: 'Yash Joshi',
+      name: 'Vikram Joshi',
       email: 'tech@symbiomesh.in',
       role: 'technician',
       company: 'Silver Sanctorum Repair Hub',

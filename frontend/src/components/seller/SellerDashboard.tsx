@@ -3,7 +3,7 @@ import { MaterialPassportResponse } from '../../types';
 import MaterialPassportModal from './MaterialPassportModal';
 import EPRCertificateModal from './EPRCertificateModal';
 import { useLanguage } from '../../context/LanguageContext';
-import { CheckCircle2, Factory, FileCheck, Cpu, ArrowUpRight, ShieldCheck, Plus } from 'lucide-react';
+import { CheckCircle2, Factory, FileCheck, Cpu, ArrowUpRight, ShieldCheck, Plus, Mic } from 'lucide-react';
 
 interface SellerDashboardProps {
   onOpenPCBScanner?: () => void;
@@ -54,6 +54,27 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{t('seller.listScrap', 'List New Scrap Material')}</span>
+            </button>
+            <button
+              onClick={() => {
+                const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                  setIsPassportModalOpen(true);
+                  return;
+                }
+                const rec = new SpeechRecognition();
+                rec.lang = 'hi-IN';
+                rec.onresult = (ev: any) => {
+                  const speech = ev.results[0][0].transcript;
+                  setIsPassportModalOpen(true);
+                };
+                rec.start();
+              }}
+              title="Dictate scrap details with Kabaad AI Voice"
+              className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold rounded-xl text-xs transition flex items-center gap-1.5 active:scale-95 shadow-2xs"
+            >
+              <Mic className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>बोलकर लिस्ट करें</span>
             </button>
             <button
               onClick={() => setIsEPROpen(true)}
