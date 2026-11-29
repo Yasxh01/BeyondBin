@@ -71,21 +71,21 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden my-8">
-        <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-800/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto animate-fadeIn">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden my-8 card-elevated">
+        <div className="flex justify-between items-center p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
           <div>
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
               Mint Industrial Material Passport
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               List Your Factory Scrap for Sale & Find Buyers (कबाड़ लिस्ट करें)
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-2xl font-bold"
+            className="text-slate-400 hover:text-slate-900 dark:hover:text-white text-xl font-bold"
           >
             ✕
           </button>
@@ -93,14 +93,14 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-950/60 border border-red-500/40 text-xs text-red-300">
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-500/40 text-xs text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Your Factory Name (आपकी फैक्ट्री का नाम)
               </label>
               <input
@@ -109,13 +109,13 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                 onChange={(e) =>
                   setFormData({ ...formData, plantName: e.target.value })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Factory Area / Sector (क्षेत्र जैसे Sector 1, 2, 3)
               </label>
               <input
@@ -124,7 +124,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                 onChange={(e) =>
                   setFormData({ ...formData, sector: e.target.value })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs"
                 required
               />
             </div>
@@ -132,7 +132,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Scrap Material Type (कबाड़ का प्रकार)
               </label>
               <select
@@ -143,7 +143,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                     category: e.target.value as ByproductCategory,
                   })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs"
               >
                 <option value="ALUMINUM_SWARF">Aluminum Swarf & Turnings (एल्युमिनियम छीलन)</option>
                 <option value="TEXTILE_OFFCUTS">Textile Offcuts & Yarn (कपड़ा कतरन)</option>
@@ -154,7 +154,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Item Name & Details (सामान का नाम)
               </label>
               <input
@@ -163,7 +163,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                 onChange={(e) =>
                   setFormData({ ...formData, materialName: e.target.value })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs"
                 required
               />
             </div>
@@ -171,7 +171,7 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Monthly Quantity in kg (मासिक वजन - किलो)
               </label>
               <input
@@ -184,13 +184,13 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                     monthlyTonnageKg: parseFloat(e.target.value) || 0,
                   })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Purity (%)
               </label>
               <input
@@ -205,13 +205,13 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                     purityPercent: parseFloat(e.target.value) || 0,
                   })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Moisture (%)
               </label>
               <input
@@ -226,23 +226,23 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                     moisturePercent: parseFloat(e.target.value) || 0,
                   })
                 }
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:border-emerald-500 outline-none"
+                className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:border-emerald-500 outline-none shadow-xs font-mono"
                 required
               />
             </div>
           </div>
 
           {/* AI/ML Arbitrage Simulation Box */}
-          <div className="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl space-y-2">
+          <div className="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 shadow-xs">
             <div className="flex justify-between items-center">
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide">
-                🤖 Profit & Savings Calculator (मुनाफा कैलकुलेटर)
+              <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Profit & Savings Calculator (मुनाफा कैलकुलेटर)
               </span>
               <button
                 type="button"
                 onClick={handlePredictML}
                 disabled={loading}
-                className="text-xs px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded font-medium transition"
+                className="text-xs px-3 py-1 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg font-medium transition shadow-xs active:scale-95"
               >
                 {loading ? 'Computing...' : 'Calculate Profit & Savings (मुनाफा जांचें)'}
               </button>
@@ -250,23 +250,21 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
 
             {mlPrediction ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 text-xs">
-                <div className="bg-slate-800/80 p-2 rounded">
-                  <span className="text-slate-400">Estimated Profit Earned:</span>
-                  <div className="text-sm font-bold text-emerald-400">
-                    ₹
-                    {mlPrediction.predictedMonthlySurplusRupees?.toLocaleString() ??
-                      '0'}
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-lg shadow-xs">
+                  <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Estimated Profit Earned:</span>
+                  <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">
+                    ₹{mlPrediction.predictedMonthlySurplusRupees?.toLocaleString() ?? '0'}
                   </div>
                 </div>
-                <div className="bg-slate-800/80 p-2 rounded">
-                  <span className="text-slate-400">Clean Air Saved:</span>
-                  <div className="text-sm font-bold text-teal-300">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-lg shadow-xs">
+                  <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Clean Air Saved:</span>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white font-mono mt-0.5">
                     {mlPrediction.co2OffsetMetricTons} MT
                   </div>
                 </div>
-                <div className="bg-slate-800/80 p-2 rounded col-span-2 sm:col-span-1">
-                  <span className="text-slate-400">Machine Needed:</span>
-                  <div className="text-xs font-bold text-amber-400">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-lg shadow-xs col-span-2 sm:col-span-1">
+                  <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Machine Needed:</span>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                     {mlPrediction.intermediateProcessingRequired
                       ? 'Needs Pre-Shredding'
                       : 'Direct to Buyer'}
@@ -274,25 +272,25 @@ export const MaterialPassportModal: React.FC<MaterialPassportModalProps> = ({
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Click &quot;Calculate Profit & Savings&quot; to estimate your extra earnings
                 and clean air savings before listing.
               </p>
             )}
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-medium transition"
+              className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium transition shadow-xs"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-sm font-bold shadow-lg shadow-emerald-900/30 transition"
+              className="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-lg text-sm font-bold shadow-xs transition active:scale-95"
             >
               {loading ? 'Listing...' : 'List Scrap & Find Buyer (कबाड़ लिस्ट करें)'}
             </button>

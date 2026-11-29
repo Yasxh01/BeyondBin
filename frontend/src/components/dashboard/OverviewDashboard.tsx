@@ -148,18 +148,18 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
       {/* 4 Clean Minimal KPI Cards (Dynamic Values on Time Click) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Waste Diverted */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition card-elevated">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               {t('dash.kpi.diverted', 'Scrap Diverted from Dumps')}
             </span>
-            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
-              <TrendingUp className="w-3 h-3 mr-0.5" /> {kpiData.trendD}
+            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+              <TrendingUp className="w-3 h-3" /> {kpiData.trendD}
             </span>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-slate-900 dark:text-white">{kpiData.diverted}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">kg</span>
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className="text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">{kpiData.diverted}</span>
+            <span className="text-xs font-semibold text-slate-400 font-mono">kg</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
             Diverted across 10 corridor plants ({timeframe.toUpperCase()})
@@ -167,18 +167,18 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         </div>
 
         {/* Card 2: Money Saved / Profit */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition card-elevated">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               {t('dash.kpi.profit', 'Extra Factory Profit Earned')}
             </span>
-            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
-              <TrendingUp className="w-3 h-3 mr-0.5" /> {kpiData.trendP}
+            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+              <TrendingUp className="w-3 h-3" /> {kpiData.trendP}
             </span>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400">₹{kpiData.profit}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Lakhs</span>
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className="text-3xl font-black font-mono tracking-tight text-emerald-600 dark:text-emerald-400">₹{kpiData.profit}</span>
+            <span className="text-xs font-semibold text-slate-400 font-mono">Lakhs</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
             Avoided dumping fees + byproduct sales revenue
@@ -186,18 +186,18 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         </div>
 
         {/* Card 3: Carbon Offset */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition card-elevated">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               {t('dash.kpi.air', 'Clean Air Saved')}
             </span>
-            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
-              <Sparkles className="w-3 h-3 mr-0.5" /> CPCB Target
+            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+              <Sparkles className="w-3 h-3" /> CPCB Target
             </span>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-slate-900 dark:text-white">{kpiData.co2}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Metric Tons</span>
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className="text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">{kpiData.co2}</span>
+            <span className="text-xs font-semibold text-slate-400 font-mono">Metric Tons</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
             Zero burning & virgin smelting emissions
@@ -205,18 +205,18 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         </div>
 
         {/* Card 4: Safe Deals Completed */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-emerald-500/40 transition">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition card-elevated">
           <div className="flex justify-between items-start">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Govt & Quality Compliant
             </span>
-            <span className="flex items-center text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-mono">
-              <CheckCircle2 className="w-3 h-3 mr-0.5" /> Verified
+            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+              <CheckCircle2 className="w-3 h-3" /> Verified
             </span>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-slate-900 dark:text-white">{kpiData.compliance}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Rate</span>
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className="text-3xl font-black font-mono tracking-tight text-slate-900 dark:text-white">{kpiData.compliance}</span>
+            <span className="text-xs font-semibold text-slate-400 font-mono">Rate</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
             10/10 certified plants with audit trail
@@ -361,7 +361,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                 <Sliders className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 Live Arbitrage Simulator
               </span>
-              <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold text-xs bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60">
+              <span className="font-mono text-slate-800 dark:text-slate-200 font-bold text-xs bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 shadow-xs">
                 {simulatedVolumeKg.toLocaleString()} kg
               </span>
             </div>
@@ -470,23 +470,24 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Recent Batches & Deals Table */}
-        <div className="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm">
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs card-elevated">
           <div className="flex justify-between items-center mb-4">
             <div>
-              <h3 className="text-base font-bold text-white">Recent Material Batches & Deals</h3>
-              <p className="text-xs text-slate-400">Live feed of verified waste trades happening right now</p>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Recent Material Batches & Deals</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Live feed of verified waste trades happening right now</p>
             </div>
             <button
               onClick={() => onNavigate('auction')}
-              className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
+              className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1"
             >
-              View All Live &rarr;
+              <span>View All Live</span>
+              <span className="font-mono">&rarr;</span>
             </button>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950 text-slate-400 uppercase font-semibold text-[10px] border-b border-slate-800">
+              <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 uppercase font-semibold text-[10px] border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Batch ID</th>
                   <th className="py-2.5 px-3">Material</th>
@@ -496,61 +497,61 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   <th className="py-2.5 px-3 text-right">Value</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                <tr className="hover:bg-slate-800/40 transition">
-                  <td className="py-3 px-3 font-mono font-medium text-emerald-400">LOT-PTH-402</td>
-                  <td className="py-3 px-3 font-medium text-white">Aluminum Swarf (Grade 6061)</td>
-                  <td className="py-3 px-3 text-slate-400">Malwa Auto Castings</td>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
+                <tr className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                  <td className="py-3 px-3 font-mono font-medium text-emerald-600 dark:text-emerald-400">LOT-PTH-402</td>
+                  <td className="py-3 px-3 font-medium text-slate-900 dark:text-white">Aluminum Swarf (Grade 6061)</td>
+                  <td className="py-3 px-3 text-slate-500 dark:text-slate-400">Malwa Auto Castings</td>
                   <td className="py-3 px-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Weighbridge Checked
                     </span>
                   </td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">96.5%</td>
-                  <td className="py-3 px-3 text-right font-bold text-white">₹3,01,500</td>
+                  <td className="py-3 px-3 font-mono text-emerald-600 dark:text-emerald-400">96.5%</td>
+                  <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white font-mono">₹3,01,500</td>
                 </tr>
 
-                <tr className="hover:bg-slate-800/40 transition">
-                  <td className="py-3 px-3 font-mono font-medium text-emerald-400">LOT-PTH-215</td>
-                  <td className="py-3 px-3 font-medium text-white">Cotton Fabric Offcuts</td>
-                  <td className="py-3 px-3 text-slate-400">Pratibha Syntex Ltd</td>
+                <tr className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                  <td className="py-3 px-3 font-mono font-medium text-emerald-600 dark:text-emerald-400">LOT-PTH-215</td>
+                  <td className="py-3 px-3 font-medium text-slate-900 dark:text-white">Cotton Fabric Offcuts</td>
+                  <td className="py-3 px-3 text-slate-500 dark:text-slate-400">Pratibha Syntex Ltd</td>
                   <td className="py-3 px-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500" />
                       Dispatched
                     </span>
                   </td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">92.0%</td>
-                  <td className="py-3 px-3 text-right font-bold text-white">₹87,400</td>
+                  <td className="py-3 px-3 font-mono text-emerald-600 dark:text-emerald-400">92.0%</td>
+                  <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white font-mono">₹87,400</td>
                 </tr>
 
-                <tr className="hover:bg-slate-800/40 transition">
-                  <td className="py-3 px-3 font-mono font-medium text-emerald-400">LOT-PCB-881</td>
-                  <td className="py-3 px-3 font-medium text-white">Telecom Circuit Microchips</td>
-                  <td className="py-3 px-3 text-slate-400">OptiComm Systems</td>
+                <tr className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                  <td className="py-3 px-3 font-mono font-medium text-emerald-600 dark:text-emerald-400">LOT-PCB-881</td>
+                  <td className="py-3 px-3 font-medium text-slate-900 dark:text-white">Telecom Circuit Microchips</td>
+                  <td className="py-3 px-3 text-slate-500 dark:text-slate-400">OptiComm Systems</td>
                   <td className="py-3 px-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Salvaged (Not Burned)
                     </span>
                   </td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">94.8%</td>
-                  <td className="py-3 px-3 text-right font-bold text-emerald-400">₹3,600</td>
+                  <td className="py-3 px-3 font-mono text-emerald-600 dark:text-emerald-400">94.8%</td>
+                  <td className="py-3 px-3 text-right font-bold text-emerald-600 dark:text-emerald-400 font-mono">₹3,600</td>
                 </tr>
 
-                <tr className="hover:bg-slate-800/40 transition">
-                  <td className="py-3 px-3 font-mono font-medium text-emerald-400">LOT-PTH-109</td>
-                  <td className="py-3 px-3 font-medium text-white">Foundry Silica Sand</td>
-                  <td className="py-3 px-3 text-slate-400">Force Motors Foundry</td>
+                <tr className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                  <td className="py-3 px-3 font-mono font-medium text-emerald-600 dark:text-emerald-400">LOT-PTH-109</td>
+                  <td className="py-3 px-3 font-medium text-slate-900 dark:text-white">Foundry Silica Sand</td>
+                  <td className="py-3 px-3 text-slate-500 dark:text-slate-400">Force Motors Foundry</td>
                   <td className="py-3 px-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-[11px] font-semibold tracking-tight shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                       Bidding Live
                     </span>
                   </td>
-                  <td className="py-3 px-3 font-mono text-emerald-400">89.2%</td>
-                  <td className="py-3 px-3 text-right font-bold text-white">₹35,000</td>
+                  <td className="py-3 px-3 font-mono text-emerald-600 dark:text-emerald-400">89.2%</td>
+                  <td className="py-3 px-3 text-right font-bold text-slate-900 dark:text-white font-mono">₹35,000</td>
                 </tr>
               </tbody>
             </table>
@@ -558,11 +559,11 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         </div>
 
         {/* Right: Quality Score Donut (Matching Reneonix "Quality Score") */}
-        <div className="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs flex flex-col justify-between card-elevated">
           <div>
             <div className="flex justify-between items-start">
-              <h3 className="text-base font-bold text-white">Average Material Purity</h3>
-              <span className="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Last 7 Days</span>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Average Material Purity</h3>
+              <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded font-mono">Last 7 Days</span>
             </div>
 
             {/* Circular Gauge */}
@@ -573,7 +574,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   <path
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     fill="none"
-                    stroke="#1e293b"
+                    stroke="currentColor"
+                    className="text-slate-200 dark:text-slate-800"
                     strokeWidth="3.5"
                   />
                   {/* 92% Arc */}
@@ -587,58 +589,58 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
                   />
                 </svg>
                 <div className="absolute flex flex-col items-center">
-                  <span className="text-3xl font-black text-white">92%</span>
-                  <span className="text-[10px] text-emerald-400 font-semibold">High Grade</span>
+                  <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">92%</span>
+                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">High Grade</span>
                 </div>
               </div>
-              <span className="text-xs text-slate-400 mt-2">↑ 6.0% cleaner than industry average</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 mt-2">↑ 6.0% cleaner than industry average</span>
             </div>
 
             {/* Breakdown bars */}
             <div className="space-y-2.5 text-xs">
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-400">Low Contamination</span>
-                  <span className="font-bold text-slate-200">92%</span>
+                  <span className="text-slate-500 dark:text-slate-400">Low Contamination</span>
+                  <span className="font-bold text-slate-900 dark:text-slate-200 font-mono">92%</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: '92%' }} />
                 </div>
               </div>
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-400">Sorting Accuracy</span>
-                  <span className="font-bold text-slate-200">93%</span>
+                  <span className="text-slate-500 dark:text-slate-400">Sorting Accuracy</span>
+                  <span className="font-bold text-slate-900 dark:text-slate-200 font-mono">93%</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-teal-500 rounded-full" style={{ width: '93%' }} />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-400">Low Moisture Level</span>
-                  <span className="font-bold text-slate-200">91%</span>
-                </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-blue-500 rounded-full" style={{ width: '91%' }} />
+                <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div className="h-full bg-emerald-600 rounded-full" style={{ width: '93%' }} />
                 </div>
               </div>
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-400">Pure Usable Metal/Fiber</span>
-                  <span className="font-bold text-slate-200">90%</span>
+                  <span className="text-slate-500 dark:text-slate-400">Low Moisture Level</span>
+                  <span className="font-bold text-slate-900 dark:text-slate-200 font-mono">91%</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: '91%' }} />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between text-[11px] mb-1">
+                  <span className="text-slate-500 dark:text-slate-400">Pure Usable Metal/Fiber</span>
+                  <span className="font-bold text-slate-900 dark:text-slate-200 font-mono">90%</span>
+                </div>
+                <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div className="h-full bg-emerald-400 rounded-full" style={{ width: '90%' }} />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-800 mt-4 text-center">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4 text-center">
             {(!currentUser || currentUser.role === 'technician' || currentUser.role === 'admin') ? (
               <button
                 onClick={() => onNavigate('pcb')}
@@ -674,77 +676,77 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onNavigate
         {(!currentUser || currentUser.role === 'buyer' || currentUser.role === 'admin') && (
           <button
             onClick={() => onNavigate('catalog')}
-            className="p-4 bg-slate-900 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">📦</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Buy Materials</div>
-            <div className="text-[11px] text-slate-400">Aluminum, plastic & fabric</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Buy Materials</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Aluminum, plastic & fabric</div>
           </button>
         )}
 
         {(!currentUser || currentUser.role === 'seller' || currentUser.role === 'admin') && (
           <button
             onClick={() => onNavigate('seller')}
-            className="p-4 bg-slate-900 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">🏭</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Sell Factory Scrap</div>
-            <div className="text-[11px] text-slate-400">List scrap & get certificates</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Sell Factory Scrap</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">List scrap & get certificates</div>
           </button>
         )}
 
         {(!currentUser || currentUser.role === 'seller' || currentUser.role === 'buyer' || currentUser.role === 'admin') && (
           <button
             onClick={() => onNavigate('auction')}
-            className="p-4 bg-slate-900 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">⚡</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-amber-400 transition">Live Scrap Bidding</div>
-            <div className="text-[11px] text-slate-400">Real-time auction room</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Live Scrap Bidding</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Real-time auction room</div>
           </button>
         )}
 
         {(!currentUser || currentUser.role === 'seller' || currentUser.role === 'buyer' || currentUser.role === 'admin') && (
           <button
             onClick={() => onNavigate('escrow')}
-            className="p-4 bg-slate-900 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">⚖️</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Safe Pay Weighbridge</div>
-            <div className="text-[11px] text-slate-400">Digital escrow settlement</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Safe Pay Weighbridge</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Digital escrow settlement</div>
           </button>
         )}
 
         {(!currentUser || currentUser.role === 'technician') && (
           <button
             onClick={() => onNavigate('pcb')}
-            className="p-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">🔬</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Circuit Scanner</div>
-            <div className="text-[11px] text-slate-400">Detect chips & claim bounties</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Circuit Scanner</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Detect chips & claim bounties</div>
           </button>
         )}
 
         {(!currentUser || currentUser.role === 'technician' || currentUser.role === 'admin') && (
           <button
             onClick={() => onNavigate('gis')}
-            className="p-4 bg-slate-900 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">🗺️</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Corridor Route Map</div>
-            <div className="text-[11px] text-slate-400">Transport & freight savings</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Corridor Route Map</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Transport & freight savings</div>
           </button>
         )}
 
         {(!currentUser || currentUser.role === 'technician' || currentUser.role === 'seller' || currentUser.role === 'buyer') && (
           <button
             onClick={() => onNavigate('voice')}
-            className="p-4 bg-slate-900 hover:bg-emerald-950/40 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition group"
+            className="p-4 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl text-left transition duration-200 shadow-xs group active:scale-98"
           >
             <span className="text-xl">🎙️</span>
-            <div className="text-xs font-bold text-white mt-2 group-hover:text-emerald-400 transition">Voice & WhatsApp</div>
-            <div className="text-[11px] text-slate-400">बोलकर या चैट से भाव जानें</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">Voice & WhatsApp</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">बोलकर या चैट से भाव जानें</div>
           </button>
         )}
       </div>

@@ -126,11 +126,11 @@ export default function BuyerDashboard({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header Banner - Clean Minimal Swiss Style */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs card-elevated">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Recycled Material Marketplace • Indore–Pithampur
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -143,11 +143,11 @@ export default function BuyerDashboard({
           <div className="grid grid-cols-2 gap-3 text-right">
             <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 py-2.5">
               <p className="text-xs text-slate-500 dark:text-slate-400">Available Materials</p>
-              <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{listings.length} Types</p>
+              <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 font-mono">{listings.length} Types</p>
             </div>
             <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-4 py-2.5">
               <p className="text-xs text-slate-500 dark:text-slate-400">Avg. Delivery Distance</p>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">13.0 km</p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white font-mono">13.0 km</p>
             </div>
           </div>
         </div>
@@ -191,8 +191,8 @@ export default function BuyerDashboard({
                   onKeyDown={(e) => e.key === 'Enter' && setSelectedId(item.id)}
                   className={`cursor-pointer rounded-xl border p-4 transition-all duration-200 ${
                     isSelected
-                      ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-md ring-2 ring-emerald-500/20'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500/40 hover:shadow-sm'
+                      ? 'border-slate-900 dark:border-white bg-slate-50 dark:bg-slate-800/80 shadow-xs ring-1 ring-slate-900/10 dark:ring-white/20'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-400 dark:hover:border-slate-700 hover:shadow-xs'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -203,8 +203,8 @@ export default function BuyerDashboard({
                       <h4 className="font-bold text-slate-900 dark:text-white">{item.category}</h4>
                     </div>
                     {item.cpcbCertified && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
-                        <CheckCircle2 className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         CPCB Safe
                       </span>
                     )}
@@ -269,9 +269,9 @@ export default function BuyerDashboard({
 
         {/* Interactive Corporate Savings & Surplus Calculator */}
         <div className="lg:col-span-5">
-          <div className="sticky top-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <div className="sticky top-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs card-elevated">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 <Calculator className="h-5 w-5" />
               </div>
               <div>
@@ -289,11 +289,11 @@ export default function BuyerDashboard({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="demand-slider"
-                  className="text-sm font-medium text-slate-700 dark:text-slate-300"
+                  className="text-xs font-semibold text-slate-600 dark:text-slate-300"
                 >
                   {t('buyer.demand', 'Monthly Raw Material Needed')}
                 </label>
-                <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-sm font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-bold font-mono text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-slate-700">
                   {demandKg.toLocaleString('en-IN')} kg / mo
                 </span>
               </div>
@@ -353,23 +353,23 @@ export default function BuyerDashboard({
 
             {/* Result Cards - Bento High Contrast Minimal Style */}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 p-4 shadow-sm">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                  <TrendingUp className="h-3.5 w-3.5" />
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 shadow-xs">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
                   Monthly Net Savings
                 </div>
-                <p className="mt-1.5 text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">
+                <p className="mt-1.5 text-2xl font-black font-mono tracking-tight text-emerald-600 dark:text-emerald-400">
                   ₹{economics.monthlySavings.toLocaleString('en-IN')}
                 </p>
-                <p className="text-[11px] text-emerald-600/80 dark:text-emerald-400/80">per month saved</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">per month saved</p>
               </div>
 
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
                   <Leaf className="h-3.5 w-3.5 text-emerald-500" />
                   Annualized Surplus
                 </div>
-                <p className="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white">
+                <p className="mt-1.5 text-2xl font-black font-mono tracking-tight text-slate-900 dark:text-white">
                   ₹{economics.annualSavingsLakhs.toFixed(1)} Lakhs
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">

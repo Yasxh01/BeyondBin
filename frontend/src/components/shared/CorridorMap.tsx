@@ -232,38 +232,39 @@ export const CorridorMap: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 rounded-md text-xs font-semibold uppercase tracking-wider mb-2">
-            <span>🗺️</span> Indore-Pithampur Industrial Corridor GIS ("Detroit of India")
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-md text-xs font-semibold uppercase tracking-wider mb-2 shadow-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Indore-Pithampur Industrial Corridor GIS ("Detroit of India")
           </div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Google Maps Corridor Network & Freight Logistics Engine</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Real-time GPS telemetry of 10 anchor manufacturing plants across Pithampur Sectors 1-3 & Sanwer Road</p>
         </div>
 
         {/* View Switcher Controls */}
-        <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
           <button
             onClick={() => setMapMode('google')}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              mapMode === 'google' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              mapMode === 'google' ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            🛰️ Google Maps
+            Google Maps
           </button>
           <button
             onClick={() => setMapMode('satellite')}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              mapMode === 'satellite' ? 'bg-slate-900 dark:bg-slate-800 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              mapMode === 'satellite' ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            🗺️ Live Satellite View
+            Live Satellite
           </button>
           <button
             onClick={() => setMapMode('schematic')}
             className={`px-3 py-1.5 rounded-lg font-medium transition ${
-              mapMode === 'schematic' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              mapMode === 'schematic' ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs border border-slate-200 dark:border-slate-700' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            ⚡ Highway Grid
+            Highway Grid
           </button>
         </div>
       </div>
@@ -374,17 +375,17 @@ export const CorridorMap: React.FC = () => {
         <div className="lg:col-span-4 space-y-4">
           {/* Plant Telemetry Card */}
           {selectedPlant && (
-            <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
-              <div className="flex justify-between items-start border-b border-slate-800 pb-3">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3 text-xs shadow-xs card-elevated">
+              <div className="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <span className="inline-flex items-center gap-1 text-[10px] uppercase font-mono px-2 py-0.5 bg-slate-800 text-slate-200 border border-slate-700 rounded-md">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase font-mono px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     {selectedPlant.id}
                   </span>
-                  <h3 className="text-sm font-bold text-white mt-1">{selectedPlant.name}</h3>
-                  <p className="text-[11px] text-slate-400">{selectedPlant.sector}</p>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1.5">{selectedPlant.name}</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">{selectedPlant.sector}</p>
                 </div>
-                <div className="text-right font-mono text-[10px] text-slate-500">
+                <div className="text-right font-mono text-[10px] text-slate-400">
                   {selectedPlant.lat.toFixed(4)}° N<br />
                   {selectedPlant.lng.toFixed(4)}° E
                 </div>
@@ -392,25 +393,25 @@ export const CorridorMap: React.FC = () => {
 
               <div className="space-y-2">
                 <div>
-                  <span className="text-slate-400">Factory Industry:</span>
-                  <p className="text-white font-medium">{selectedPlant.primaryIndustry}</p>
+                  <span className="text-slate-500 dark:text-slate-400">Factory Industry:</span>
+                  <p className="text-slate-900 dark:text-white font-medium">{selectedPlant.primaryIndustry}</p>
                 </div>
                 <div>
-                  <span className="text-slate-400">Scrap Material (कबाड़ सामग्री):</span>
-                  <p className="text-emerald-400 font-semibold">{selectedPlant.byproductName} ({selectedPlant.category})</p>
+                  <span className="text-slate-500 dark:text-slate-400">Scrap Material (कबाड़ सामग्री):</span>
+                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold">{selectedPlant.byproductName} ({selectedPlant.category})</p>
                 </div>
                 <div>
-                  <span className="text-slate-400">Monthly Quantity:</span>
-                  <p className="text-white font-mono font-bold">
+                  <span className="text-slate-500 dark:text-slate-400">Monthly Quantity:</span>
+                  <p className="text-slate-900 dark:text-white font-mono font-bold">
                     {selectedPlant.monthlyOutputKg > 0 ? `${selectedPlant.monthlyOutputKg.toLocaleString()} kg/month` : 'Regular Bulk Buyer'}
                   </p>
                 </div>
                 {selectedPlant.idleMachineHours && (
-                  <div className="p-2.5 bg-slate-900 border border-slate-800 rounded-lg">
-                    <span className="text-slate-200 font-semibold flex items-center gap-1">
-                      ⚙️ Available Machine Time (उपलब्ध मशीन):
+                  <div className="p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg">
+                    <span className="text-slate-800 dark:text-slate-200 font-semibold flex items-center gap-1">
+                      Available Machine Time (उपलब्ध मशीन):
                     </span>
-                    <p className="text-slate-300 mt-0.5">{selectedPlant.idleMachineHours}</p>
+                    <p className="text-slate-600 dark:text-slate-300 mt-0.5">{selectedPlant.idleMachineHours}</p>
                   </div>
                 )}
               </div>
@@ -418,19 +419,19 @@ export const CorridorMap: React.FC = () => {
           )}
 
           {/* Interactive Route Calculator */}
-          <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
-            <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3 text-xs shadow-xs card-elevated">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
               <span>🚚</span> {t('gis.title', 'Truck & Delivery Cost Calculator')}
             </h4>
-            <p className="text-[11px] text-slate-400">{t('gis.sub', 'Calculate distance, truck freight, and how much money you save')}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{t('gis.sub', 'Calculate distance, truck freight, and how much money you save')}</p>
 
             <div className="space-y-2.5 pt-1">
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">{t('gis.origin', 'Sending Factory (Seller)')}:</label>
+                <label className="text-[10px] uppercase font-mono text-slate-500 dark:text-slate-400 block mb-1">{t('gis.origin', 'Sending Factory (Seller)')}:</label>
                 <select
                   value={originId}
                   onChange={(e) => setOriginId(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 text-xs focus:outline-none focus:border-teal-500"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-lg p-2 text-xs focus:outline-none focus:border-emerald-500"
                 >
                   {plants.filter((p) => p.monthlyOutputKg > 0).map((p) => (
                     <option key={p.id} value={p.id}>{p.name} ({p.sector})</option>
@@ -439,11 +440,11 @@ export const CorridorMap: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">{t('gis.dest', 'Receiving Factory (Buyer)')}:</label>
+                <label className="text-[10px] uppercase font-mono text-slate-500 dark:text-slate-400 block mb-1">{t('gis.dest', 'Receiving Factory (Buyer)')}:</label>
                 <select
                   value={destId}
                   onChange={(e) => setDestId(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 text-xs focus:outline-none focus:border-teal-500"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-lg p-2 text-xs focus:outline-none focus:border-emerald-500"
                 >
                   {plants.map((p) => (
                     <option key={p.id} value={p.id}>{p.name} ({p.sector})</option>
@@ -452,12 +453,12 @@ export const CorridorMap: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">{t('gis.weight', 'Scrap Weight in kg')}:</label>
+                <label className="text-[10px] uppercase font-mono text-slate-500 dark:text-slate-400 block mb-1">{t('gis.weight', 'Scrap Weight in kg')}:</label>
                 <input
                   type="number"
                   value={shipmentWeightKg}
                   onChange={(e) => setShipmentWeightKg(Number(e.target.value))}
-                  className="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 text-xs focus:outline-none focus:border-teal-500"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-lg p-2 text-xs focus:outline-none focus:border-emerald-500 font-mono"
                   step="500"
                   min="500"
                 />
@@ -467,28 +468,28 @@ export const CorridorMap: React.FC = () => {
                 type="button"
                 onClick={handleCalculateRoute}
                 disabled={routingLoading}
-                className="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-xl text-xs shadow-md transition disabled:opacity-50"
+                className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg text-xs shadow-xs transition active:scale-95 disabled:opacity-50"
               >
-                {routingLoading ? 'Calculating Delivery Route...' : `⚡ ${t('gis.calculate', 'Calculate Route & Savings')}`}
+                {routingLoading ? 'Calculating Delivery Route...' : t('gis.calculate', 'Calculate Route & Savings')}
               </button>
 
               {routeResult && (
-                <div className="p-3 bg-teal-950/40 border border-teal-500/30 rounded-xl space-y-1.5 text-[11px] mt-2 animate-fadeIn">
+                <div className="p-3.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 text-[11px] mt-2 animate-fadeIn">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Highway Road Distance (सड़क की दूरी):</span>
-                    <span className="text-white font-bold">{routeResult.distanceKm ?? 14.2} km ({routeResult.transitMinutes ?? 28} mins)</span>
+                    <span className="text-slate-500 dark:text-slate-400">Highway Road Distance:</span>
+                    <span className="text-slate-900 dark:text-white font-mono font-medium">{routeResult.distanceKm ?? 14.2} km ({routeResult.transitMinutes ?? 28} mins)</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Estimated Truck Delivery Cost (ट्रक भाड़ा):</span>
-                    <span className="text-teal-300 font-bold">₹{(routeResult.estimatedFreightRupees ?? 2840).toLocaleString()}</span>
+                    <span className="text-slate-500 dark:text-slate-400">Estimated Freight:</span>
+                    <span className="text-slate-900 dark:text-white font-mono font-semibold">₹{(routeResult.estimatedFreightRupees ?? 2840).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Garbage Dumping Fees Saved (कूड़ेदान की बचत):</span>
-                    <span className="text-emerald-400 font-bold">₹{(routeResult.conventionalTippingCostRupees ?? 25000).toLocaleString()}</span>
+                    <span className="text-slate-500 dark:text-slate-400">Dumping Fees Avoided:</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-mono font-semibold">₹{(routeResult.conventionalTippingCostRupees ?? 25000).toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between border-t border-teal-500/30 pt-1 text-xs">
-                    <span className="text-slate-300 font-semibold">Total Net Money Saved (कुल शुद्ध बचत):</span>
-                    <span className="text-emerald-400 font-black">+₹{(routeResult.netLogisticsSavingsRupees ?? 22160).toLocaleString()}</span>
+                  <div className="flex justify-between border-t border-slate-200 dark:border-slate-800 pt-2 text-xs">
+                    <span className="text-slate-900 dark:text-white font-semibold">Net Money Saved:</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-mono font-bold">+₹{(routeResult.netLogisticsSavingsRupees ?? 22160).toLocaleString()}</span>
                   </div>
                 </div>
               )}

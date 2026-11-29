@@ -48,11 +48,11 @@ export const FactoryMeshSlots: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Banner - Clean Minimal Swiss Style */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs card-elevated">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-md text-[11px] font-semibold tracking-tight shadow-xs mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Rent Nearby Factory Machines (मशीन किराए पर लें)
             </div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Rent Furnaces, Shredders & Crushers by the Hour</h2>
@@ -88,12 +88,13 @@ export const FactoryMeshSlots: React.FC = () => {
                     {slot.id}
                   </span>
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded font-semibold ${
+                    className={`inline-flex items-center text-[10px] px-2 py-0.5 rounded font-semibold border ${
                       isBooked 
-                        ? 'bg-slate-100 dark:bg-slate-800 text-slate-500' 
-                        : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60'
+                        ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700' 
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                     }`}
                   >
+                    <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${isBooked ? 'bg-slate-400' : 'bg-emerald-500'}`} />
                     {isBooked ? 'BOOKED' : 'AVAILABLE'}
                   </span>
                 </div>
@@ -144,7 +145,8 @@ export const FactoryMeshSlots: React.FC = () => {
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden p-6 relative">
             <div className="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <span className="text-[10px] font-mono uppercase bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   {selectedSlot.id} • {selectedSlot.sector}
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">{selectedSlot.machineType}</h3>
@@ -159,11 +161,11 @@ export const FactoryMeshSlots: React.FC = () => {
             </div>
 
             {confirmedBooking ? (
-              <div className="my-6 p-5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl space-y-3 text-xs">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
+              <div className="my-6 p-5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 text-xs shadow-xs">
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
                   <CheckCircle2 className="w-4 h-4" /> Machine Slot Reserved Successfully!
                 </div>
-                <div className="p-3 bg-white dark:bg-slate-950 rounded-lg font-mono text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 bg-white dark:bg-slate-900 rounded-lg font-mono text-slate-700 dark:text-slate-300 space-y-1 border border-slate-200 dark:border-slate-800">
                   <div><strong>Booking Code:</strong> <span className="text-emerald-600 dark:text-emerald-400 font-bold">{confirmedBooking.bookingCode}</span></div>
                   <div><strong>Client:</strong> {confirmedBooking.clientPlantName}</div>
                   <div><strong>Duration:</strong> {confirmedBooking.hoursBooked} Hours</div>

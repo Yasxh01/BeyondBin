@@ -367,8 +367,8 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                 disabled={loading}
                 className={`whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium transition flex-shrink-0 ${
                   isLight 
-                    ? 'bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-900 shadow-sm' 
-                    : 'bg-slate-800 hover:bg-indigo-950/60 border border-slate-700/80 hover:border-indigo-500/40 text-slate-300 hover:text-white'
+                    ? 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 shadow-xs' 
+                    : 'bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white'
                 }`}
               >
                 {prompt}
@@ -421,8 +421,8 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
                           onClick={() => speakHindi(msg.hindiSpeech!)}
                           className={`flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md transition ${
                             isLight 
-                              ? 'text-slate-700 hover:text-emerald-700 bg-slate-100 border border-slate-200 hover:bg-emerald-50' 
-                              : 'text-slate-300 hover:text-emerald-400 bg-slate-900/60'
+                              ? 'text-slate-700 hover:text-slate-900 bg-slate-100 border border-slate-200 hover:bg-slate-200' 
+                              : 'text-slate-300 hover:text-white bg-slate-900/60'
                           }`}
                           title="Listen in Hindi"
                         >

@@ -215,13 +215,13 @@ export default function AuctionRoom({
       <div className="flex flex-col gap-4 border-b border-slate-100 dark:border-slate-800 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
-              <Flame className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              ⚡ {t('auction.liveTitle', 'Live Scrap Bidding')}
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              {t('auction.liveTitle', 'Live Scrap Bidding')}
             </span>
             <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{lotId}</span>
             <span
-              className="rounded-full px-2 py-0.5 text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+              className="rounded-md px-2 py-0.5 text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
             >
               Corridor Live Auction
             </span>
@@ -234,7 +234,7 @@ export default function AuctionRoom({
             secondsLeft === 0
               ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
               : isClosingSoon
-                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 animate-pulse'
+                ? 'bg-slate-900 dark:bg-slate-800 text-emerald-400 border-emerald-500/60'
                 : 'bg-slate-900 dark:bg-slate-800 text-white border-slate-800 dark:border-slate-700'
           }`}
         >
@@ -297,7 +297,7 @@ export default function AuctionRoom({
                   type="button"
                   disabled={submitting || secondsLeft === 0}
                   onClick={() => submitBid(leadingBid + inc)}
-                  className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 transition hover:bg-emerald-100 dark:hover:bg-emerald-900/40 disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 transition hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 active:scale-95 font-mono"
                 >
                   +₹{inc.toFixed(2)} (₹{(leadingBid + inc).toFixed(2)})
                 </button>
@@ -372,7 +372,8 @@ export default function AuctionRoom({
                       {bid.bidderName}
                     </span>
                     {idx === 0 && (
-                      <span className="rounded bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                      <span className="inline-flex items-center gap-1 rounded bg-slate-100 dark:bg-slate-700 px-2 py-0.5 text-[10px] font-bold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-600 shadow-xs">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         LEADING
                       </span>
                     )}

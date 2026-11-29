@@ -112,15 +112,15 @@ export default function TrustWeighStepper({
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-bold text-lg">
-            <ShieldCheck className="h-6 w-6" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-lg">
+            <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                 {t('escrow.title', 'Safe Pay: Weigh on Scale & Get Paid Instantly')}
               </h3>
-              <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-mono px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
+              <span className="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                 Automatic Bank Transfer
               </span>
             </div>
@@ -133,7 +133,7 @@ export default function TrustWeighStepper({
         <button
           type="button"
           onClick={resetDemo}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 transition active:scale-95 shadow-sm"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 transition active:scale-95 shadow-xs"
         >
           <RotateCcw className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
           Reset Stepper
@@ -152,9 +152,9 @@ export default function TrustWeighStepper({
               onClick={() => setEscrow((prev) => ({ ...prev, step }))}
               className={`relative flex items-center gap-3 rounded-2xl border p-4 transition-all cursor-pointer ${
                 completed
-                  ? 'border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
+                  ? 'border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/60 text-slate-900 dark:text-white'
                   : active
-                  ? 'border-emerald-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm ring-2 ring-emerald-500/20'
+                  ? 'border-emerald-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs ring-2 ring-emerald-500/20'
                   : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 hover:border-slate-300'
               }`}
             >
@@ -265,7 +265,7 @@ export default function TrustWeighStepper({
                 </button>
               </div>
 
-              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800/60 text-[11px] text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+              <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300 flex items-center gap-2 shadow-xs">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                 <span>Smart contract locks payment until both buyer and seller weighbridge receipts match.</span>
               </div>
@@ -276,7 +276,7 @@ export default function TrustWeighStepper({
           {escrow.step === 3 && (
             <div className="space-y-3 py-2">
               <div className="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400">
-                <div className="w-8 h-8 rounded-full bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
