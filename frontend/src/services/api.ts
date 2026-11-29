@@ -25,7 +25,7 @@ import {
 import defaultPlants from '../data/pithampur_plants.json';
 import defaultBounties from '../data/pcb_bounties.json';
 
-const API_BASE_URL = 'http://localhost:8000/api/v1';
+const API_BASE_URL = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
 
 const LOCAL_USERS_KEY = 'symbiomesh_registered_users';
 
