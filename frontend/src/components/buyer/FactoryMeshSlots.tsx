@@ -126,13 +126,13 @@ export const FactoryMeshSlots: React.FC = () => {
                   setSelectedSlot(slot);
                   setConfirmedBooking(null);
                 }}
-                className={`w-full py-2.5 rounded-xl text-xs font-semibold transition ${
+                className={`w-full py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95 ${
                   isBooked
-                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
-                    : 'bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white shadow-sm active:scale-95'
+                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed border border-slate-200 dark:border-slate-700'
+                    : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20 hover:shadow-md'
                 }`}
               >
-                {isBooked ? 'Slot Reserved' : 'Book Machine Capacity →'}
+                <span>{isBooked ? 'Slot Reserved' : 'Book Machine Capacity →'}</span>
               </button>
             </div>
           );

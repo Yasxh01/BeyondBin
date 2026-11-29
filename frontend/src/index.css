@@ -82,19 +82,29 @@ html.light body {
 }
 
 /* Card Backgrounds */
-html.light .bg-slate-950 {
+html.light div.bg-slate-950,
+html.light section.bg-slate-950,
+html.light aside.bg-slate-950 {
   background-color: #f8fafc !important;
 }
 
-html.light .bg-slate-900 {
+html.light div.bg-slate-900,
+html.light section.bg-slate-900,
+html.light aside.bg-slate-900 {
   background-color: #ffffff !important;
 }
 
-html.light .bg-slate-900\/95,
-html.light .bg-slate-900\/90,
-html.light .bg-slate-900\/80,
-html.light .bg-slate-900\/70 {
-  background-color: #ffffff !important;
+/* Ensure solid dark buttons remain solid dark with white text in light mode */
+html.light button.bg-slate-900,
+html.light button.bg-slate-800 {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-emerald-600,
+html.light .bg-emerald-600 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
 }
 
 html.light .bg-slate-950\/80,
