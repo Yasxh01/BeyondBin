@@ -49,10 +49,54 @@ function getLocalUsers(): Record<string, StoredLocalUser> {
     console.error('Error reading local users:', e);
   }
   const defaultSeeds: Record<string, StoredLocalUser> = {
+    'seller@beyondbin.in': {
+      id: 'usr-seller-demo',
+      name: 'Rajesh Sharma',
+      email: 'seller@beyondbin.in',
+      role: 'seller',
+      company: 'Malwa Auto Castings Ltd',
+      location: 'Pithampur Sector 1, Indore',
+      phone: '+91 98260 11223',
+      password: 'password123',
+      created_at: new Date().toISOString()
+    },
+    'buyer@beyondbin.in': {
+      id: 'usr-buyer-demo',
+      name: 'Ananya Verma',
+      email: 'buyer@beyondbin.in',
+      role: 'buyer',
+      company: 'Indore EcoAlloys Re-Melting',
+      location: 'Sanwer Road Industrial Area',
+      phone: '+91 98261 44556',
+      password: 'password123',
+      created_at: new Date().toISOString()
+    },
+    'tech@beyondbin.in': {
+      id: 'usr-tech-demo',
+      name: 'Vikram Joshi',
+      email: 'tech@beyondbin.in',
+      role: 'technician',
+      company: 'Silver Sanctorum Repair Hub',
+      location: 'Indore Electronics Market',
+      phone: '+91 98262 77889',
+      password: 'password123',
+      created_at: new Date().toISOString()
+    },
+    'admin@beyondbin.in': {
+      id: 'usr-admin-demo',
+      name: 'Auditor Tiwari',
+      email: 'admin@beyondbin.in',
+      role: 'admin',
+      company: 'CPCB & TiE Regulatory Desk',
+      location: 'Indore-Pithampur HQ',
+      phone: '+91 98263 99001',
+      password: 'password123',
+      created_at: new Date().toISOString()
+    },
     'seller@symbiomesh.in': {
       id: 'usr-seller-demo',
       name: 'Rajesh Sharma',
-      email: 'seller@symbiomesh.in',
+      email: 'seller@beyondbin.in',
       role: 'seller',
       company: 'Malwa Auto Castings Ltd',
       location: 'Pithampur Sector 1, Indore',
@@ -63,7 +107,7 @@ function getLocalUsers(): Record<string, StoredLocalUser> {
     'buyer@symbiomesh.in': {
       id: 'usr-buyer-demo',
       name: 'Ananya Verma',
-      email: 'buyer@symbiomesh.in',
+      email: 'buyer@beyondbin.in',
       role: 'buyer',
       company: 'Indore EcoAlloys Re-Melting',
       location: 'Sanwer Road Industrial Area',
@@ -74,7 +118,7 @@ function getLocalUsers(): Record<string, StoredLocalUser> {
     'tech@symbiomesh.in': {
       id: 'usr-tech-demo',
       name: 'Vikram Joshi',
-      email: 'tech@symbiomesh.in',
+      email: 'tech@beyondbin.in',
       role: 'technician',
       company: 'Silver Sanctorum Repair Hub',
       location: 'Indore Electronics Market',
@@ -85,7 +129,7 @@ function getLocalUsers(): Record<string, StoredLocalUser> {
     'admin@symbiomesh.in': {
       id: 'usr-admin-demo',
       name: 'Auditor Tiwari',
-      email: 'admin@symbiomesh.in',
+      email: 'admin@beyondbin.in',
       role: 'admin',
       company: 'CPCB & TiE Regulatory Desk',
       location: 'Indore-Pithampur HQ',
@@ -685,7 +729,9 @@ export const SymbioMeshAPI = {
       console.warn('Backend offline, verifying credentials via local storage fallback');
       const users = getLocalUsers();
       const emailClean = (payload.email || '').trim().toLowerCase();
-      const user = users[emailClean];
+      const user = users[emailClean] 
+        || users[emailClean.replace('@beyondbin.in', '@symbiomesh.in')] 
+        || users[emailClean.replace('@symbiomesh.in', '@beyondbin.in')];
       if (!user) {
         throw new Error('No account found with this email. Please register first.');
       }
@@ -746,7 +792,7 @@ export const SymbioMeshAPI = {
       saveLocalUsers(users);
       return {
         success: true,
-        message: 'Account registered successfully. Welcome to SYMBIOMESH!',
+        message: 'Account registered successfully. Welcome to BeyondBin!',
         user: {
           id: newUser.id,
           name: newUser.name,
@@ -761,3 +807,5 @@ export const SymbioMeshAPI = {
     }
   }
 };
+
+export const BeyondBinAPI = SymbioMeshAPI;

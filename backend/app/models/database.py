@@ -120,10 +120,14 @@ def init_db():
 
             now_iso = datetime.datetime.now().isoformat()
             default_users_seed = [
-                ("usr-seller-01", "Rajesh Sharma", "seller@symbiomesh.in", _pwd_hash("password123"), "seller", "Malwa Auto Castings Ltd", "Pithampur Sector 1, Indore", "+91 98260 11223", now_iso),
-                ("usr-buyer-02", "Tanisha Gupta", "buyer@symbiomesh.in", _pwd_hash("password123"), "buyer", "Indore EcoAlloys Re-Melting", "Sanwer Road Industrial Area", "+91 98260 44556", now_iso),
-                ("usr-tech-03", "Yash Joshi", "tech@symbiomesh.in", _pwd_hash("password123"), "technician", "Silver Sanctorum Repair Hub", "Indore Electronics Market", "+91 98260 77889", now_iso),
-                ("usr-admin-04", "Auditor Tiwari", "admin@symbiomesh.in", _pwd_hash("password123"), "admin", "CPCB & TiE Regulatory Desk", "Indore-Pithampur HQ", "+91 98260 99000", now_iso),
+                ("usr-seller-01", "Rajesh Sharma", "seller@beyondbin.in", _pwd_hash("password123"), "seller", "Malwa Auto Castings Ltd", "Pithampur Sector 1, Indore", "+91 98260 11223", now_iso),
+                ("usr-buyer-02", "Ananya Verma", "buyer@beyondbin.in", _pwd_hash("password123"), "buyer", "Indore EcoAlloys Re-Melting", "Sanwer Road Industrial Area", "+91 98260 44556", now_iso),
+                ("usr-tech-03", "Vikram Joshi", "tech@beyondbin.in", _pwd_hash("password123"), "technician", "Silver Sanctorum Repair Hub", "Indore Electronics Market", "+91 98260 77889", now_iso),
+                ("usr-admin-04", "Auditor Tiwari", "admin@beyondbin.in", _pwd_hash("password123"), "admin", "CPCB & TiE Regulatory Desk", "Indore-Pithampur HQ", "+91 98260 99000", now_iso),
+                ("usr-seller-01-legacy", "Rajesh Sharma", "seller@symbiomesh.in", _pwd_hash("password123"), "seller", "Malwa Auto Castings Ltd", "Pithampur Sector 1, Indore", "+91 98260 11223", now_iso),
+                ("usr-buyer-02-legacy", "Ananya Verma", "buyer@symbiomesh.in", _pwd_hash("password123"), "buyer", "Indore EcoAlloys Re-Melting", "Sanwer Road Industrial Area", "+91 98260 44556", now_iso),
+                ("usr-tech-03-legacy", "Vikram Joshi", "tech@symbiomesh.in", _pwd_hash("password123"), "technician", "Silver Sanctorum Repair Hub", "Indore Electronics Market", "+91 98260 77889", now_iso),
+                ("usr-admin-04-legacy", "Auditor Tiwari", "admin@symbiomesh.in", _pwd_hash("password123"), "admin", "CPCB & TiE Regulatory Desk", "Indore-Pithampur HQ", "+91 98260 99000", now_iso),
             ]
             cursor.executemany("""
                 INSERT OR IGNORE INTO users (id, name, email, password_hash, role, company, location, phone, created_at)
@@ -326,9 +330,11 @@ def create_user(user_data: Dict[str, Any]) -> Dict[str, Any]:
         }
 
 def get_user_by_email(email: str) -> Optional[Dict[str, Any]]:
+    clean = email.strip().lower()
+    alt = clean.replace("@beyondbin.in", "@symbiomesh.in") if "@beyondbin.in" in clean else clean.replace("@symbiomesh.in", "@beyondbin.in")
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute("SELECT * FROM users WHERE LOWER(email) = ?", (email.strip().lower(),))
+        cursor.execute("SELECT * FROM users WHERE LOWER(email) = ? OR LOWER(email) = ?", (clean, alt))
         row = cursor.fetchone()
         if not row:
             return None

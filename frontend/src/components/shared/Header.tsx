@@ -180,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
-              <span className="hidden sm:inline hover:text-slate-600 dark:hover:text-slate-300 transition">SymbioMesh</span>
+              <span className="hidden sm:inline hover:text-slate-600 dark:hover:text-slate-300 transition">BeyondBin</span>
               <span className="hidden sm:inline text-slate-400 dark:text-slate-600">/</span>
               <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold truncate">
                 {currentUser.role === 'seller' ? 'Seller Desk' : currentUser.role === 'buyer' ? 'Buyer Procurement' : currentUser.role === 'technician' ? 'Lab Diagnostics' : 'Corridor HQ'}

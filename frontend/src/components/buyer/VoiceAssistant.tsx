@@ -623,7 +623,7 @@ export default function VoiceAssistant() {
           <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/80 rounded-xl">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              Where Kabaad-AI Is Deployed Across SYMBIOMESH (कहाँ और कैसे उपयोग करें?)
+              Where Kabaad-AI Is Deployed Across BeyondBin (कहाँ और कैसे उपयोग करें?)
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
               Kabaad-AI is an omnichannel voice brokerage layer that breaks linguistic and technical barriers for informal scrap dealers, factory workers, and plant managers.

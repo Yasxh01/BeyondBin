@@ -13,14 +13,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, onOpe
         {/* Brand */}
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-emerald-500/20">
-            SM
+            BB
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black text-white tracking-tight">SYMBIOMESH</h1>
-              <span className="text-sm font-semibold text-emerald-400 font-mono">सिम्बियो-मेश</span>
+              <h1 className="text-xl font-black text-white tracking-tight">BeyondBin</h1>
+              <span className="text-sm font-semibold text-emerald-400 font-mono">बियॉन्ड-बिन</span>
             </div>
-            <p className="text-[11px] text-slate-400">Indore-Pithampur Industrial Symbiosis & Circular Economy</p>
+            <p className="text-[11px] text-slate-400">Indore-Pithampur Industrial Circular Economy & E-Waste Salvage</p>
           </div>
         </div>
 

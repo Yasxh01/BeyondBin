@@ -54,7 +54,7 @@ export const DEMO_USERS: Record<UserRole, UserProfile> = {
     company: 'Malwa Auto Castings Ltd',
     location: 'Pithampur Sector 1, Indore',
     avatarText: 'RS',
-    email: 'seller@symbiomesh.in',
+    email: 'seller@beyondbin.in',
     phone: '+91 98260 11223'
   },
   buyer: {
@@ -64,7 +64,7 @@ export const DEMO_USERS: Record<UserRole, UserProfile> = {
     company: 'Indore EcoAlloys Re-Melting',
     location: 'Sanwer Road Industrial Area',
     avatarText: 'AV',
-    email: 'buyer@symbiomesh.in',
+    email: 'buyer@beyondbin.in',
     phone: '+91 98261 44556'
   },
   technician: {
@@ -74,7 +74,7 @@ export const DEMO_USERS: Record<UserRole, UserProfile> = {
     company: 'Silver Sanctorum Repair Hub',
     location: 'Indore Electronics Market',
     avatarText: 'VJ',
-    email: 'tech@symbiomesh.in',
+    email: 'tech@beyondbin.in',
     phone: '+91 98262 77889'
   },
   admin: {
@@ -84,7 +84,7 @@ export const DEMO_USERS: Record<UserRole, UserProfile> = {
     company: 'CPCB & TiE Regulatory Desk',
     location: 'Indore-Pithampur HQ',
     avatarText: 'AT',
-    email: 'admin@symbiomesh.in',
+    email: 'admin@beyondbin.in',
     phone: '+91 98263 99001'
   },
 };
@@ -97,7 +97,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   const [isSignUp, setIsSignUp] = useState<boolean>(false);
 
   // Form Fields
-  const [email, setEmail] = useState<string>('buyer@symbiomesh.in');
+  const [email, setEmail] = useState<string>('buyer@beyondbin.in');
   const [password, setPassword] = useState<string>('password123');
   const [name, setName] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
@@ -142,7 +142,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
       setPassword('');
       setConfirmPassword('');
     } else {
-      if (!email) setEmail('buyer@symbiomesh.in');
+      if (!email) setEmail('buyer@beyondbin.in');
       setPassword('password123');
     }
   };
@@ -310,9 +310,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">SYMBIOMESH</h1>
+                  <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">BeyondBin</h1>
                   <span className="text-xs font-bold text-slate-700 dark:text-slate-200 font-mono bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
-                    सिम्बियो-मेश
+                    बियॉन्ड-बिन
                   </span>
                 </div>
                 <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
@@ -789,24 +789,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
-                      onClick={() => handleQuickFill('buyer@symbiomesh.in')}
+                      onClick={() => handleQuickFill('buyer@beyondbin.in')}
                       className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
                     >
-                      🛒 buyer@symbiomesh.in
+                      🛒 buyer@beyondbin.in
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleQuickFill('seller@symbiomesh.in')}
+                      onClick={() => handleQuickFill('seller@beyondbin.in')}
                       className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
                     >
-                      🏭 seller@symbiomesh.in
+                      🏭 seller@beyondbin.in
                     </button>
                     <button
                       type="button"
-                      onClick={() => handleQuickFill('tech@symbiomesh.in')}
+                      onClick={() => handleQuickFill('tech@beyondbin.in')}
                       className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-lg text-[10px] text-slate-300 transition"
                     >
-                      🔬 tech@symbiomesh.in
+                      🔬 tech@beyondbin.in
                     </button>
                   </div>
                 </div>
@@ -989,21 +989,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
             <p className="text-xs text-slate-300 leading-relaxed">
               {language === 'hi'
-                ? 'सिम्बियो-मेश हैकाथॉन डेमो में, सभी डिफ़ॉल्ट खातों का पासवर्ड "password123" पर रीसेट किया जा सकता है। आप तुरंत लॉगिन करने के लिए निम्नलिखित डेमो खातों का उपयोग कर सकते हैं:'
-                : 'In the SYMBIOMESH Hackathon sandbox, all pre-seeded factory accounts use the standard password "password123". You can immediately log in with any of these:'}
+                ? 'बियॉन्ड-बिन हैकाथॉन डेमो में, सभी डिफ़ॉल्ट खातों का पासवर्ड "password123" पर रीसेट किया जा सकता है। आप तुरंत लॉगिन करने के लिए निम्नलिखित डेमो खातों का उपयोग कर सकते हैं:'
+                : 'In the BeyondBin Hackathon sandbox, all pre-seeded factory accounts use the standard password "password123". You can immediately log in with any of these:'}
             </p>
 
             <div className="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs">
               <div className="flex justify-between items-center text-slate-300">
-                <span>buyer@symbiomesh.in</span>
+                <span>buyer@beyondbin.in</span>
                 <span className="text-emerald-400">password123</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
-                <span>seller@symbiomesh.in</span>
+                <span>seller@beyondbin.in</span>
                 <span className="text-amber-400">password123</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
-                <span>tech@symbiomesh.in</span>
+                <span>tech@beyondbin.in</span>
                 <span className="text-indigo-400">password123</span>
               </div>
             </div>
@@ -1011,7 +1011,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             <button
               onClick={() => {
                 setShowForgotModal(false);
-                setEmail('buyer@symbiomesh.in');
+                setEmail('buyer@beyondbin.in');
                 setPassword('password123');
               }}
               className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition"

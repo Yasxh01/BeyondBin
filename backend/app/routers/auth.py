@@ -66,10 +66,10 @@ async def register(payload: UserRegisterInput):
 
     try:
         created = create_user(user_dict)
-        mock_token = f"jwt-symbiomesh-{uuid.uuid4().hex}"
+        mock_token = f"jwt-beyondbin-{uuid.uuid4().hex}"
         return AuthResponse(
             success=True,
-            message="Account registered successfully. Welcome to SYMBIOMESH!",
+            message="Account registered successfully. Welcome to BeyondBin!",
             user=created,
             token=mock_token
         )

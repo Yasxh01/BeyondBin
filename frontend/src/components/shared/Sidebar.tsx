@@ -37,6 +37,7 @@ interface SidebarProps {
   isOpenMobile: boolean;
   setIsOpenMobile: (open: boolean) => void;
   onSwitchRole: (role: UserRole) => void;
+  onHoverChange?: (hovered: boolean) => void;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -117,6 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpenMobile,
   setIsOpenMobile,
   onSwitchRole,
+  onHoverChange,
 }) => {
   const { t } = useLanguage();
 
@@ -152,6 +154,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Butter-Smooth Pop-Out Hoverable Sidebar (ArogyaGrid Native CSS: w-16 collapsed -> w-64 on hover) */}
       <aside
+        onMouseEnter={() => onHoverChange?.(true)}
+        onMouseLeave={() => onHoverChange?.(false)}
         className={`fixed top-0 bottom-0 left-0 z-50 bg-white dark:bg-[#070b14] border-r border-slate-200/90 dark:border-slate-800 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] select-none will-change-[width,box-shadow] group/sidebar ${
           isOpenMobile 
             ? 'w-64 translate-x-0 shadow-2xl' 
@@ -174,10 +178,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : 'opacity-0 max-w-0 group-hover/sidebar:opacity-100 group-hover/sidebar:max-w-[170px]'
               }`}>
                 <h1 className="text-sm font-black text-slate-900 dark:text-white tracking-tight leading-tight truncate">
-                  SYMBIOMESH
+                  BeyondBin
                 </h1>
                 <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-tight truncate">
-                  सिम्बियो-मेश • Circular Indore
+                  बियॉन्ड-बिन • Circular Indore
                 </p>
               </div>
             </div>

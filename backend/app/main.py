@@ -7,7 +7,7 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     description="""
-    **SYMBIOMESH (सिम्बियो-मेश)** — Autonomous Circular Industrial Operating System.
+    **BeyondBin (बियॉन्ड-बिन)** — Autonomous Circular Industrial Operating System.
     Engineered for the **Indore-Pithampur Industrial Corridor** ("Detroit of India") for **BUILD 2036**.
     
     * **Micro-Salvage Engine:** Visual AI PCB component detection, ChipHealth defect audit, and repair bounty matching.
@@ -47,7 +47,8 @@ app.include_router(auth.router, prefix=settings.API_V1_STR)
 @app.get("/")
 async def root():
     return {
-        "project": "SYMBIOMESH",
+        "project": "BeyondBin",
+        "hindiName": "बियॉन्ड-बिन",
         "tagline": "Autonomous Circular Industrial Symbiosis & Component Recovery Network",
         "hackathon": "BUILD 2036 • 11th TiE Global Summit (Indore)",
         "status": "OPERATIONAL",

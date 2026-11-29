@@ -335,7 +335,7 @@ export default function TrustWeighStepper({
               </div>
 
               <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                <span>SYMBIOMESH Platform Fee (5%)</span>
+                <span>BeyondBin Platform Fee (5%)</span>
                 <span className="font-bold font-mono text-slate-700 dark:text-slate-300">
                   - ₹{financials.platformFee.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                 </span>

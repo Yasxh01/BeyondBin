@@ -119,7 +119,7 @@ export const DICTIONARY: Translations = {
   'auth.fullName': { en: 'Full Name', hi: 'पूरा नाम' },
   'auth.fullNamePlaceholder': { en: 'e.g. Vikram Patel', hi: 'उदा. विक्रम पटेल' },
   'auth.emailOrPhone': { en: 'Corporate or Personal Email', hi: 'कॉर्पोरेट या व्यक्तिगत ईमेल' },
-  'auth.emailPlaceholder': { en: 'e.g. buyer@symbiomesh.in', hi: 'उदा. buyer@symbiomesh.in' },
+  'auth.emailPlaceholder': { en: 'e.g. buyer@beyondbin.in', hi: 'उदा. buyer@beyondbin.in' },
   'auth.password': { en: 'Password', hi: 'पासवर्ड' },
   'auth.passwordPlaceholder': { en: '••••••••', hi: '••••••••' },
   'auth.confirmPassword': { en: 'Confirm Password', hi: 'पासवर्ड की पुष्टि करें' },
@@ -133,14 +133,14 @@ export const DICTIONARY: Translations = {
   'auth.role': { en: 'Choose Your Industry Role', hi: 'अपनी औद्योगिक भूमिका चुनें' },
   'auth.rememberMe': { en: 'Remember my credentials', hi: 'मुझे याद रखें' },
   'auth.forgotPassword': { en: 'Forgot password?', hi: 'पासवर्ड भूल गए?' },
-  'auth.termsAgree': { en: 'I agree to the SYMBIOMESH Platform Terms & CPCB Environmental Guidelines.', hi: 'मैं सिम्बियो-मेश नियमों और सीपीसीबी पर्यावरण दिशानिर्देशों से सहमत हूं।' },
+  'auth.termsAgree': { en: 'I agree to the BeyondBin Platform Terms & CPCB Environmental Guidelines.', hi: 'मैं बियॉन्ड-बिन नियमों और सीपीसीबी पर्यावरण दिशानिर्देशों से सहमत हूं।' },
   'auth.signInBtn': { en: 'Sign In to Workspace', hi: 'वर्कस्पेस में साइन इन करें' },
   'auth.createAccountBtn': { en: 'Register Factory Account', hi: 'फैक्ट्री खाता रजिस्टर करें' },
   'auth.evaluatorDemoTitle': { en: '⚡ Evaluator Quick Access (1-Click Demo Profiles)', hi: '⚡ मूल्यांकनकर्ता त्वरित पहुंच (1-क्लिक डेमो प्रोफाइल)' },
   'auth.evaluatorDemoSub': { en: 'Click any role below to instantly explore that role dashboard without typing', hi: 'बिना टाइप किए किसी भी रोल का डैशबोर्ड तुरंत देखने के लिए नीचे क्लिक करें' },
   'auth.alreadyHaveAccount': { en: 'Already have an account? Sign In', hi: 'पहले से खाता है? साइन इन करें' },
   'auth.dontHaveAccount': { en: "Don't have an account? Register here", hi: 'खाता नहीं है? यहाँ रजिस्टर करें' },
-  'auth.seededNote': { en: 'Demo Accounts: buyer@symbiomesh.in / seller@symbiomesh.in / tech@symbiomesh.in (password: password123)', hi: 'डेमो खाते: buyer@symbiomesh.in / seller@symbiomesh.in / tech@symbiomesh.in (पासवर्ड: password123)' },
+  'auth.seededNote': { en: 'Demo Accounts: buyer@beyondbin.in / seller@beyondbin.in / tech@beyondbin.in (password: password123)', hi: 'डेमो खाते: buyer@beyondbin.in / seller@beyondbin.in / tech@beyondbin.in (पासवर्ड: password123)' },
 };
 
 interface LanguageContextType {

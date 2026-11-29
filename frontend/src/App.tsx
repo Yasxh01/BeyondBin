@@ -39,6 +39,7 @@ export const App: React.FC = () => {
   // Navigation & Modal State
   const [activeView, setActiveView] = useState<string>('dashboard');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
+  const [sidebarHovered, setSidebarHovered] = useState<boolean>(false);
   const [isESGOpen, setIsESGOpen] = useState<boolean>(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState<boolean>(false);
 
@@ -100,10 +101,13 @@ export const App: React.FC = () => {
         isOpenMobile={mobileSidebarOpen}
         setIsOpenMobile={setMobileSidebarOpen}
         onSwitchRole={handleSwitchRole}
+        onHoverChange={setSidebarHovered}
       />
 
-      {/* Main Right Area - Restored to lg:pl-64 so dashboard content has its full design length and is never obscured */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+      {/* Main Right Area - Smooth synchronized padding: lg:pl-16 when rail is collapsed (eliminating empty space completely), lg:pl-64 when rail is hovered/expanded (smoothly pushing content so nothing is covered) */}
+      <div className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        sidebarHovered ? 'lg:pl-64' : 'lg:pl-16'
+      }`}>
         
         {/* Top Header */}
         <Header
@@ -220,7 +224,7 @@ export const App: React.FC = () => {
         <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/80 py-4 text-center text-xs text-slate-500">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div>
-              <strong>SYMBIOMESH (सिम्बियो-मेश)</strong> • Indore-Pithampur Industrial Circular Economy
+              <strong>BeyondBin (बियॉन्ड-बिन)</strong> • Indore-Pithampur Industrial Circular Economy
             </div>
             <div className="flex items-center gap-4 text-slate-400">
               <span>Current Role: <strong className={ROLE_LABELS[currentUser.role]?.color}>{ROLE_LABELS[currentUser.role]?.title}</strong></span>

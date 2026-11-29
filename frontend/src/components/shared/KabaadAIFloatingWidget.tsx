@@ -151,9 +151,9 @@ export const KabaadAIFloatingWidget: React.FC<KabaadAIFloatingWidgetProps> = ({ 
       } else if (lower.includes('pcb') || lower.includes('सर्किट') || lower.includes('प्लेट') || lower.includes('circuit')) {
         botReplyText = `🔬 रुकिए भाई साहब! पुरानी PCB प्लेटों को एसिड में मत जलाइए!\n• जलाने पर तांबे का सिर्फ ₹14 मिलेगा।\n• इसके मुख्य IC (ATMega, ESP32) साबुत निकालने पर ₹180 से ₹320 नकद मिलेंगे (12x ज्यादा फायदा)!\n📍 सिल्वर सैंक्टोरम, जेल रोड, इंदौर ले जाएं।`;
       } else if (lower.includes('weigh') || lower.includes('वेईब्रिज') || lower.includes('कांटा') || lower.includes('वजन')) {
-        botReplyText = `⚖️ पीथमपुर सेक्टर 1 और 2 में SYMBIOMESH डिजिटल वेईब्रिज लगे हैं।\n• गाड़ी का वजन ऑटोमेटिक रिकॉर्ड होता है।\n• वजन कन्फर्म होते ही एस्क्रो (Trust-Weigh Escrow) से 5 मिनट में सेलर के बैंक खाते में पैसा ट्रांसफर हो जाता है!`;
+        botReplyText = `⚖️ पीथमपुर सेक्टर 1 और 2 में BeyondBin डिजिटल वेईब्रिज लगे हैं।\n• गाड़ी का वजन ऑटोमेटिक रिकॉर्ड होता है।\n• वजन कन्फर्म होते ही एस्क्रो (Trust-Weigh Escrow) से 5 मिनट में सेलर के बैंक खाते में पैसा ट्रांसफर हो जाता है!`;
       } else if (lower.includes('cpcb') || lower.includes('सर्टिफिकेट') || lower.includes('certificate') || lower.includes('epr')) {
-        botReplyText = `📜 SYMBIOMESH से स्क्रैप बेचने पर आपको सरकारी CPCB EPR सर्टिफिकेट मिलता है।\n• इसमें SHA-256 क्रिप्टोग्राफिक हैश होता है, जो सरकारी जांच में 100% मान्य है।\n• प्रदूषण बोर्ड के जुर्माने से पूर्ण सुरक्षा।`;
+        botReplyText = `📜 BeyondBin से स्क्रैप बेचने पर आपको सरकारी CPCB EPR सर्टिफिकेट मिलता है।\n• इसमें SHA-256 क्रिप्टोग्राफिक हैश होता है, जो सरकारी जांच में 100% मान्य है।\n• प्रदूषण बोर्ड के जुर्माने से पूर्ण सुरक्षा।`;
       }
 
       const botMsg: Message = {
