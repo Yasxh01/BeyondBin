@@ -261,10 +261,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 flex items-center justify-center p-3 sm:p-6 lg:p-8 font-sans selection:bg-emerald-500 selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen lg:h-screen lg:max-h-screen overflow-y-auto lg:overflow-hidden bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 flex items-center justify-center p-3 sm:p-4 lg:p-4 font-sans selection:bg-emerald-500 selection:text-white relative">
       
       {/* Top right language & theme quick switcher */}
-      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 flex items-center gap-2">
+      <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-30 flex items-center gap-2">
         <button
           onClick={toggleLanguage}
           className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 transition shadow-xs active:scale-95"
@@ -298,33 +298,33 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
       </div>
 
       {/* Main Glassmorphic Card */}
-      <div className="w-full max-w-6xl bg-white dark:bg-[#070b14] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10 my-4 card-elevated">
+      <div className="w-full max-w-6xl bg-white dark:bg-[#070b14] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10 lg:max-h-[calc(100vh-2rem)] my-auto card-elevated">
         
         {/* Left Side: Brand Story, Stats & Industrial Mission */}
-        <div className="lg:col-span-5 bg-slate-100/70 dark:bg-[#090e1b] p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
+        <div className="lg:col-span-5 bg-slate-100/70 dark:bg-[#090e1b] p-5 sm:p-6 lg:p-6 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 overflow-hidden">
           <div>
             {/* Logo & Headline */}
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center font-black text-slate-950 text-xl shadow-md">
-                <Leaf className="w-6 h-6 fill-slate-950 text-slate-950" />
+              <div className="w-10 h-10 rounded-2xl bg-emerald-500 flex items-center justify-center font-black text-slate-950 text-xl shadow-md flex-shrink-0">
+                <Leaf className="w-5 h-5 fill-slate-950 text-slate-950" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">BeyondBin</h1>
+                  <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">BeyondBin</h1>
                 </div>
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
                   Industrial Circular Economy • Indore-Pithampur
                 </p>
               </div>
             </div>
 
             {/* Headline */}
-            <div className="mt-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-full text-xs font-semibold shadow-xs">
+            <div className="mt-5 space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-full text-[11px] font-semibold shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 {language === 'hi' ? 'रोल-आधारित औद्योगिक नेटवर्क' : 'Role-Based Industrial Workspace'}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">
                 {language === 'hi' 
                   ? 'फैक्ट्री कबाड़ को बनाएं मुनाफा। सस्ता कच्चा माल खरीदें।' 
                   : 'Turn factory scrap into profit. Buy verified recycled raw materials.'}
@@ -337,10 +337,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             </div>
 
             {/* 3 Impact Highlights - Clean, Visually Appealing Cards */}
-            <div className="mt-7 space-y-3">
+            <div className="mt-5 space-y-2.5">
               {/* Card 1: 12x Economic Arbitrage */}
-              <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-xs hover:border-emerald-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl text-xs hover:border-emerald-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
                   ₹
                 </div>
                 <div>
@@ -354,8 +354,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </div>
 
               {/* Card 2: Weighbridge Escrow Protection */}
-              <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-xs hover:border-blue-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl text-xs hover:border-blue-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
+                <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
                   🛡️
                 </div>
                 <div>
@@ -369,8 +369,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </div>
 
               {/* Card 3: Automated CPCB EPR Certificates */}
-              <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-xs hover:border-purple-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
-                <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/80 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl text-xs hover:border-purple-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
+                <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/80 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
                   📜
                 </div>
                 <div>
@@ -384,28 +384,19 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </div>
             </div>
           </div>
-
-          {/* Hackathon Footer Badge */}
-          <div className="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              BUILD 2036 Hackathon Finalist
-            </span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-mono font-semibold">Indore, MP</span>
-          </div>
         </div>
 
         {/* Right Side: Tabbed Sign In / Register Form */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#070b14] p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-7 bg-white dark:bg-[#070b14] p-5 sm:p-6 lg:p-6 flex flex-col justify-between space-y-3 overflow-y-auto lg:max-h-[calc(100vh-2rem)]">
           <div>
             
             {/* Form Mode Header & Tabs */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                   {isSignUp ? t('auth.registerTitle') : t('auth.signInTitle')}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   {isSignUp ? t('auth.registerSubtitle') : t('auth.signInSubtitle')}
                 </p>
               </div>
@@ -462,7 +453,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             )}
 
             {/* FORM CONTAINER */}
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-3.5 space-y-3">
               
               {/* REGISTER ONLY FIELDS: Full Name & Role Selection */}
               {isSignUp && (
@@ -761,7 +752,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/20 transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-2.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold rounded-xl text-xs sm:text-sm shadow-xl shadow-emerald-950/20 transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -778,9 +769,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
               {/* Quick Fill / Hint Pills for Sign In */}
               {!isSignUp && (
-                <div className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-[11px]">
-                  <div className="text-slate-600 dark:text-slate-400 font-medium mb-2 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-emerald-600 dark:text-teal-400 font-semibold">
+                <div className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-[11px]">
+                  <div className="text-slate-600 dark:text-slate-400 font-medium mb-1.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-emerald-600 dark:text-teal-400 font-semibold text-[11px]">
                       <Sparkles className="w-3.5 h-3.5" />
                       {language === 'hi' ? 'त्वरित ऑटो-फ़िल डेमो खाते:' : 'Click to autofill demo credentials:'}
                     </span>
@@ -790,21 +781,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                     <button
                       type="button"
                       onClick={() => handleQuickFill('buyer@beyondbin.in')}
-                      className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
+                      className="px-2 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
                     >
                       🛒 buyer@beyondbin.in
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('seller@beyondbin.in')}
-                      className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
+                      className="px-2 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
                     >
                       🏭 seller@beyondbin.in
                     </button>
                     <button
                       type="button"
                       onClick={() => handleQuickFill('tech@beyondbin.in')}
-                      className="px-2.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
+                      className="px-2 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] text-slate-700 dark:text-slate-200 font-medium transition shadow-2xs active:scale-95"
                     >
                       🔬 tech@beyondbin.in
                     </button>
@@ -813,7 +804,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               )}
 
               {/* Bottom Switch Link */}
-              <div className="text-center pt-1">
+              <div className="text-center pt-0.5">
                 <button
                   type="button"
                   onClick={() => handleTabSwitch(!isSignUp)}
@@ -825,11 +816,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             </form>
 
             {/* DIVIDER */}
-            <div className="relative my-6 text-center">
+            <div className="relative my-3 text-center">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-slate-200 dark:border-slate-800" />
               </div>
-              <span className="relative bg-white dark:bg-[#070b14] px-3.5 py-1 border border-slate-200 dark:border-slate-800 rounded-full text-[10px] uppercase tracking-wider text-slate-700 dark:text-emerald-400 font-bold flex items-center justify-center gap-1.5 shadow-2xs w-fit mx-auto">
+              <span className="relative bg-white dark:bg-[#070b14] px-3 py-0.5 border border-slate-200 dark:border-slate-800 rounded-full text-[9px] uppercase tracking-wider text-slate-700 dark:text-emerald-400 font-bold flex items-center justify-center gap-1.5 shadow-2xs w-fit mx-auto">
                 <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 <span>{t('auth.evaluatorDemoTitle')}</span>
               </span>
@@ -837,34 +828,34 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
             {/* 4 INSTANT 1-CLICK DEMO PROFILES (EVALUATORS / JUDGES) */}
             <div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center mb-3">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 text-center mb-2">
                 {t('auth.evaluatorDemoSub')}
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {/* 1. Factory Seller */}
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.seller)}
-                  className="group p-3 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
+                  className="group p-2.5 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
                 >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
-                      <Factory className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="w-5 h-5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
+                      <Factory className="w-3 h-3" />
                     </div>
-                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1 py-0.2 rounded font-bold">
                       SELLER
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
                       Rajesh Sharma
                     </div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       Malwa Auto Castings
                     </div>
                   </div>
-                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1">
                     1-Click Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
@@ -873,25 +864,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.buyer)}
-                  className="group p-3 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
+                  className="group p-2.5 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
                 >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="w-5 h-5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
+                      <ShoppingBag className="w-3 h-3" />
                     </div>
-                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1 py-0.2 rounded font-bold">
                       BUYER
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
                       Ananya Verma
                     </div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       Indore EcoAlloys
                     </div>
                   </div>
-                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1">
                     1-Click Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
@@ -900,25 +891,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.technician)}
-                  className="group p-3 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
+                  className="group p-2.5 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
                 >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
-                      <Cpu className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="w-5 h-5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
+                      <Cpu className="w-3 h-3" />
                     </div>
-                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1 py-0.2 rounded font-bold">
                       REPAIR
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
                       Vikram Joshi
                     </div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       Silver Sanctorum Lab
                     </div>
                   </div>
-                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1">
                     1-Click Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
@@ -927,25 +918,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <button
                   type="button"
                   onClick={() => onLogin(DEMO_USERS.admin)}
-                  className="group p-3 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-2xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
+                  className="group p-2.5 bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-xl text-left transition transform active:scale-95 flex flex-col justify-between shadow-2xs"
                 >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
-                      <ShieldAlert className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="w-5 h-5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs">
+                      <ShieldAlert className="w-3 h-3" />
                     </div>
-                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[8px] bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-mono px-1 py-0.2 rounded font-bold">
                       ADMIN
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-tight">
                       Auditor Tiwari
                     </div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       CPCB & Corridor HQ
                     </div>
                   </div>
-                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1.5">
+                  <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 pt-1">
                     1-Click Enter <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
@@ -955,7 +946,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           </div>
 
           {/* Footer Security Badges */}
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>SHA-256 Protected & CPCB Regulatory Compliant</span>

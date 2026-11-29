@@ -23,18 +23,8 @@ const ROLE_DEFAULT_VIEWS: Record<UserRole, string> = {
 };
 
 export const App: React.FC = () => {
-  // Authentication State
-  const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
-    const saved = localStorage.getItem('symbiomesh_user');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  });
+  // Authentication State - Always starts at LoginPage on every new visit/refresh
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
 
   // Navigation & Modal State
   const [activeView, setActiveView] = useState<string>('dashboard');
@@ -45,13 +35,14 @@ export const App: React.FC = () => {
   // When logging in, route user to their role-specific landing page
   const handleLogin = (user: UserProfile) => {
     setCurrentUser(user);
-    localStorage.setItem('symbiomesh_user', JSON.stringify(user));
     setActiveView(ROLE_DEFAULT_VIEWS[user.role] || 'dashboard');
   };
 
   const handleLogout = () => {
     setCurrentUser(null);
-    localStorage.removeItem('symbiomesh_user');
+    try {
+      localStorage.removeItem('symbiomesh_user');
+    } catch {}
     setActiveView('dashboard');
   };
 
