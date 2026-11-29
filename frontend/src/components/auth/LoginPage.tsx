@@ -115,12 +115,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [showForgotModal, setShowForgotModal] = useState<boolean>(false);
 
-  // Interactive Left Pillar State ("make it interactive")
-  const [activeImpactTab, setActiveImpactTab] = useState<'arbitrage' | 'escrow' | 'cpcb'>('arbitrage');
-  const [interactiveBoards, setInteractiveBoards] = useState<number>(20);
-  const [escrowSimStep, setEscrowSimStep] = useState<number>(2);
-  const [cpcbVerified, setCpcbVerified] = useState<boolean>(true);
-
   // Handle Quick Pre-fill
   const handleQuickFill = (demoEmail: string) => {
     setEmail(demoEmail);
@@ -342,240 +336,51 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </p>
             </div>
 
-            {/* 3 Impact Highlights - Clickable & Fully Interactive Showcase */}
-            <div className="mt-7 space-y-2.5">
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium px-1">
-                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  {language === 'hi' ? 'इंटरैक्टिव तकनीकी मॉड्यूल:' : 'Interactive Impact Showcase:'}
-                </span>
-                <span className="text-[10px] text-slate-400">{language === 'hi' ? 'क्लिक करके टेस्ट करें' : 'Click card to preview'}</span>
-              </div>
-
-              {/* Card 1: 12x Arbitrage */}
-              <div 
-                onClick={() => setActiveImpactTab('arbitrage')}
-                className={`p-3 rounded-2xl text-xs transition cursor-pointer border flex items-center justify-between ${
-                  activeImpactTab === 'arbitrage'
-                    ? 'bg-white dark:bg-slate-900 border-emerald-500 ring-2 ring-emerald-500/20 shadow-md'
-                    : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-bold text-sm flex-shrink-0">
-                    ₹
+            {/* 3 Impact Highlights - Clean, Visually Appealing Cards */}
+            <div className="mt-7 space-y-3">
+              {/* Card 1: 12x Economic Arbitrage */}
+              <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-xs hover:border-emerald-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+                  ₹
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 dark:text-white leading-tight">
+                    {language === 'hi' ? 'अतिरिक्त फैक्ट्री मुनाफा' : '12x Economic Arbitrage'}
                   </div>
-                  <div>
-                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <span>{language === 'hi' ? '12x अतिरिक्त मुनाफा' : '12x Economic Arbitrage'}</span>
-                      {activeImpactTab === 'arbitrage' && (
-                        <span className="text-[9px] px-1.5 py-0.2 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 rounded-md font-mono font-bold">ACTIVE</span>
-                      )}
-                    </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      {language === 'hi' ? 'कबाड़ जलाने या फेंकने से 12 गुना अधिक कमाई' : 'Earn up to 12x higher value than burning or scrap dumping'}
-                    </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    {language === 'hi' ? 'कबाड़ जलाने या फेंकने से 12 गुना अधिक कमाई' : 'Earn up to 12x higher value than burning or scrap dumping'}
                   </div>
                 </div>
-                <ArrowRight className={`w-4 h-4 transition ${activeImpactTab === 'arbitrage' ? 'text-emerald-500 translate-x-0.5' : 'text-slate-400'}`} />
               </div>
 
-              {/* Card 2: Escrow */}
-              <div 
-                onClick={() => setActiveImpactTab('escrow')}
-                className={`p-3 rounded-2xl text-xs transition cursor-pointer border flex items-center justify-between ${
-                  activeImpactTab === 'escrow'
-                    ? 'bg-white dark:bg-slate-900 border-blue-500 ring-2 ring-blue-500/20 shadow-md'
-                    : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-700 dark:text-blue-400 font-bold text-sm flex-shrink-0">
-                    🛡️
+              {/* Card 2: Weighbridge Escrow Protection */}
+              <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-xs hover:border-blue-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
+                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/80 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+                  🛡️
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 dark:text-white leading-tight">
+                    {language === 'hi' ? 'सेफ-पे वेईब्रिज एस्क्रो सुरक्षा' : 'Weighbridge Escrow Protection'}
                   </div>
-                  <div>
-                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <span>{language === 'hi' ? 'सेफ-पे वेईब्रिज एस्क्रो' : 'Weighbridge Escrow Protection'}</span>
-                      {activeImpactTab === 'escrow' && (
-                        <span className="text-[9px] px-1.5 py-0.2 bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 rounded-md font-mono font-bold">ACTIVE</span>
-                      )}
-                    </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      {language === 'hi' ? 'कांटे पर सही वजन आने पर ही भुगतान जारी होता है' : 'Payment released only after electronic weighbridge verification'}
-                    </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    {language === 'hi' ? 'कांटे पर सही वजन आने पर ही भुगतान जारी होता है' : 'Payment released only after electronic weighbridge verification'}
                   </div>
                 </div>
-                <ArrowRight className={`w-4 h-4 transition ${activeImpactTab === 'escrow' ? 'text-blue-500 translate-x-0.5' : 'text-slate-400'}`} />
               </div>
 
-              {/* Card 3: CPCB */}
-              <div 
-                onClick={() => setActiveImpactTab('cpcb')}
-                className={`p-3 rounded-2xl text-xs transition cursor-pointer border flex items-center justify-between ${
-                  activeImpactTab === 'cpcb'
-                    ? 'bg-white dark:bg-slate-900 border-purple-500 ring-2 ring-purple-500/20 shadow-md'
-                    : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-purple-700 dark:text-purple-400 font-bold text-sm flex-shrink-0">
-                    📜
+              {/* Card 3: Automated CPCB EPR Certificates */}
+              <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl text-xs hover:border-purple-500/40 hover:shadow-xs transition-all duration-200 shadow-2xs group">
+                <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/80 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
+                  📜
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 dark:text-white leading-tight">
+                    {language === 'hi' ? 'सरकारी सीपीसीबी सर्टिफिकेट' : 'Automated CPCB EPR Certificates'}
                   </div>
-                  <div>
-                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <span>{language === 'hi' ? 'सरकारी सीपीसीबी सर्टिफिकेट' : 'Automated CPCB EPR Certificates'}</span>
-                      {activeImpactTab === 'cpcb' && (
-                        <span className="text-[9px] px-1.5 py-0.2 bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-400 rounded-md font-mono font-bold">ACTIVE</span>
-                      )}
-                    </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      {language === 'hi' ? 'रीसाइक्लिंग के आधिकारिक पॉइंट्स और क्रेडिट स्वतः जारी' : 'Auditable environmental credits generated for every tonne saved'}
-                    </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                    {language === 'hi' ? 'रीसाइक्लिंग के आधिकारिक पॉइंट्स और क्रेडिट स्वतः जारी' : 'Auditable environmental credits generated for every tonne saved'}
                   </div>
                 </div>
-                <ArrowRight className={`w-4 h-4 transition ${activeImpactTab === 'cpcb' ? 'text-purple-500 translate-x-0.5' : 'text-slate-400'}`} />
-              </div>
-
-              {/* LIVE INTERACTIVE SIMULATION VIEWER */}
-              <div className="mt-3 p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs animate-fadeIn">
-                {activeImpactTab === 'arbitrage' && (
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <Cpu className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>Interactive Salvage Arbitrage Calculator</span>
-                      </span>
-                      <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/80 px-2 py-0.5 rounded-md">
-                        {interactiveBoards} Inverter Boards
-                      </span>
-                    </div>
-
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
-                        <span>Lot Size: 5 boards</span>
-                        <span>100 boards</span>
-                      </div>
-                      <input 
-                        type="range"
-                        min="5"
-                        max="100"
-                        step="5"
-                        value={interactiveBoards}
-                        onChange={(e) => setInteractiveBoards(Number(e.target.value))}
-                        className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
-                      <div className="p-2 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 rounded-xl">
-                        <div className="text-[10px] text-rose-600 dark:text-rose-400 font-medium">Acid / Scrap Burning:</div>
-                        <div className="text-sm font-black text-rose-700 dark:text-rose-300">₹{(interactiveBoards * 30).toLocaleString()}</div>
-                        <div className="text-[9px] text-rose-500 mt-0.5">Raw copper melt loss</div>
-                      </div>
-                      <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-xl">
-                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">BeyondBin Salvage Profit:</div>
-                        <div className="text-sm font-black text-emerald-700 dark:text-emerald-300">₹{(interactiveBoards * 360).toLocaleString()}</div>
-                        <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">+₹{(interactiveBoards * 330).toLocaleString()} (12x value!)</div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeImpactTab === 'escrow' && (
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
-                        <span>Trust-Weigh Escrow Live Sequence</span>
-                      </span>
-                      <span className="font-mono text-[10px] text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-md">
-                        Step {escrowSimStep} of 3
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-1.5 text-center text-[10px]">
-                      <button
-                        type="button"
-                        onClick={() => setEscrowSimStep(1)}
-                        className={`p-1.5 rounded-lg border transition ${
-                          escrowSimStep === 1 ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
-                        }`}
-                      >
-                        1. Gross (14.2T)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEscrowSimStep(2)}
-                        className={`p-1.5 rounded-lg border transition ${
-                          escrowSimStep === 2 ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-700 dark:text-blue-300 font-bold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
-                        }`}
-                      >
-                        2. Tare (5.2T)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEscrowSimStep(3)}
-                        className={`p-1.5 rounded-lg border transition ${
-                          escrowSimStep === 3 ? 'bg-emerald-50 dark:bg-emerald-950 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
-                        }`}
-                      >
-                        3. Released ✓
-                      </button>
-                    </div>
-
-                    <div className="p-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl text-[11px] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                      <div>
-                        <span className="font-semibold">{escrowSimStep === 1 ? 'Truck entering Pithampur weighbridge' : escrowSimStep === 2 ? 'Net Weight Confirmed: 9,000 kg Grade 6061' : '₹34,200 Disbursed via Escrow to Seller Bank'}</span>
-                      </div>
-                      <button 
-                        type="button"
-                        onClick={() => setEscrowSimStep(s => s < 3 ? s + 1 : 1)}
-                        className="px-2 py-0.5 bg-blue-600 hover:bg-blue-500 text-white rounded-md text-[10px] font-bold transition shrink-0"
-                      >
-                        {escrowSimStep === 3 ? 'Restart Flow' : 'Next Step →'}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {activeImpactTab === 'cpcb' && (
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-purple-500" />
-                        <span>Cryptographic CPCB EPR Ledger</span>
-                      </span>
-                      <span className="font-mono text-[10px] text-purple-600 dark:text-purple-400 font-bold bg-purple-50 dark:bg-purple-950/80 px-2 py-0.5 rounded-md">
-                        SHA-256 Valid
-                      </span>
-                    </div>
-
-                    <div className="p-2 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                      <div className="flex justify-between items-center text-[10px]">
-                        <span className="text-slate-500 dark:text-slate-400">Certificate ID:</span>
-                        <span className="font-mono font-bold text-slate-800 dark:text-slate-200">EPR-MP-2026-9042</span>
-                      </div>
-                      <div className="flex justify-between items-center text-[10px]">
-                        <span className="text-slate-500 dark:text-slate-400">Audit Hash:</span>
-                        <span className="font-mono text-purple-600 dark:text-purple-400 truncate max-w-[170px]">0x97fa0251fc49d28...</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-0.5">
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        Official CPCB Portal Compliant
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setCpcbVerified(v => !v)}
-                        className="px-2.5 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-[10px] font-bold transition shadow-xs active:scale-95"
-                      >
-                        {cpcbVerified ? 'Verified Valid ✓' : 'Click to Verify'}
-                      </button>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           </div>
