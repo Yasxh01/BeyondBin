@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { SymbioMeshAPI } from '../../services/api';
 import { PCBScanResponse, DetectedChip, ChipDefectInferenceResponse } from '../../types';
 import { Upload, Sparkles, AlertTriangle, CheckCircle2, Cpu, ArrowRight } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface PCBScannerProps {
   onClose?: () => void;
 }
 
 export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
+  const { t } = useLanguage();
   const [scanResult, setScanResult] = useState<PCBScanResponse | null>(null);
   const [selectedChip, setSelectedChip] = useState<DetectedChip | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -96,7 +98,7 @@ export const PCBScanner: React.FC<PCBScannerProps> = ({ onClose }) => {
         <div className="flex items-center gap-3">
           <label className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs cursor-pointer shadow-md transition flex items-center gap-2 active:scale-95">
             <Upload className="w-4 h-4" />
-            <span>Upload Circuit Image</span>
+            <span>{t('pcb.upload', 'Upload Circuit Image')}</span>
             <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
           </label>
           {onClose && (

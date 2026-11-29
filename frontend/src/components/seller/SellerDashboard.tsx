@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { MaterialPassportResponse, ArbitrageMLPrediction } from '../../types';
 import MaterialPassportModal from './MaterialPassportModal';
 import EPRCertificateModal from './EPRCertificateModal';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface SellerDashboardProps {
   onOpenPCBScanner?: () => void;
 }
 
 export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScanner }) => {
+  const { t } = useLanguage();
   const [isPassportModalOpen, setIsPassportModalOpen] = useState(false);
   const [isEPROpen, setIsEPROpen] = useState(false);
   const [activePassport, setActivePassport] = useState<MaterialPassportResponse | null>({
@@ -49,20 +51,20 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
               onClick={() => setIsPassportModalOpen(true)}
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs shadow-md transition duration-200 flex items-center gap-1.5"
             >
-              <span>+</span> List New Scrap Material
+              <span>+</span> {t('seller.listScrap', 'List New Scrap Material')}
             </button>
             <button
               onClick={() => setIsEPROpen(true)}
               className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold rounded-xl text-xs transition duration-200 flex items-center gap-1.5"
             >
-              📜 Govt Recycling Certificate
+              {t('seller.govtCert', '📜 Govt Recycling Certificate')}
             </button>
             {onOpenPCBScanner && (
               <button
                 onClick={onOpenPCBScanner}
                 className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs shadow-md transition duration-200 flex items-center gap-1.5"
               >
-                🔬 Circuit Scanner
+                {t('seller.circuitScan', '🔬 Circuit Scanner')}
               </button>
             )}
           </div>
@@ -98,7 +100,7 @@ export const SellerDashboard: React.FC<SellerDashboardProps> = ({ onOpenPCBScann
 
       {/* Active Material Passports List */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-        <h3 className="text-lg font-bold text-white mb-4">Your Listed Scrap Batches for Sale</h3>
+        <h3 className="text-lg font-bold text-white mb-4">{t('seller.listedBatches', 'Your Listed Scrap Batches for Sale')}</h3>
         
         {activePassport && (
           <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-5 hover:border-emerald-500/40 transition">

@@ -16,6 +16,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { UserProfile, UserRole } from '../auth/LoginPage';
+import { useLanguage } from '../../context/LanguageContext';
 
 export interface NavItem {
   id: string;
@@ -114,6 +115,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   setIsOpenMobile,
   onSwitchRole,
 }) => {
+  const { t } = useLanguage();
+
   // Role-Based Access Control Filter
   const allowedNavItems = NAV_ITEMS.filter((item) =>
     item.allowedRoles.includes(currentUser.role)
@@ -197,7 +200,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 >
                   <div className="flex items-center gap-2.5 truncate">
                     <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
-                    <span className="truncate">{item.label}</span>
+                    <span className="truncate">{t(`nav.${item.id}`, item.label)}</span>
                   </div>
 
                   {item.badge && (
@@ -226,7 +229,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <div className="flex items-center gap-2">
                 <span className="text-sm">🌱</span>
-                <span>Clean Environment Report</span>
+                <span>{t('nav.esgReport', 'Clean Environment Report')}</span>
               </div>
               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             </button>
@@ -295,7 +298,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             <button
               onClick={onLogout}
-              title="Sign Out"
+              title={t('nav.logout', 'Sign Out')}
               className="text-slate-400 hover:text-rose-400 p-1.5 rounded-lg hover:bg-slate-800 transition"
             >
               <LogOut className="w-4 h-4" />

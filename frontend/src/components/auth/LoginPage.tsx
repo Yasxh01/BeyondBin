@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { ShieldCheck, ArrowRight, Factory, ShoppingBag, Cpu, Leaf, Sparkles, Lock, Mail, ShieldAlert } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Factory, ShoppingBag, Cpu, Leaf, Sparkles, Lock, Mail, ShieldAlert, Globe, Sun, Moon } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export type UserRole = 'seller' | 'buyer' | 'technician' | 'admin';
 
@@ -47,6 +49,8 @@ export const DEMO_USERS: Record<UserRole, UserProfile> = {
 };
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
+  const { language, toggleLanguage, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
@@ -64,7 +68,34 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-10 font-sans text-slate-100 selection:bg-emerald-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-10 font-sans text-slate-100 selection:bg-emerald-500 selection:text-slate-950 relative">
+      {/* Top right language & theme quick switcher */}
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 flex items-center gap-2">
+        <button
+          onClick={toggleLanguage}
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 rounded-xl text-xs font-semibold text-slate-200 transition shadow-md active:scale-95"
+          title="Switch Language"
+        >
+          <Globe className="w-3.5 h-3.5 text-teal-400" />
+          <span className="font-bold">{language === 'en' ? 'EN' : 'हिन्दी'}</span>
+          <span className="text-[10px] text-slate-400 font-normal hidden sm:inline">
+            {language === 'en' ? 'हिन्दी' : 'English'}
+          </span>
+        </button>
+
+        <button
+          onClick={toggleTheme}
+          className="p-2 text-slate-400 hover:text-white rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition shadow-md active:scale-95"
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label="Toggle Theme"
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 text-amber-400" />
+          ) : (
+            <Moon className="w-4 h-4 text-indigo-400" />
+          )}
+        </button>
+      </div>
       {/* Background ambient eco glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-emerald-600/15 rounded-full blur-[128px]" />

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SymbioMeshAPI } from '../../services/api';
 import { CorridorESGLedgerResponse } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface ESGLedgerModalProps {
   isOpen?: boolean;
@@ -8,6 +9,7 @@ interface ESGLedgerModalProps {
 }
 
 export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, onClose }) => {
+  const { t } = useLanguage();
   const [ledger, setLedger] = useState<CorridorESGLedgerResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -52,10 +54,10 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
             </div>
             <div>
               <h3 className="text-lg font-bold text-white uppercase tracking-wide">
-                Clean Environment & Pollution Savings Report (पर्यावरण बचत रिपोर्ट)
+                {t('esg.title', 'Clean Environment & Pollution Savings Report')}
               </h3>
               <p className="text-xs text-teal-400 font-mono">
-                Indore-Pithampur Industrial Corridor • Saving Factory Scrap & Keeping Air Clean
+                {t('esg.sub', 'Indore-Pithampur Industrial Corridor • Saving Factory Scrap & Keeping Air Clean')}
               </p>
             </div>
           </div>
@@ -76,7 +78,7 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
             {/* 4 Macro KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Factory Waste Recycled (कबाड़ रिसाइकल)</span>
+                <span className="text-[11px] text-slate-400">{t('esg.wasteRecycled', 'Factory Waste Recycled')}</span>
                 <div className="text-xl font-bold text-white mt-1">
                   {ledger.totalMonthlyTonnageDivertedKg.toLocaleString()} <span className="text-xs text-emerald-400 font-normal">kg</span>
                 </div>
@@ -84,7 +86,7 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
               </div>
 
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Clean Air Saved (धुआं और कार्बन रोका)</span>
+                <span className="text-[11px] text-slate-400">{t('esg.cleanAirSaved', 'Clean Air Saved')}</span>
                 <div className="text-xl font-bold text-teal-300 mt-1">
                   {ledger.totalMonthlyCO2AvoidedMT} <span className="text-xs text-teal-400 font-normal">MT/mo</span>
                 </div>
@@ -92,7 +94,7 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
               </div>
 
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Extra Factory Profit (कुल अतिरिक्त कमाई)</span>
+                <span className="text-[11px] text-slate-400">{t('esg.extraProfit', 'Extra Factory Profit')}</span>
                 <div className="text-xl font-bold text-emerald-400 mt-1">
                   ₹{(ledger.totalMonthlyEconomicSurplusRupees / 100000).toFixed(2)} <span className="text-xs text-slate-400 font-normal">Lakhs/mo</span>
                 </div>
@@ -100,7 +102,7 @@ export const ESGLedgerModal: React.FC<ESGLedgerModalProps> = ({ isOpen = true, o
               </div>
 
               <div className="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
-                <span className="text-[11px] text-slate-400">Govt Compliant (सरकारी मान्यता)</span>
+                <span className="text-[11px] text-slate-400">{t('esg.govtCertified', 'Govt Certified Safe')}</span>
                 <div className="text-xl font-bold text-emerald-300 mt-1">
                   {ledger.cpcbComplianceRatePercent}%
                 </div>

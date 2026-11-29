@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { SymbioMeshAPI } from '../../services/api';
 import { PlantLocation, CorridorRouteResponse } from '../../types';
+import { useLanguage } from '../../context/LanguageContext';
 
 // Dark night mode styling for Google Maps
 const GOOGLE_MAPS_DARK_STYLE = [
@@ -45,6 +46,7 @@ const GOOGLE_MAPS_DARK_STYLE = [
 ];
 
 export const CorridorMap: React.FC = () => {
+  const { t } = useLanguage();
   const [plants, setPlants] = useState<PlantLocation[]>([]);
   const [selectedPlant, setSelectedPlant] = useState<PlantLocation | null>(null);
   const [mapMode, setMapMode] = useState<'google' | 'satellite' | 'schematic'>('google');
@@ -418,13 +420,13 @@ export const CorridorMap: React.FC = () => {
           {/* Interactive Route Calculator */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
             <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-              <span>🚚</span> Truck & Delivery Cost Calculator (ट्रक और ढुलाई खर्च कैलकुलेटर)
+              <span>🚚</span> {t('gis.title', 'Truck & Delivery Cost Calculator')}
             </h4>
-            <p className="text-[11px] text-slate-400">Calculate distance, truck freight, and how much money you save compared to dumping scrap in landfills.</p>
+            <p className="text-[11px] text-slate-400">{t('gis.sub', 'Calculate distance, truck freight, and how much money you save')}</p>
 
             <div className="space-y-2.5 pt-1">
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Sending Factory / कहाँ से भेजना है (Seller):</label>
+                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">{t('gis.origin', 'Sending Factory (Seller)')}:</label>
                 <select
                   value={originId}
                   onChange={(e) => setOriginId(e.target.value)}
@@ -437,7 +439,7 @@ export const CorridorMap: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Receiving Factory / कहाँ पहुँचाना है (Buyer):</label>
+                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">{t('gis.dest', 'Receiving Factory (Buyer)')}:</label>
                 <select
                   value={destId}
                   onChange={(e) => setDestId(e.target.value)}
@@ -450,7 +452,7 @@ export const CorridorMap: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Scrap Weight in kg (कुल वजन - किलो):</label>
+                <label className="text-[10px] uppercase font-mono text-slate-400 block mb-1">{t('gis.weight', 'Scrap Weight in kg')}:</label>
                 <input
                   type="number"
                   value={shipmentWeightKg}
@@ -467,7 +469,7 @@ export const CorridorMap: React.FC = () => {
                 disabled={routingLoading}
                 className="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-xl text-xs shadow-md transition disabled:opacity-50"
               >
-                {routingLoading ? 'Calculating Delivery Route...' : '⚡ Calculate Route & Savings (रास्ता और बचत देखें)'}
+                {routingLoading ? 'Calculating Delivery Route...' : `⚡ ${t('gis.calculate', 'Calculate Route & Savings')}`}
               </button>
 
               {routeResult && (

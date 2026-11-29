@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { AuctionBid } from '@/types/symbiomesh';
+import { useLanguage } from '../../context/LanguageContext';
 
 const INITIAL_BIDS: AuctionBid[] = [
   {
@@ -101,6 +102,7 @@ export default function AuctionRoom({
   initialSeconds = 245, // 04:05 remaining
   apiBaseUrl = 'http://localhost:8000',
 }: AuctionRoomProps) {
+  const { t } = useLanguage();
   const [secondsLeft, setSecondsLeft] = useState<number>(initialSeconds);
   const [bids, setBids] = useState<AuctionBid[]>(INITIAL_BIDS);
   const [bidderName, setBidderName] = useState<string>('Narmada Foundries Pvt. Ltd.');
@@ -215,7 +217,7 @@ export default function AuctionRoom({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
               <Flame className="h-3.5 w-3.5 text-amber-600" />
-              ⚡ Live Scrap Bidding (लाइव नीलामी)
+              ⚡ {t('auction.liveTitle', 'Live Scrap Bidding')}
             </span>
             <span className="text-xs font-medium text-slate-400">{lotId}</span>
             <span
@@ -243,7 +245,7 @@ export default function AuctionRoom({
           />
           <div>
             <p className="text-[10px] font-medium uppercase tracking-wider opacity-75">
-              Auction Ends In (समय शेष)
+              {t('auction.timeLeft', 'Auction Ends In')}
             </p>
             <p className="font-mono text-xl font-bold leading-none">
               {secondsLeft === 0 ? 'CLOSED' : formatTime(secondsLeft)}
@@ -257,7 +259,7 @@ export default function AuctionRoom({
         <div className="space-y-4 md:col-span-6">
           <div className="rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 p-4 ring-1 ring-emerald-200">
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              Highest Bid So Far (सबसे ऊंची बोली)
+              {t('auction.highestBid', 'Highest Bid So Far')}
             </p>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-3xl font-extrabold text-slate-900">
